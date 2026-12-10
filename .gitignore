@@ -1,0 +1,7 @@
+# 로컬 도구 설정 (Claude Code 미리보기 등)
+.claude/
+
+# 편집기 · OS 임시 파일
+.vscode/
+Thumbs.db
+desktop.ini

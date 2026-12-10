@@ -1,0 +1,190 @@
+/* =========================================================
+   sole — 활동 기록
+   기준: Figma 최종 프레임 › 활동 기록 · 시안 D — 인사이트 띠 + 타임라인
+         1440 × 1024 열림 504:41069 · 닫힘 504:41149
+   ≥1280: Figma 좌표 그대로 (조회 조건 칸 · 요약 칸은 Figma처럼 비율로 늘어남)
+   1024–1279 / 768–1023 / <768: Figma 시안 없음 → 제안 배치 (RESULT-06 §4)
+   글꼴(Pyeojin Gothic) 파일이 없어 대체 글꼴일 때도 위치가 같도록 글줄 높이를 Figma 높이로 고정
+   ========================================================= */
+
+.num-md { font: 400 24px/30px var(--font-numeric); }           /* num/md */
+.unit   { font: 600 16px/19px var(--font-ui); }                /* title/md */
+
+.act-title { white-space: nowrap; }                            /* display 44/54, y 96 */
+.act-content { margin-top: var(--space-8); display: flex; flex-direction: column; gap: var(--layout-gutter); }  /* y 182 */
+
+/* ---------- 조회 조건 + 기간 누적 요약 ---------- */
+.query-card { gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-5); }
+.query-fields {
+  display: grid; align-items: center; gap: var(--space-6);
+  grid-template-columns: 316fr 198fr 198fr 198fr auto;          /* 열림 316·198 · 닫힘 371·233 */
+}
+.period-options { display: flex; gap: var(--space-1); min-width: 0; }
+.query-fields .select { min-width: 0; }
+.query-divider { width: 100%; height: 1px; margin: 0; border: 0; background: var(--color-chart-grid-default); }
+
+.period-summary {
+  display: grid; align-items: center; column-gap: var(--space-6);
+  grid-template-columns: 200fr 872fr;                           /* 열림 200|872 · 닫힘 229|1003 */
+  padding-left: var(--space-2);
+}
+.period-summary__label { display: flex; flex-direction: column; gap: var(--space-1); white-space: nowrap; }
+.period-summary__title { font: 700 16px/19px var(--font-ui); }                                   /* title/md-strong */
+.period-summary__sub   { font: 500 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }  /* body/sm-medium */
+.period-stats { display: grid; grid-template-columns: 204fr 232fr 232fr 204fr; min-width: 0; }
+.period-stats > div { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; white-space: nowrap; }  /* Stat Large */
+.period-stats dt { font: 400 14px/17px var(--font-ui); color: var(--color-text-tertiary-default); }
+.period-stats dd { display: flex; align-items: baseline; gap: var(--space-1); margin: 0; }
+
+/* ---------- 인사이트 띠 ---------- */
+.insight-banner {
+  display: flex; align-items: center; gap: var(--space-8);
+  padding: 18px 28px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to right, #FCE3D1, #DBEBED);       /* insight-banner (DESIGN.md 7-1 #25) */
+}
+.insight { display: flex; flex-direction: column; gap: var(--space-1); white-space: nowrap; }
+.insight__label { font: 500 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }
+.insight__value { display: flex; align-items: baseline; gap: var(--space-2); }
+.insight__value strong { font: 700 16px/19px var(--font-ui); }
+.insight__note { font: 500 13px/16px var(--font-ui); color: var(--color-text-accent-default); }
+.insight__sep { flex: none; width: 1px; height: 32px; background: var(--color-border-divider-default); }
+.insight-link {
+  margin-left: auto; flex: none;
+  padding: 10px var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-background-sidebar-default);
+  font: 600 16px/19px var(--font-ui); white-space: pre;
+  transition: box-shadow .2s ease-out;
+}
+.insight-link span { margin-left: .5em; }
+.insight-link:hover { box-shadow: var(--shadow-card); }        /* hover: 제안값 */
+
+/* ---------- 전체 활동 기록 (타임라인) ---------- */
+.timeline-card { gap: var(--space-4); padding: var(--space-6) 28px var(--space-5); border-radius: var(--radius-lg); }
+.timeline-card__head { display: flex; align-items: center; justify-content: space-between; height: 24px; }
+.timeline-card__title { font: 700 20px/24px var(--font-ui); }    /* heading/sm */
+.sort-select { position: relative; display: inline-flex; align-items: center; gap: 6px; font: 500 13px/16px var(--font-ui); color: var(--color-text-secondary-default); cursor: pointer; }
+.sort-select select {
+  appearance: none; -webkit-appearance: none; border: 0; padding: 0; background: none;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.sort-select > span[aria-hidden] { font-size: 10px; pointer-events: none; }
+.sort-select:focus-within { outline: 2px solid var(--color-border-control-selected); outline-offset: 2px; border-radius: 4px; }
+.sort-select select:focus-visible { outline: none; }
+
+.timeline { display: flex; flex-direction: column; gap: var(--layout-gutter); margin: 0; padding: 0; list-style: none; }
+.tl-item { display: grid; grid-template-columns: 88px 16px minmax(0, 1fr); column-gap: var(--space-4); }
+.tl-when { display: flex; flex-direction: column; gap: 2px; padding-top: var(--space-3); white-space: nowrap; }
+.tl-date { font: 700 14px/17px var(--font-ui); }
+.tl-time { font: 500 13px/16px var(--font-ui); color: var(--color-text-tertiary-default); }
+.tl-item.is-selected .tl-date { color: var(--color-text-accent-default); }
+
+.tl-rail { position: relative; }
+.tl-rail::before {                                              /* 다음 점까지 이어지는 세로선 */
+  content: ""; position: absolute; left: 7px; top: 22px; width: 2px; height: calc(100% + var(--layout-gutter));
+  background: var(--color-chart-grid-default);
+}
+.tl-item:last-child .tl-rail::before { display: none; }
+.tl-rail::after {                                               /* 점 12 + 흰 테두리 3 */
+  content: ""; position: absolute; left: 2px; top: 16px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--color-icon-brand-active);
+  box-shadow: 0 0 0 3px var(--color-surface-card-default);
+}
+.tl-item--none .tl-rail::after { background: var(--color-icon-neutral-muted); }
+
+.tl-body {
+  display: flex; flex-direction: column; gap: var(--layout-gutter);
+  padding: var(--space-3) 18px;
+  border: 1px solid var(--color-border-control-default);
+  border-radius: 14px;
+  background: var(--color-background-page-default);
+  transition: border-color .2s ease-out, background-color .2s ease-out, box-shadow .2s ease-out;
+}
+.tl-body:hover { border-color: var(--color-border-control-strong); }   /* hover: 제안값 */
+.tl-item.is-selected .tl-body {
+  background: var(--color-surface-card-default);
+  box-shadow: 0 1px 4px rgb(48 51 54 / 10%);
+}
+.tl-line {
+  display: flex; align-items: center; gap: var(--space-3);
+  width: 100%; min-height: 29px; text-align: left; border-radius: 8px;
+}
+.tl-title { font: 700 16px/19px var(--font-ui); white-space: nowrap; }
+.tl-place { font: 500 13px/16px var(--font-ui); color: var(--color-text-tertiary-default); white-space: nowrap; }
+.tl-meta { margin-left: auto; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.tl-shoe { font: 500 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }
+.tl-stats { font: 400 12px/15px var(--font-numeric); white-space: pre; }      /* num/sm */
+
+.badge {                                                        /* Tag · Glass Alert / Glass Muted */
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  height: 29px; padding: 4px 10px;
+  border: 1px solid var(--color-border-control-default);
+  border-radius: var(--radius-full);
+  background: var(--color-background-page-default);
+  font: 400 12px/15px var(--font-ui);
+  color: var(--color-text-control-selected);
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-icon-brand-active); }
+.badge--muted { color: var(--color-text-secondary-default); }
+.badge--muted::before { background: var(--color-icon-neutral-muted); }
+
+.tl-note {
+  display: none; align-items: flex-start; gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: var(--color-background-page-default);
+}
+.tl-item.is-selected .tl-note { display: flex; }
+.tl-note__text { font: 500 13px/16px var(--font-ui); color: var(--color-text-control-selected); }
+.tl-note--none .tl-note__text { color: var(--color-text-secondary-default); }
+.tl-note__link { margin-left: auto; flex: none; font: 700 14px/17px var(--font-ui); white-space: nowrap; border-radius: 4px; }
+.tl-note__link:hover { text-decoration: underline; }           /* hover: 제안값 */
+
+.timeline-empty { padding: var(--space-6) 0; text-align: center; font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); }
+.timeline-card__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 19px; }
+.timeline-count { font: 500 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }
+.timeline-more { font: 600 16px/19px var(--font-ui); white-space: pre; border-radius: 4px; }
+.timeline-more span { margin-left: .5em; }
+.timeline-more:hover { color: var(--color-text-secondary-default); }   /* hover: 제안값 */
+.timeline-more[hidden] { display: none; }
+
+/* =========================================================
+   < 1280 — 조회 조건 두 줄 (기간 알약 한 줄 · 선택 상자 3 + 초기화)
+   ========================================================= */
+@media (max-width: 1279px) {
+  .query-fields { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; row-gap: var(--space-3); }
+  .period-options { grid-column: 1 / -1; }
+  .period-summary { grid-template-columns: 1fr; row-gap: var(--space-4); }   /* 요약 제목을 위로 → 수치 4칸이 전체 폭 */
+  .period-stats { column-gap: var(--space-4); }
+  .insight-banner { flex-wrap: wrap; row-gap: var(--space-3); column-gap: var(--space-6); }
+}
+
+/* < 1024: 타임라인 줄은 넘치면 줄바꿈 */
+@media (max-width: 1023px) {
+  .tl-line { flex-wrap: wrap; row-gap: var(--space-2); }
+}
+
+/* =========================================================
+   < 768 — 모바일 (기준 390): 한 줄로
+   ========================================================= */
+@media (max-width: 767px) {
+  .act-title { font-size: 34px; line-height: 42px; }           /* display 44 → 모바일 제안값 */
+  .act-content { margin-top: var(--space-5); }
+  .query-fields { grid-template-columns: 1fr; }
+  .period-options { overflow-x: auto; scrollbar-width: none; }
+  .query-fields .button-secondary { justify-self: start; }
+  .period-summary { padding-left: 0; }
+  .period-stats { grid-template-columns: 1fr 1fr; row-gap: var(--space-4); }
+  .insight-banner { flex-direction: column; align-items: flex-start; padding: var(--space-4) var(--space-5); }
+  .insight__sep { display: none; }
+  .insight, .insight__value { white-space: normal; flex-wrap: wrap; }
+  .insight-link { margin-left: 0; }
+  .timeline-card { padding: var(--space-5) var(--space-4); }
+  .tl-item { grid-template-columns: 52px 16px minmax(0, 1fr); column-gap: var(--space-2); }
+  .tl-body { padding: var(--space-3); }
+  .tl-meta { margin-left: 0; width: 100%; flex-wrap: wrap; row-gap: var(--space-2); }
+  .tl-note { flex-direction: column; }
+  .tl-note__text { white-space: normal; }
+  .tl-note__link { margin-left: 0; }
+}

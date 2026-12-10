@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sole · 나의 신발</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/shoes.css">
+</head>
+<!-- Figma: 장채은 › 최종 프레임 › 나의 신발 · 제목 옆 채움 시안 (A안 · 신발 탭 선택) (열림 504:40679 / 닫힘 504:40874) -->
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="app" data-sidebar="expanded">
+    <!-- ============ Sidebar (Menubar) ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+      <div class="sidebar__inner">
+        <div class="sidebar__logo-row">
+          <a class="sidebar__logo" href="index.html" aria-label="sole 대시보드">
+            <img class="logo-full" src="assets/img/logo-full.svg" width="100" height="59" alt="sole.">
+            <img class="logo-mark" src="assets/img/logo-mark.svg" width="23" height="39" alt="sole.">
+          </a>
+          <button class="icon-button sidebar__toggle" type="button" id="sidebarToggle"
+                  aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기">
+            <img class="icon-20" src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+
+        <nav class="nav">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">메뉴</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="index.html" title="대시보드">
+                <span class="nav-item__icon"><img class="icon-dashboard" src="assets/icons/nav-dashboard-group-default.svg" width="16" height="16" alt=""></span>
+                <span class="nav-item__label">대시보드</span></a></li>
+              <li><a class="nav-item" href="fit.html" title="착화감 분석">
+                <span class="nav-item__icon"><img src="assets/icons/nav-chart-line.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">착화감 분석</span></a></li>
+              <li><a class="nav-item is-active" href="shoes.html" aria-current="page" title="나의 신발">
+                <span class="nav-item__icon"><img class="icon-shoes" src="assets/icons/nav-shoes-group-active.svg" width="19" height="12" alt=""></span>
+                <span class="nav-item__label">나의 신발</span></a></li>
+              <li><a class="nav-item" href="activity.html" title="활동 기록">
+                <span class="nav-item__icon"><img src="assets/icons/nav-calendar.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">활동 기록</span></a></li>
+            </ul>
+          </div>
+          <hr class="nav__divider">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">개인</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="profile.html" title="발 프로필">
+                <span class="nav-item__icon"><img src="assets/icons/nav-foot.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">발 프로필</span></a></li>
+              <li><a class="nav-item" href="settings.html" title="설정">
+                <span class="nav-item__icon"><img src="assets/icons/nav-settings.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">설정</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ============ Top bar (Figma header-actions: 알림·계정) ============ -->
+    <header class="topbar">
+      <button class="icon-button topbar__menu" type="button" id="mobileMenu" aria-controls="sidebar" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <img class="topbar__logo" src="assets/img/logo-full.svg" width="72" height="42" alt="sole.">
+      <div class="topbar__actions">
+        <button class="bare-button" type="button" aria-label="알림">
+          <img src="assets/icons/bell-30.svg" width="30" height="30" alt="">
+        </button>
+        <button class="avatar" type="button" aria-label="내 계정">
+          <img src="assets/img/profile-160.png" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Main ============ -->
+    <main class="main main--shoes" id="main">
+      <!-- ----- page-header + 신발 추가하기 ----- -->
+      <div class="shoes-head">
+        <div class="shoes-head__title">
+          <h1 class="t-display">나의 신발</h1>
+          <p class="shoes-head__sub">보유 신발 3켤레 · 선택한 신발의 착용 기록과 상태를 확인하세요</p>
+        </div>
+        <button class="button-secondary button-secondary--lg" type="button" id="addShoe">＋ 신발 추가하기</button>
+      </div>
+
+      <!-- ----- 신발 탭 (가로 스크롤 · 양끝 흐림 + 넘기기 버튼) ----- -->
+      <div class="shoe-tabs" id="shoeTabs">
+        <div class="shoe-tabs__scroll" id="shoeTabsScroll">
+          <div class="shoe-tabs__list" role="tablist" aria-label="보유 신발" id="shoeTabList">
+            <!-- js/shoes.js 가 SHOES 데이터로 채움. JS 없이도 첫 탭은 보이도록 정적 마크업 유지 -->
+            <button class="shoe-tab is-selected" type="button" role="tab" aria-selected="true" aria-controls="shoePanel" id="stab-nike" data-shoe="nike">
+              <span class="shoe-tab__photo"><img src="assets/img/shoe-tab-nike.png" width="64" height="64" alt=""></span>
+              <span class="shoe-tab__text">
+                <span class="shoe-tab__label">일상 운동화 · Nike</span>
+                <span class="shoe-tab__info">Air Max 1 Ultra Moire · 235 mm · 쿠션 보통</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <span class="shoe-tabs__fade shoe-tabs__fade--prev" aria-hidden="true"></span>
+        <span class="shoe-tabs__fade shoe-tabs__fade--next" aria-hidden="true"></span>
+        <button class="icon-button shoe-tabs__nav shoe-tabs__nav--prev" type="button" id="tabsPrev" aria-label="이전 신발 보기" hidden>
+          <img src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+        </button>
+        <button class="icon-button shoe-tabs__nav shoe-tabs__nav--next" type="button" id="tabsNext" aria-label="다음 신발 보기">
+          <img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt="">
+        </button>
+      </div>
+
+      <!-- ----- 본문: 왼쪽 4열 밑창 마모 · 오른쪽 8열 카드 4장 ----- -->
+      <div class="shoes-body" id="shoePanel" role="tabpanel" aria-labelledby="stab-nike">
+
+        <!-- 신발 손상 상태 (White) -->
+        <article class="card card-wear">
+          <header class="card-header">
+            <h2 class="t-heading-md">신발 손상 상태</h2>
+            <p class="card-sub" id="wearSub">Nike Air Max 1 Ultra Moire · 왼쪽 신발</p>
+          </header>
+          <div class="wear-controls">
+            <div class="side-options" role="radiogroup" aria-label="왼쪽 · 오른쪽 신발">
+              <button class="side-option is-selected" type="button" role="radio" aria-checked="true" data-side="left">왼쪽</button>
+              <button class="side-option" type="button" role="radio" aria-checked="false" data-side="right">오른쪽</button>
+            </div>
+            <button class="button-secondary button-secondary--sm" type="button" id="compareBtn">이전 점검 비교</button>
+          </div>
+          <div class="wear-detail">
+            <figure class="wear-stage" id="wearStage" data-side="left">
+              <div class="wear-art">
+                <img class="wear-sole" src="assets/img/shoes-sole-nike.png" width="365" height="903" alt="">
+                <div class="wear-heat" aria-hidden="true">
+                  <img class="wear-heat__blob wear-heat__blob--glow" src="assets/img/wear-heat-glow.svg" alt="">
+                  <img class="wear-heat__blob wear-heat__blob--core" src="assets/img/wear-heat-core.svg" alt="">
+                  <img class="wear-heat__blob wear-heat__blob--fore" src="assets/img/wear-heat-mid.svg" alt="">
+                  <img class="wear-heat__blob wear-heat__blob--toe"  src="assets/img/wear-heat-low.svg" alt="">
+                </div>
+                <img class="wear-leader wear-leader--fore-line" src="assets/img/wear-leader-fore.svg" alt="">
+                <img class="wear-leader wear-leader--fore-dot"  src="assets/img/wear-leader-dot.svg" alt="">
+                <img class="wear-leader wear-leader--heel-line" src="assets/img/wear-leader-heel.svg" alt="">
+                <img class="wear-leader wear-leader--heel-dot"  src="assets/img/wear-leader-dot.svg" alt="">
+              </div>
+              <p class="wear-label wear-label--fore"><span class="wear-label__area">앞꿈치 안쪽</span><strong class="wear-label__now" id="wearFore">마모 보통</strong></p>
+              <p class="wear-label wear-label--heel"><span class="wear-label__area">뒤꿈치 바깥쪽</span><strong class="wear-label__now text-accent" id="wearHeel">마모 높음</strong></p>
+              <figcaption class="visually-hidden" id="wearCaption">밑창 사진 위 마모 표시: 앞꿈치 안쪽 마모 보통, 뒤꿈치 바깥쪽 마모 높음, 엄지 끝 마모 낮음</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <div class="shoes-right">
+          <div class="shoes-row shoes-row--top">
+            <!-- 체감 쿠션 변화 (Warm · 시안 2 눈금 링) -->
+            <article class="card card--warm card-cushion">
+              <header class="card-header">
+                <div class="card-title-row">
+                  <h2 class="t-heading-md">체감 쿠션 변화</h2>
+                  <p class="tag"><span class="tag__dot" aria-hidden="true"></span><span id="cushionTag">쿠션 상태 · 보통</span></p>
+                </div>
+                <p class="card-sub" id="cushionSub">일상 운동화 · 처음 착용 대비</p>
+              </header>
+              <div class="gauge" id="gauge" role="img" aria-label="">
+                <svg class="gauge__ticks" id="gaugeTicks" width="332" height="172" viewBox="44 0 332 172" aria-hidden="true"></svg>
+                <div class="gauge__center">
+                  <p class="gauge__value"><span class="gauge__num" id="cushionDelta">-1.6</span><span class="gauge__unit">점</span></p>
+                  <p class="gauge__caption"><span class="gauge__key" aria-hidden="true"></span>처음보다 줄어든 쿠션 · <span class="gauge__now">현재 <span class="num" id="cushionNowSmall">7.4</span> 점</span></p>
+                </div>
+              </div>
+              <dl class="split-legend split-legend--warm">
+                <div>
+                  <dt><span class="key key--fill" aria-hidden="true"></span>현재 쿠션</dt>
+                  <dd><span class="num-md" id="cushionNow">7.4</span><span class="unit">점</span></dd>
+                </div>
+                <div>
+                  <dt><span class="key key--line" aria-hidden="true"></span>처음 착용</dt>
+                  <dd><span class="num-md" id="cushionFirst">9.0</span><span class="unit">점</span></dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- 누적 착용 (Cool) -->
+            <article class="card card--cool card-wearing">
+              <header class="card-title-row">
+                <h2 class="t-heading-md">누적 착용</h2>
+                <p class="meta-chip" id="wearSince">2026.03.02부터</p>
+              </header>
+              <dl class="wearing-stats">
+                <div><dt>누적 착용 횟수</dt><dd><span class="num-md" id="statCount">128</span><span class="unit">회</span></dd></div>
+                <div><dt>누적 착용 시간</dt><dd><span class="num-md" id="statHours">486h</span></dd></div>
+                <div><dt>누적 이동 거리</dt><dd><span class="num-md" id="statKm">612km</span></dd></div>
+              </dl>
+              <dl class="split-legend split-legend--cool">
+                <div><dt>회당 평균 착용</dt><dd><span class="num-md" id="statPerHour">3.8h</span></dd></div>
+                <div><dt>회당 평균 거리</dt><dd><span class="num-md" id="statPerKm">4.8km</span></dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="shoes-row shoes-row--bottom">
+            <!-- 활동 비중 (White · 패딩 16) -->
+            <article class="card card--pad-16 card-share">
+              <header class="card-header">
+                <h2 class="t-heading-md">활동 비중</h2>
+                <p class="card-sub" id="shareSub">일상 운동화 · 이동 시간 기준 · 총 117h</p>
+              </header>
+              <div class="ratio">
+                <div class="ratio__bar" id="ratioBar" role="img" aria-label="걷기 84%, 달리기 16%">
+                  <span class="ratio__walk" id="ratioWalk" style="flex-grow:84"></span>
+                  <span class="ratio__run" id="ratioRun" style="flex-grow:16"></span>
+                </div>
+                <ul class="ratio__legend">
+                  <li><span class="ratio__dot ratio__dot--walk" aria-hidden="true"></span>
+                    <span class="ratio__stat"><span class="ratio__label" id="walkLabel">걷기 · 98h</span><span class="num-md" id="walkPct">84%</span></span></li>
+                  <li><span class="ratio__dot ratio__dot--run" aria-hidden="true"></span>
+                    <span class="ratio__stat"><span class="ratio__label" id="runLabel">달리기 · 19h</span><span class="num-md" id="runPct">16%</span></span></li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 다음 점검 (White · 패딩 16) -->
+            <article class="card card--pad-16 card-next">
+              <header class="card-title-row">
+                <h2 class="t-heading-md">다음 점검</h2>
+                <button class="bare-button" type="button" id="calendarBtn" aria-label="점검 일정 달력 열기">
+                  <img src="assets/icons/calendar-30.svg" width="30" height="30" alt="">
+                </button>
+              </header>
+              <div class="next-date">
+                <p class="next-date__date"><span class="num-lg" id="nextMonth">12</span><span class="unit">월</span><span class="num-lg" id="nextDay">14</span><span class="unit">일</span></p>
+                <p class="next-date__cycle" id="nextCycle">14일마다 점검 · 지난 점검 11월 30일</p>
+              </div>
+              <p class="next-hint"><span class="text-accent" id="nextArea">뒤꿈치 바깥쪽</span> 마모 확인</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/common.js"></script>
+  <script src="js/shoes.js"></script>
+</body>
+</html>

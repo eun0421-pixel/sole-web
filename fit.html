@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sole · 착화감 분석</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/fit.css">
+</head>
+<!-- Figma: 장채은 › 최종 프레임 › 착화감 분석 · 제목 옆 채움 시안 (열림 504:40079 / 닫힘 504:40379) -->
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="app" data-sidebar="expanded">
+    <!-- ============ Sidebar (Menubar) ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+      <div class="sidebar__inner">
+        <div class="sidebar__logo-row">
+          <a class="sidebar__logo" href="index.html" aria-label="sole 대시보드">
+            <img class="logo-full" src="assets/img/logo-full.svg" width="100" height="59" alt="sole.">
+            <img class="logo-mark" src="assets/img/logo-mark.svg" width="23" height="39" alt="sole.">
+          </a>
+          <button class="icon-button sidebar__toggle" type="button" id="sidebarToggle"
+                  aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기">
+            <img class="icon-20" src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+
+        <nav class="nav">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">메뉴</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="index.html" title="대시보드">
+                <span class="nav-item__icon"><img class="icon-dashboard" src="assets/icons/nav-dashboard-group-default.svg" width="16" height="16" alt=""></span>
+                <span class="nav-item__label">대시보드</span></a></li>
+              <li><a class="nav-item is-active" href="fit.html" aria-current="page" title="착화감 분석">
+                <span class="nav-item__icon"><img src="assets/icons/nav-chart-line-active.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">착화감 분석</span></a></li>
+              <li><a class="nav-item" href="shoes.html" title="나의 신발">
+                <span class="nav-item__icon"><img class="icon-shoes" src="assets/icons/nav-shoes-group.svg" width="19" height="12" alt=""></span>
+                <span class="nav-item__label">나의 신발</span></a></li>
+              <li><a class="nav-item" href="activity.html" title="활동 기록">
+                <span class="nav-item__icon"><img src="assets/icons/nav-calendar.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">활동 기록</span></a></li>
+            </ul>
+          </div>
+          <hr class="nav__divider">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">개인</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="profile.html" title="발 프로필">
+                <span class="nav-item__icon"><img src="assets/icons/nav-foot.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">발 프로필</span></a></li>
+              <li><a class="nav-item" href="settings.html" title="설정">
+                <span class="nav-item__icon"><img src="assets/icons/nav-settings.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">설정</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ============ Top bar (이 화면은 날짜 이동 없음 — Figma header-actions: 알림·계정) ============ -->
+    <header class="topbar">
+      <button class="icon-button topbar__menu" type="button" id="mobileMenu" aria-controls="sidebar" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <img class="topbar__logo" src="assets/img/logo-full.svg" width="72" height="42" alt="sole.">
+      <div class="topbar__actions">
+        <button class="bare-button" type="button" aria-label="알림">
+          <img src="assets/icons/bell-30.svg" width="30" height="30" alt="">
+        </button>
+        <button class="avatar" type="button" aria-label="내 계정">
+          <img src="assets/img/profile-160.png" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Main ============ -->
+    <main class="main main--fit" id="main">
+      <div class="fit-grid">
+
+        <!-- ----- 왼쪽 6열: 제목 + 신발 단면 ----- -->
+        <section class="fit-hero" aria-labelledby="pageTitle">
+          <div class="fit-header">
+            <div class="fit-header__title">
+              <h1 class="t-display" id="pageTitle">나의 착화감 분석</h1>
+              <p class="t-body-md text-secondary fit-header__profile">235mm ·　55kg　·　높은 발등　·　낮은 아치　·　넓은 발볼　·　뒤꿈치 착지</p>
+            </div>
+            <div class="foot-status">
+              <h2 class="t-title-sm">오늘의 발 상태</h2>
+              <ul class="status-tags">
+                <li class="status-tag status-tag--pressure t-body-md">약간의 부종</li>
+                <li class="status-tag status-tag--fatigue t-body-md">뒤꿈치 피로</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="fit-stage" aria-label="신발 착용 단면: 뒤꿈치 피로감 6.8">
+            <img class="fit-stage__shoe" src="assets/img/fit-shoe.png" width="949" height="887" alt="발 모양 라스트가 깔창 위에 놓인 모습, 뒤꿈치 부분이 주황색으로 표시됨">
+            <img class="fit-stage__glow" src="assets/img/fit-heel-glow.svg" alt="">
+            <span class="fit-stage__label">뒤꿈치 피로감</span>
+            <span class="fit-stage__value" id="stageValue">6.8</span>
+            <img class="fit-stage__leader" src="assets/img/fit-leader.svg" alt="">
+            <span class="fit-stage__dot" aria-hidden="true"></span>
+            <div class="fit-stage__sole"><img src="assets/img/fit-sole.svg" alt=""></div>
+          </figure>
+        </section>
+
+        <!-- ----- 가운데 3열: Control Panel ----- -->
+        <section class="control-panel" aria-labelledby="cpTitle">
+          <h2 class="t-heading-sm" id="cpTitle" lang="en">Control Panel</h2>
+
+          <div class="field">
+            <label class="field__label t-body-sm" for="fView">관찰 방향</label>
+            <div class="select">
+              <select id="fView" data-default="problem">
+                <option value="problem" selected>문제 지점: 발볼 · 뒤꿈치</option>
+                <option value="ball">발볼</option>
+                <option value="heel">뒤꿈치</option>
+                <option value="all">발 전체</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label t-body-sm" for="fShoe">착용 신발</label>
+            <div class="select">
+              <select id="fShoe" data-default="daily">
+                <option value="daily" selected>일상 운동화</option>
+                <option value="running">러닝화</option>
+                <option value="slipon">슬립온</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__label t-body-sm">활동 유형</legend>
+            <div class="option-grid" role="radiogroup" aria-label="활동 유형" data-group="activity">
+              <button class="option option--icon is-selected" type="button" role="radio" aria-checked="true" data-value="walk">
+                <svg class="option__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 6 9.6 11.5M10.4 7.5 13.2 10M10.4 7.5 7.6 9.8M9.6 11.5l2.8 2.9.6 3.6M9.6 11.5 7.4 18"/><circle cx="11" cy="3.2" r="1.8" fill="currentColor" stroke="none"/></svg>
+                <span class="option__label">걷기</span>
+              </button>
+              <button class="option option--icon" type="button" role="radio" aria-checked="false" data-value="run">
+                <svg class="option__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.4 6 9.6 11M11.8 7l2.8 2.2M11.8 7l-3.4.4L6.6 10M9.6 11l3.6 2-1 4.8M9.6 11l-2.4 3.6H3.6"/><circle cx="13.2" cy="3.2" r="1.8" fill="currentColor" stroke="none"/></svg>
+                <span class="option__label">달리기</span>
+              </button>
+              <button class="option option--icon" type="button" role="radio" aria-checked="false" data-value="stand">
+                <svg class="option__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6v5.5M10 7.5l-3 3M10 7.5l3 3M10 11.5 8.5 18M10 11.5l1.5 6.5"/><circle cx="10" cy="3.2" r="1.8" fill="currentColor" stroke="none"/></svg>
+                <span class="option__label">서 있기</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field__label t-body-sm">지면 유형</legend>
+            <div class="option-grid" role="radiogroup" aria-label="지면 유형" data-group="ground">
+              <button class="option option--thumb is-selected" type="button" role="radio" aria-checked="true" data-value="asphalt">
+                <img src="assets/img/ground-asphalt.svg" width="72" height="52" alt=""><span class="option__label">아스팔트</span></button>
+              <button class="option option--thumb" type="button" role="radio" aria-checked="false" data-value="brick">
+                <img src="assets/img/ground-brick.svg" width="72" height="52" alt=""><span class="option__label">보도블록</span></button>
+              <button class="option option--thumb" type="button" role="radio" aria-checked="false" data-value="track">
+                <img src="assets/img/ground-track.svg" width="72" height="52" alt=""><span class="option__label">트랙</span></button>
+              <button class="option option--thumb" type="button" role="radio" aria-checked="false" data-value="grass">
+                <img src="assets/img/ground-grass.svg" width="72" height="52" alt=""><span class="option__label">잔디</span></button>
+              <button class="option option--thumb" type="button" role="radio" aria-checked="false" data-value="dirt">
+                <img src="assets/img/ground-dirt.svg" width="69" height="52" alt=""><span class="option__label">흙길</span></button>
+              <button class="option option--thumb" type="button" role="radio" aria-checked="false" data-value="indoor">
+                <img src="assets/img/ground-indoor.svg" width="72" height="52" alt=""><span class="option__label">실내</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field__label t-body-sm">착지 유형</legend>
+            <div class="option-grid" role="radiogroup" aria-label="착지 유형" data-group="landing">
+              <button class="option option--chip is-selected" type="button" role="radio" aria-checked="true" data-value="heel"><span class="option__label">뒤꿈치</span></button>
+              <button class="option option--chip" type="button" role="radio" aria-checked="false" data-value="mid"><span class="option__label">발 중앙</span></button>
+              <button class="option option--chip" type="button" role="radio" aria-checked="false" data-value="fore"><span class="option__label">앞꿈치</span></button>
+            </div>
+          </fieldset>
+
+          <button class="button-secondary t-title-sm" type="button" id="filterReset">필터 초기화</button>
+        </section>
+
+        <!-- ----- 오른쪽 3열: 카드 2장 ----- -->
+        <div class="fit-right">
+          <!-- Card · Warm : 시간별 감각 변화 -->
+          <article class="card card--warm card--pad-16 card-trend">
+            <header class="card-header">
+              <div class="card-title-row">
+                <h2 class="t-heading-md">시간별 감각 변화</h2>
+                <div class="select select--sm">
+                  <select id="trendMetric" aria-label="감각 선택">
+                    <option value="fatigue" selected>피로감</option>
+                    <option value="pressure">압박감</option>
+                    <option value="pain">통증</option>
+                    <option value="cushion">쿠션감</option>
+                  </select>
+                </div>
+              </div>
+              <p class="t-body-md" id="trendSummary">오래 신으면 피로감이 빨리 쌓여요</p>
+            </header>
+            <div class="trend-score">
+              <p><span class="t-num-lg" id="trendScore">6.8</span><span class="t-num-sm"> / 10</span></p>
+              <p class="t-num-sm" id="trendDelta">+5.8</p>
+            </div>
+            <div class="chart trend-chart" id="trendChart" role="img" aria-label="">
+              <svg class="trend-chart__svg" viewBox="0 0 244 235" preserveAspectRatio="none" aria-hidden="true">
+                <g class="trend-chart__grid">
+                  <line x1="18.78" x2="238.28" y1="13.07" y2="13.07"/>
+                  <line x1="18.78" x2="238.28" y1="100.23" y2="100.23"/>
+                  <line x1="18.78" x2="238.28" y1="187.44" y2="187.44"/>
+                </g>
+                <polyline class="trend-chart__line trend-chart__line--b" id="trendLineB" points=""/>
+                <polyline class="trend-chart__line trend-chart__line--a" id="trendLineA" points=""/>
+              </svg>
+              <span class="trend-y" style="top:4.56px">10</span>
+              <span class="trend-y" style="top:91.72px">5</span>
+              <span class="trend-y" style="top:178.53px">0</span>
+              <span class="trend-x" style="left:8.15%">시작</span>
+              <span class="trend-x" style="left:30.75%">30분</span>
+              <span class="trend-x" style="left:52.21%">1h</span>
+              <span class="trend-x" style="left:74.56%">2h</span>
+              <span class="trend-x" style="left:96.88%">3h</span>
+              <ul class="trend-legend" aria-hidden="true">
+                <li><span class="trend-legend__line trend-legend__line--a"></span>일상 운동화</li>
+                <li><span class="trend-legend__line trend-legend__line--b"></span>러닝화</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card · Cool : 착용 조건별 감각 비교 -->
+          <article class="card card--cool card--pad-16 card-compare">
+            <header class="card-header">
+              <h2 class="t-heading-md">착용 조건별 감각 비교</h2>
+              <div class="compare-tabs" role="tablist" aria-label="비교 기준">
+                <button class="tab-sm is-selected" role="tab" aria-selected="true" aria-controls="compareChart" id="ctab-shoe" data-set="shoe">신발별</button>
+                <button class="tab-sm" role="tab" aria-selected="false" aria-controls="compareChart" id="ctab-ground" data-set="ground" tabindex="-1">지면별</button>
+                <button class="tab-sm" role="tab" aria-selected="false" aria-controls="compareChart" id="ctab-landing" data-set="landing" tabindex="-1">착지별</button>
+              </div>
+            </header>
+            <div class="chart compare-chart" id="compareChart" role="tabpanel" aria-labelledby="ctab-shoe">
+              <span class="cc-axis" style="left:24.87%">0</span>
+              <span class="cc-axis" style="left:60.28%">5</span>
+              <span class="cc-axis" style="left:95.69%">10</span>
+              <span class="cc-vline" style="left:24.87%"></span>
+              <span class="cc-vline" style="left:60.28%"></span>
+              <span class="cc-vline" style="left:95.69%"></span>
+              <div class="cc-rows" id="compareRows"></div>
+              <ul class="cc-legend" id="compareLegend"></ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- ----- 아래 12열: 보행 중 발에 가해지는 힘 ----- -->
+        <section class="gait" aria-labelledby="gaitTitle">
+          <div class="gait__header">
+            <h2 class="t-heading-sm" id="gaitTitle">보행 중 발에 가해지는 힘</h2>
+            <p class="gait__load"><span class="t-body-lg text-secondary">현재 하중 강도 | </span><strong class="gait__load-value">보통</strong></p>
+          </div>
+          <div class="gait-scroll">
+            <div class="gait-chart" role="img" aria-label="한 걸음 동안의 하중: 초기 접촉 뒤 커져 발바닥 접촉에서 두 번 정점을 찍고 발끝 밀기 뒤 줄어듦. 지금은 발바닥 접촉 단계">
+              <span class="gait-bar gait-bar--cool"   style="left:29.022%;height:4.77px"></span>
+              <span class="gait-bar gait-bar--cool"   style="left:32.580%;height:28.62px"></span>
+              <span class="gait-bar gait-bar--cool"   style="left:36.138%;height:62px"></span>
+              <span class="gait-bar gait-bar--mix"    style="left:39.696%;height:100.15px"></span>
+              <span class="gait-bar gait-bar--warm"   style="left:43.254%;height:104.92px"></span>
+              <span class="gait-bar gait-bar--warm"   style="left:46.812%;height:93.48px"></span>
+              <span class="gait-bar gait-bar--near"   style="left:50.370%;height:79.17px"></span>
+              <span class="gait-bar gait-bar--current" style="left:53.928%;height:76.31px"></span>
+              <span class="gait-bar gait-bar--warm"   style="left:57.486%;height:82.98px"></span>
+              <span class="gait-bar gait-bar--warm"   style="left:61.044%;height:98.25px"></span>
+              <span class="gait-bar gait-bar--warm"   style="left:64.602%;height:106.83px"></span>
+              <span class="gait-bar gait-bar--mix"    style="left:68.160%;height:95.38px"></span>
+              <span class="gait-bar gait-bar--cool"   style="left:71.717%;height:74.4px"></span>
+              <span class="gait-bar gait-bar--cool"   style="left:75.275%;height:45.78px"></span>
+              <span class="gait-bar gait-bar--cool"   style="left:78.833%;height:14.31px"></span>
+              <img class="gait-marker" src="assets/icons/gait-run.svg" width="24" height="24" alt="" style="left:55.357%">
+              <span class="gait-line"></span>
+              <span class="gait-node gait-node--start"></span>
+              <span class="gait-node" style="left:29.166%"></span>
+              <span class="gait-node" style="left:53.080%"></span>
+              <span class="gait-node" style="left:63.768%"></span>
+              <span class="gait-node gait-node--end"></span>
+              <span class="gait-step gait-step--start" style="left:0.593%">착지 전</span>
+              <span class="gait-step" style="left:29.025%">초기 접촉</span>
+              <span class="gait-step" style="left:52.968%">발바닥 접촉</span>
+              <span class="gait-step" style="left:63.668%">발끝 밀기</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/common.js"></script>
+  <script src="js/fit.js"></script>
+</body>
+</html>

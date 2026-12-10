@@ -1,0 +1,238 @@
+/* =========================================================
+   sole — 나의 신발
+   기준: Figma 최종 프레임 › 나의 신발 · 제목 옆 채움 시안 (A안 · 신발 탭 선택)
+         1440 × 1024 열림 504:40679 · 닫힘 504:40874
+   ≥1280: Figma 좌표 그대로 (본문 열림 372 | 754, 닫힘 424 | 862 — 비율 그대로 늘어남)
+   1024–1279 / 768–1023 / <768: Figma 시안 없음 → 제안 배치 (RESULT-05 §3)
+   글꼴(Pyeojin Gothic) 파일이 없어 대체 글꼴로 보일 때도 위치가 같도록 글줄 높이를 Figma 높이로 고정
+   ========================================================= */
+
+.main--shoes .t-heading-md { line-height: 26px; white-space: nowrap; }   /* heading/md 22 → 26 */
+/* .card-sub · .card-title-row · .tag · .meta-chip 은 main.css 공통 */
+
+.num-md { font: 400 24px/30px var(--font-numeric); }           /* num/md */
+.num-lg { font: 400 32px/40px var(--font-numeric); }           /* num/lg */
+.unit   { font: 600 16px/19px var(--font-ui); }                /* title/md */
+
+/* ---------- page-header + 신발 추가하기 ---------- */
+.shoes-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+.shoes-head__title { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.shoes-head__sub { font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); }
+
+/* ---------- 신발 탭 (Shoe Tab · 밑줄형) ---------- */
+.shoe-tabs { position: relative; margin-top: var(--space-6); height: 74px; }      /* y 207 */
+.shoe-tabs__scroll {
+  height: 100%; overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; scroll-behavior: smooth;
+}
+.shoe-tabs__scroll::-webkit-scrollbar { display: none; }
+.shoe-tabs__list { display: flex; align-items: flex-start; gap: var(--space-8); width: max-content; }
+
+.shoe-tab {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid transparent;
+  text-align: left; white-space: nowrap;
+  border-radius: 12px 12px 0 0;
+}
+.shoe-tab.is-selected { border-bottom-color: var(--color-icon-brand-active); }
+.shoe-tab__photo {
+  position: relative; flex: none; width: 64px; height: 64px;
+  border-radius: 12px; overflow: hidden;
+  display: grid; place-items: center;
+}
+.shoe-tab__photo img { width: 64px; height: 64px; }
+.shoe-tab__photo--empty { background: var(--color-surface-control-subtle); }            /* 사진 없음 */
+.shoe-tab__photo--empty img { width: 28.5px; height: 18.5px; margin-top: -1.25px; }   /* icon/30/shoes */
+.shoe-tab__text { display: flex; flex-direction: column; gap: var(--space-1); }
+.shoe-tab__label { font: 600 18px/21px var(--font-ui); color: var(--color-text-primary-default); }   /* title/lg */
+.shoe-tab.is-selected .shoe-tab__label { font: 700 22px/26px var(--font-ui); }                     /* heading/md */
+.shoe-tab__info { display: none; font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); }
+.shoe-tab.is-selected .shoe-tab__info { display: block; }
+.shoe-tab:not(.is-selected):hover .shoe-tab__label { color: var(--color-text-secondary-default); }  /* hover: 제안값 */
+
+.shoe-tabs__fade {
+  position: absolute; top: 0; width: 160px; height: 74px; pointer-events: none;
+  opacity: 0; transition: opacity .2s ease-out;
+}
+.shoe-tabs__fade--next { right: 0; background: linear-gradient(to right, rgb(248 250 250 / 0), #F8FAFA 60%, #F8FAFA); }
+.shoe-tabs__fade--prev { left: 0;  background: linear-gradient(to left,  rgb(248 250 250 / 0), #F8FAFA 60%, #F8FAFA); }
+.shoe-tabs.can-next .shoe-tabs__fade--next,
+.shoe-tabs.can-prev .shoe-tabs__fade--prev { opacity: 1; }
+.shoe-tabs__nav { position: absolute; top: 18px; }
+.shoe-tabs__nav[hidden] { display: none; }
+.shoe-tabs__nav--next { right: 0; }
+.shoe-tabs__nav--prev { left: 0; }
+
+/* =========================================================
+   본문
+   ========================================================= */
+.shoes-body {
+  margin-top: var(--space-8);                                   /* y 313 */
+  display: grid; grid-template-columns: 372fr 754fr;            /* 열림 372|754 · 닫힘 424|862 */
+  gap: var(--layout-gutter);
+}
+.shoes-right { display: flex; flex-direction: column; gap: var(--layout-gutter); min-width: 0; }
+.shoes-row { display: grid; gap: var(--layout-gutter); min-width: 0; }
+.shoes-row--top    { grid-template-columns: 467fr 277fr; }      /* 열림 467|277 · 닫힘 534|318 */
+.shoes-row--bottom { grid-template-columns: 1fr 1fr; }          /* 열림 372|372 · 닫힘 425|427 */
+
+/* ---------- 신발 손상 상태 ---------- */
+.card-wear { gap: var(--space-4); }
+.wear-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.side-options { display: flex; gap: var(--space-1); }
+/* .side-option(알약 선택) 모양은 main.css 공통 */
+
+.wear-detail { position: relative; flex: 1 1 auto; min-height: 499px; }
+.wear-stage { position: relative; width: 324px; height: 499px; margin: 0; }
+.wear-stage > *, .wear-art > * { position: absolute; }
+.wear-art { inset: 0; transition: transform .25s ease-out; }
+.wear-sole { left: 71px; top: 24px; width: 182.5px; height: 451.25px; max-width: none; }
+.wear-heat {                                                   /* 밑창 모양으로 잘림 */
+  left: 71px; top: 24px; width: 182.5px; height: 451.25px;
+  -webkit-mask: url("../assets/img/shoes-sole-nike.png") 0 0 / 100% 100% no-repeat;
+          mask: url("../assets/img/shoes-sole-nike.png") 0 0 / 100% 100% no-repeat;
+}
+.wear-heat__blob { position: absolute; max-width: none; transition: opacity .25s ease-out; }
+.wear-heat__blob--glow { left: 58.06px;  top: 339.09px; width: 145px;  height: 102.5px; transform: rotate(-60deg); }  /* 뒤꿈치 바깥쪽 · 높음 */
+.wear-heat__blob--core { left: 89.24px;  top: 366.73px; width: 90px;   height: 60px;    transform: rotate(-60deg); }
+.wear-heat__blob--fore { left: -23.75px; top: 85px;     width: 110px;  height: 92.5px;  transform: rotate(70deg); }   /* 앞꿈치 안쪽 · 보통 */
+.wear-heat__blob--toe  { left: 25px;     top: -1.25px;  width: 62.5px; height: 50px; }                                /* 엄지 끝 · 낮음 */
+.wear-leader { opacity: .37; max-width: none; }
+.wear-leader--fore-line { left: 69px;  top: 154.75px; width: 38.936px; height: 6.25px; }
+.wear-leader--fore-dot  { left: 105px; top: 151px;    width: 9px; height: 9px; }
+.wear-leader--heel-line { left: 198px; top: 417.5px;  width: 31px; height: 7px; }
+.wear-leader--heel-dot  { left: 191px; top: 413px;    width: 9px; height: 9px; }
+
+.wear-label { display: flex; flex-direction: column; gap: var(--space-1); white-space: nowrap; }
+.wear-label__area { font: 400 16px/19px var(--font-ui); color: var(--color-text-tertiary-default); }   /* body/lg */
+.wear-label__now  { font: 600 18px/21px var(--font-ui); color: var(--color-text-primary-default); }    /* title/lg */
+.wear-label__now.text-accent { color: var(--color-text-accent-default); }
+.wear-label--fore { left: 0;     top: 127px; }
+.wear-label--heel { right: 0;    top: 391px; }   /* Figma x 237 · 폭 87 = 오른쪽 끝 324 에 맞춤 (대체 글꼴이 넓어도 안 넘침) */
+
+/* 오른쪽 신발: 밑창·마모·지시선을 좌우 반전, 라벨은 반대편으로 */
+.wear-stage[data-side="right"] .wear-art { transform: scaleX(-1); }
+.wear-stage[data-side="right"] .wear-label--fore { left: auto; right: 0; align-items: flex-end; }
+.wear-stage[data-side="right"] .wear-label--heel { right: auto; left: 0; }
+
+/* ---------- 체감 쿠션 변화 (Warm · 눈금 링) ---------- */
+.card-cushion { justify-content: space-between; gap: var(--space-4); }
+.card-cushion .card-title-row { height: 29px; }
+
+.gauge { position: relative; height: 172px; }
+.gauge__ticks { position: absolute; left: 50%; top: 0; transform: translateX(-50%); max-width: 100%; height: auto; overflow: visible; }
+.gauge__ticks line { stroke-width: 4; stroke-linecap: round; }
+.gauge__center {
+  position: absolute; left: 50%; top: 73px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  white-space: nowrap;
+}
+.gauge__value { display: flex; align-items: baseline; gap: 6px; }
+.gauge__num  { font: 400 64px/80px var(--font-numeric); }     /* num/hero */
+.gauge__unit { font: 600 18px/21px var(--font-ui); }           /* title/lg */
+.gauge__caption {
+  display: flex; align-items: center; gap: 6px; height: 15px;
+  font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default);
+}
+.gauge__key { flex: none; width: 8px; height: 8px; border-radius: 2px; border: 1px solid var(--color-chart-grid-warm); background: var(--color-surface-card-default); }
+.gauge__now { display: inline-flex; align-items: baseline; gap: var(--space-1); }
+.gauge__now .num { font: 400 12px/15px var(--font-numeric); }  /* num/sm */
+
+.split-legend {                                                  /* 쿠션 legend · 누적 착용 per-wear (같은 높이) */
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid rgb(77 32 32 / 24%);                     /* border/divider/on-gradient α0.24 */
+}
+.split-legend > div { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.split-legend dt { display: flex; align-items: center; gap: 6px; font: 400 13px/16px var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
+.split-legend dd { display: flex; align-items: baseline; gap: 2px; margin: 0; white-space: nowrap; }
+.key { flex: none; width: 8px; height: 8px; border-radius: 2px; }
+.key--fill { background: var(--color-chart-shoe-daily); }
+.key--line { border: 1.5px solid var(--color-chart-shoe-daily); }
+.split-legend--cool { grid-template-columns: 128px 129px; border-top-color: rgb(29 52 58 / 24%); }  /* border/divider/on-cool α0.24 */
+
+/* ---------- 누적 착용 (Cool) ---------- */
+.card-wearing { justify-content: space-between; gap: var(--space-4); }
+.card-wearing .card-title-row { height: 28px; }
+.wearing-stats { display: flex; flex-direction: column; gap: var(--space-4); }
+.wearing-stats > div { display: flex; flex-direction: column; gap: var(--space-1); }
+.wearing-stats dt { font: 400 13px/16px var(--font-ui); white-space: nowrap; }
+.wearing-stats dd { display: flex; align-items: baseline; gap: var(--space-1); margin: 0; white-space: nowrap; }
+
+/* ---------- 활동 비중 ---------- */
+.card-share { gap: var(--space-5); }
+.ratio { display: flex; flex-direction: column; gap: var(--space-4); }
+.ratio__bar { display: flex; gap: var(--space-1); height: 12px; }
+.ratio__bar > span { flex: 1 1 0; min-width: 12px; border-radius: var(--radius-full); transition: flex-grow .3s ease-out; }
+.ratio__walk { background: var(--color-chart-line-strong); }
+.ratio__run  { background: var(--color-surface-tag-light); }
+.ratio__legend { display: flex; gap: var(--space-6); }
+.ratio__legend li { display: flex; align-items: flex-start; gap: var(--space-2); }
+.ratio__dot { flex: none; width: 8px; height: 8px; margin-top: 4px; border-radius: 50%; }
+.ratio__dot--walk { background: var(--color-chart-line-strong); }
+.ratio__dot--run  { background: var(--color-surface-tag-light); }
+.ratio__stat { display: flex; flex-direction: column; gap: var(--space-1); white-space: nowrap; }
+.ratio__label { font: 400 13px/16px var(--font-ui); color: var(--color-text-tertiary-default); }
+
+/* ---------- 다음 점검 ---------- */
+.card-next { justify-content: space-between; gap: var(--space-4); }
+.card-next .card-title-row { height: 30px; }
+.next-date { display: flex; flex-direction: column; gap: var(--space-1); }
+.next-date__date { display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+.next-date__cycle { font: 400 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }
+.next-hint { font: 400 20px/24px var(--font-ui); color: var(--color-text-secondary-default); }   /* body/xl */
+
+/* =========================================================
+   ≥1280 — Figma 좌표 그대로
+   ========================================================= */
+@media (min-width: 1280px) {
+  .shoes-body { height: 662px; }                                  /* 313 → 975 */
+  .shoes-row--top { height: 440px; flex: none; }
+  .shoes-row--bottom { flex: 1 1 auto; min-height: 0; }
+}
+
+/* =========================================================
+   < 1280 — 카드 배치 다시 짜기 (오른쪽 열 묶음을 풀어 한 그리드로)
+   ========================================================= */
+@media (max-width: 1279px) {
+  .shoes-body {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "wear cushion" "wear wearing" "share next";
+  }
+  .shoes-right, .shoes-row { display: contents; }
+  .card-wear     { grid-area: wear; }
+  .card-cushion  { grid-area: cushion; }
+  .card-wearing  { grid-area: wearing; }
+  .card-share    { grid-area: share; }
+  .card-next     { grid-area: next; }
+  .wear-detail { display: flex; }
+  .wear-stage { margin: auto; flex: none; }                       /* 카드가 길어져도 가운데 */
+  .wearing-stats { margin-block: var(--space-6); }
+  .card-next .next-date { margin-block: var(--space-6); }
+}
+
+/* 768–1023: 손상 카드를 위에 가로 전체로 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .shoes-body { grid-template-areas: "wear wear" "cushion wearing" "share next"; }
+}
+
+/* =========================================================
+   < 768 — 모바일 (기준 390): 한 줄로
+   ========================================================= */
+@media (max-width: 767px) {
+  .shoes-head { flex-wrap: wrap; align-items: flex-start; }
+  .shoes-head .t-display { font-size: 34px; line-height: 42px; }   /* display 44 → 모바일 제안값 */
+  .shoes-head__title { gap: var(--space-2); }
+  .shoes-head__sub { white-space: normal; word-break: keep-all; }
+  .shoe-tabs { margin-top: var(--space-5); }
+  .shoe-tabs__fade { width: 72px; }
+  .shoes-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "wear" "cushion" "wearing" "share" "next"; margin-top: var(--space-6); }
+  .card-sub { white-space: normal; }
+  .split-legend--cool { grid-template-columns: 1fr 1fr; }
+  .next-hint { font-size: 18px; line-height: 22px; }
+}
+
+@media (max-width: 359px) {
+  .wear-stage { transform: scale(.9); transform-origin: top center; }
+}

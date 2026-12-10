@@ -1,0 +1,19 @@
+<svg width="145" height="102.5" viewBox="0 0 145 102.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="wear-heat/&#235;&#146;&#164;&#234;&#191;&#136;&#236;&#185;&#152; &#235;&#176;&#148;&#234;&#185;&#165;&#236;&#170;&#189; &#194;&#183; &#235;&#134;&#146;&#236;&#157;&#140; (glow)" filter="url(#filter0_f_0_60)">
+<ellipse cx="72.5" cy="51.25" rx="60" ry="38.75" fill="url(#paint0_radial_0_60)" fill-opacity="0.65"/>
+</g>
+<defs>
+<filter id="filter0_f_0_60" x="0" y="0" width="145" height="102.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="6.25" result="effect1_foregroundBlur_0_60"/>
+</filter>
+<radialGradient id="paint0_radial_0_60" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(72.5 51.25) scale(60 38.75)">
+<stop stop-color="#F8B997"/>
+<stop offset="0.3" stop-color="#F8B997"/>
+<stop offset="0.6" stop-color="#FBD2AF"/>
+<stop offset="0.85" stop-color="#FCE2A1"/>
+<stop offset="1" stop-color="#FCE2A1"/>
+</radialGradient>
+</defs>
+</svg>

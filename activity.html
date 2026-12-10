@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sole · 활동 기록</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/activity.css">
+</head>
+<!-- Figma: 장채은 › 최종 프레임 › 활동 기록 · 시안 D — 인사이트 띠 + 타임라인 (열림 504:41069 / 닫힘 504:41149) -->
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="app" data-sidebar="expanded">
+    <!-- ============ Sidebar (Menubar) ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+      <div class="sidebar__inner">
+        <div class="sidebar__logo-row">
+          <a class="sidebar__logo" href="index.html" aria-label="sole 대시보드">
+            <img class="logo-full" src="assets/img/logo-full.svg" width="100" height="59" alt="sole.">
+            <img class="logo-mark" src="assets/img/logo-mark.svg" width="23" height="39" alt="sole.">
+          </a>
+          <button class="icon-button sidebar__toggle" type="button" id="sidebarToggle"
+                  aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기">
+            <img class="icon-20" src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+
+        <nav class="nav">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">메뉴</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="index.html" title="대시보드">
+                <span class="nav-item__icon"><img class="icon-dashboard" src="assets/icons/nav-dashboard-group-default.svg" width="16" height="16" alt=""></span>
+                <span class="nav-item__label">대시보드</span></a></li>
+              <li><a class="nav-item" href="fit.html" title="착화감 분석">
+                <span class="nav-item__icon"><img src="assets/icons/nav-chart-line.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">착화감 분석</span></a></li>
+              <li><a class="nav-item" href="shoes.html" title="나의 신발">
+                <span class="nav-item__icon"><img class="icon-shoes" src="assets/icons/nav-shoes-group.svg" width="19" height="12" alt=""></span>
+                <span class="nav-item__label">나의 신발</span></a></li>
+              <li><a class="nav-item is-active" href="activity.html" aria-current="page" title="활동 기록">
+                <span class="nav-item__icon"><img src="assets/icons/nav-calendar-active.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">활동 기록</span></a></li>
+            </ul>
+          </div>
+          <hr class="nav__divider">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">개인</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="profile.html" title="발 프로필">
+                <span class="nav-item__icon"><img src="assets/icons/nav-foot.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">발 프로필</span></a></li>
+              <li><a class="nav-item" href="settings.html" title="설정">
+                <span class="nav-item__icon"><img src="assets/icons/nav-settings.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">설정</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ============ Top bar (Figma header-actions: 알림·계정) ============ -->
+    <header class="topbar">
+      <button class="icon-button topbar__menu" type="button" id="mobileMenu" aria-controls="sidebar" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <img class="topbar__logo" src="assets/img/logo-full.svg" width="72" height="42" alt="sole.">
+      <div class="topbar__actions">
+        <button class="bare-button" type="button" aria-label="알림">
+          <img src="assets/icons/bell-30.svg" width="30" height="30" alt="">
+        </button>
+        <button class="avatar" type="button" aria-label="내 계정">
+          <img src="assets/img/profile-160.png" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Main ============ -->
+    <main class="main main--activity" id="main">
+      <h1 class="t-display act-title">활동 기록</h1>
+
+      <div class="act-content">
+        <!-- ----- 조회 조건 + 기간 누적 요약 ----- -->
+        <section class="card query-card" aria-label="조회 조건과 기간 누적 요약">
+          <div class="query-fields">
+            <div class="period-options" role="radiogroup" aria-label="조회 기간">
+              <button class="side-option" type="button" role="radio" aria-checked="false" data-period="7">최근 7일</button>
+              <button class="side-option is-selected" type="button" role="radio" aria-checked="true" data-period="30">최근 30일</button>
+              <button class="side-option" type="button" role="radio" aria-checked="false" data-period="all">전체</button>
+              <button class="side-option" type="button" role="radio" aria-checked="false" data-period="custom">직접 선택</button>
+            </div>
+            <div class="select">
+              <select id="fShoe" aria-label="착용 신발">
+                <option value="" selected>신발 전체</option>
+                <option>일상 운동화</option>
+                <option>러닝화</option>
+                <option>슬립온</option>
+              </select>
+            </div>
+            <div class="select">
+              <select id="fActivity" aria-label="활동 유형">
+                <option value="" selected>활동 전체</option>
+                <option>평지 보행</option>
+                <option>경사로 보행</option>
+                <option>장시간 서 있기</option>
+                <option>비포장도로 보행</option>
+              </select>
+            </div>
+            <div class="select">
+              <select id="fEnv" aria-label="환경 · 노면">
+                <option value="" selected>환경 전체</option>
+                <optgroup label="환경">
+                  <option value="실외">실외</option>
+                  <option value="실내">실내</option>
+                </optgroup>
+                <optgroup label="노면">
+                  <option>아스팔트</option>
+                  <option>보도블록</option>
+                  <option>트랙</option>
+                  <option>흙길</option>
+                  <option>잔디</option>
+                  <option>매장 바닥</option>
+                  <option>사무실 바닥</option>
+                </optgroup>
+              </select>
+            </div>
+            <button class="button-secondary" type="button" id="filterReset">필터 초기화</button>
+          </div>
+          <hr class="query-divider">
+          <div class="period-summary">
+            <div class="period-summary__label">
+              <h2 class="period-summary__title">기간 누적 요약</h2>
+              <p class="period-summary__sub" id="summarySub">최근 30일 · 필터 적용</p>
+            </div>
+            <dl class="period-stats" aria-live="polite">
+              <div><dt>총 활동 횟수</dt><dd><span class="num-md" id="sumCount">24</span><span class="unit">회</span></dd></div>
+              <div><dt>총 착용 시간</dt><dd><span class="num-md" id="sumTime">38h 20m</span></dd></div>
+              <div><dt>총 보행 거리</dt><dd><span class="num-md" id="sumKm">86.4km</span></dd></div>
+              <div><dt>불편감 발생률</dt><dd><span class="num-md" id="sumRate">37.5%</span></dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- ----- 인사이트 띠 (분석 요약 → 착화감 분석) ----- -->
+        <section class="insight-banner" aria-label="분석 요약">
+          <div class="insight">
+            <p class="insight__label">불편감이 가장 잦은 활동</p>
+            <p class="insight__value"><strong id="insActivity">비포장도로 보행</strong><span class="insight__note" id="insActivityRate">66.7%</span></p>
+          </div>
+          <span class="insight__sep" aria-hidden="true"></span>
+          <div class="insight">
+            <p class="insight__label">불편감 처음 기록 시점 (평균)</p>
+            <p class="insight__value"><strong id="insFirst">착용 후 42분</strong><span class="insight__note" id="insFirstDelta">첫 기록 대비 −13분</span></p>
+          </div>
+          <span class="insight__sep" aria-hidden="true"></span>
+          <div class="insight">
+            <p class="insight__label">기간 불편감 발생률</p>
+            <p class="insight__value"><strong id="insRate">24회 중 9회</strong><span class="insight__note" id="insRatePct">37.5%</span></p>
+          </div>
+          <a class="insight-link" href="fit.html">분석 자세히 보기 <span aria-hidden="true">→</span></a>
+        </section>
+
+        <!-- ----- 전체 활동 기록 (타임라인) ----- -->
+        <section class="card timeline-card" aria-labelledby="tlTitle">
+          <div class="timeline-card__head">
+            <h2 class="timeline-card__title" id="tlTitle">전체 활동 기록</h2>
+            <label class="sort-select">
+              <span class="visually-hidden">정렬</span>
+              <select id="sortOrder">
+                <option value="desc" selected>최신순</option>
+                <option value="asc">오래된순</option>
+              </select>
+              <span aria-hidden="true">▾</span>
+            </label>
+          </div>
+          <!-- js/activity.js 가 ACTIVITIES 24건으로 채움 -->
+          <ol class="timeline" id="timeline"></ol>
+          <p class="timeline-empty" id="timelineEmpty" hidden>조건에 맞는 기록이 없어요. 필터를 바꾸거나 초기화해 보세요.</p>
+          <div class="timeline-card__foot">
+            <p class="timeline-count" id="tlCount">24건 중 1–5 · 최신순</p>
+            <button class="timeline-more" type="button" id="tlMore">이전 기록 더 보기 <span aria-hidden="true">↓</span></button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/common.js"></script>
+  <script src="js/activity.js"></script>
+</body>
+</html>

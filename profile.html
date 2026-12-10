@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sole · 발 프로필</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<!-- Figma: 장채은 › 최종 프레임 › 나의 발 프로필 (Foot Profile) · 제목 옆 채움 시안 (열림 504:41229 / 닫힘 504:41389) -->
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="app" data-sidebar="expanded">
+    <!-- ============ Sidebar (Menubar) ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+      <div class="sidebar__inner">
+        <div class="sidebar__logo-row">
+          <a class="sidebar__logo" href="index.html" aria-label="sole 대시보드">
+            <img class="logo-full" src="assets/img/logo-full.svg" width="100" height="59" alt="sole.">
+            <img class="logo-mark" src="assets/img/logo-mark.svg" width="23" height="39" alt="sole.">
+          </a>
+          <button class="icon-button sidebar__toggle" type="button" id="sidebarToggle"
+                  aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기">
+            <img class="icon-20" src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+
+        <nav class="nav">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">메뉴</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="index.html" title="대시보드">
+                <span class="nav-item__icon"><img class="icon-dashboard" src="assets/icons/nav-dashboard-group-default.svg" width="16" height="16" alt=""></span>
+                <span class="nav-item__label">대시보드</span></a></li>
+              <li><a class="nav-item" href="fit.html" title="착화감 분석">
+                <span class="nav-item__icon"><img src="assets/icons/nav-chart-line.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">착화감 분석</span></a></li>
+              <li><a class="nav-item" href="shoes.html" title="나의 신발">
+                <span class="nav-item__icon"><img class="icon-shoes" src="assets/icons/nav-shoes-group.svg" width="19" height="12" alt=""></span>
+                <span class="nav-item__label">나의 신발</span></a></li>
+              <li><a class="nav-item" href="activity.html" title="활동 기록">
+                <span class="nav-item__icon"><img src="assets/icons/nav-calendar.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">활동 기록</span></a></li>
+            </ul>
+          </div>
+          <hr class="nav__divider">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">개인</p>
+            <ul class="nav__list">
+              <li><a class="nav-item is-active" href="profile.html" aria-current="page" title="발 프로필">
+                <span class="nav-item__icon"><img src="assets/icons/nav-foot-active.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">발 프로필</span></a></li>
+              <li><a class="nav-item" href="settings.html" title="설정">
+                <span class="nav-item__icon"><img src="assets/icons/nav-settings.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">설정</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ============ Top bar (날짜 이동 없음) ============ -->
+    <header class="topbar">
+      <button class="icon-button topbar__menu" type="button" id="mobileMenu" aria-controls="sidebar" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <img class="topbar__logo" src="assets/img/logo-full.svg" width="72" height="42" alt="sole.">
+      <div class="topbar__actions">
+        <button class="bare-button" type="button" aria-label="알림">
+          <img src="assets/icons/bell-30.svg" width="30" height="30" alt="">
+        </button>
+        <button class="avatar" type="button" aria-label="내 계정">
+          <img src="assets/img/profile-160.png" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Main ============ -->
+    <main class="main main--profile" id="main">
+      <!-- 왼쪽 5열: 제목 + 발 사진 -->
+      <div class="profile-left">
+        <div class="profile-head">
+          <h1 class="t-display">발 프로필</h1>
+          <p class="profile-head__sub">사진으로 추정한 발 특성을 확인하고 프로필에 저장하세요.</p>
+        </div>
+
+        <article class="card card-photo" aria-labelledby="photoTitle">
+          <div class="card-title-row card-title-row--top">
+            <div class="card-header">
+              <h2 class="t-heading-md" id="photoTitle">발 사진</h2>
+              <p class="card-sub">2026.12.05 측정 · 다시 찍으면 AI 분석을 새로 해요</p>
+            </div>
+            <button class="button-secondary button-secondary--lg" type="button" id="remeasure">다시 측정하기</button>
+          </div>
+
+          <figure class="foot-photo" id="footPhoto" data-view="top">
+            <div class="foot-photo__stage foot-photo__stage--top">
+              <img src="assets/img/foot-top.jpg" width="1080" height="1080"
+                   alt="위에서 내려다본 발 사진. 흰 종이 위에 오른발이 놓여 있고 발볼 가장 넓은 곳에 측정선이 있음">
+              <div class="foot-guide" aria-hidden="true">
+                <span class="foot-guide__line"></span>
+                <span class="foot-guide__label">발볼 측정 위치</span>
+              </div>
+            </div>
+            <img class="foot-photo__side" src="assets/img/foot-side.jpg" width="1200" height="800"
+                 alt="안쪽 옆에서 본 발 사진. 아치가 낮아 발바닥 안쪽이 바닥에 가깝게 닿아 있음">
+            <figcaption class="tag photo-tag"><span class="tag__dot" aria-hidden="true"></span><span id="photoTag">대표 사진 · 위에서 본 모습</span></figcaption>
+          </figure>
+
+          <div class="thumbs" role="radiogroup" aria-label="발 사진 선택">
+            <button class="thumb is-selected" type="button" role="radio" aria-checked="true" data-view="top" aria-label="위에서 본 대표 사진">
+              <span class="thumb__img"><img src="assets/img/foot-top.jpg" width="72" height="72" alt=""></span>
+              <span class="thumb__label">위 · 대표 사진</span>
+            </button>
+            <button class="thumb" type="button" role="radio" aria-checked="false" data-view="side" aria-label="안쪽 옆 사진">
+              <span class="thumb__img"><img src="assets/img/foot-side.jpg" width="72" height="72" alt=""></span>
+              <span class="thumb__label">안쪽 옆</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 오른쪽 7열 -->
+      <div class="profile-right">
+        <!-- 기본 정보 -->
+        <section class="card card-basic" aria-labelledby="basicTitle">
+          <div class="card-header">
+            <h2 class="t-heading-md" id="basicTitle">기본 정보</h2>
+            <p class="card-sub">발에 가해지는 하중을 분석할 때 사용해요</p>
+          </div>
+          <form class="basic-fields" id="basicForm" novalidate>
+            <label class="field">
+              <span class="field__label">체중</span>
+              <span class="input-unit">
+                <input type="number" id="weight" name="weight" inputmode="numeric" min="20" max="200" step="1" value="55" required>
+                <span class="input-unit__suffix" aria-hidden="true">kg</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field__label">발 사이즈</span>
+              <span class="input-unit">
+                <input type="number" id="footSize" name="footSize" inputmode="numeric" min="200" max="320" step="5" value="235" required>
+                <span class="input-unit__suffix" aria-hidden="true">mm</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field__label">발 질환</span>
+              <span class="select">
+                <select id="condition" name="condition">
+                  <option>없음</option>
+                  <option selected>족저근막염</option>
+                  <option>무지외반증</option>
+                  <option>평발</option>
+                  <option>요족(오목발)</option>
+                  <option>지간신경종</option>
+                </select>
+              </span>
+            </label>
+          </form>
+        </section>
+
+        <div class="profile-row">
+          <!-- AI 발 특성 분석 (Cool) -->
+          <section class="card card--cool card-ai" aria-labelledby="aiTitle">
+            <div class="card-title-row card-title-row--top">
+              <div class="card-header">
+                <h2 class="t-heading-md" id="aiTitle">AI 발 특성 분석</h2>
+                <p class="card-sub card-sub--wrap">등록한 위·안쪽 옆 사진으로 추정한 값이에요</p>
+              </div>
+              <div class="ai-meta">
+                <span class="meta-chip meta-chip--glass">사진 기반 추정</span>
+                <span class="ai-meta__date">마지막 분석 2026.12.05</span>
+              </div>
+            </div>
+            <dl class="traits">
+              <div class="trait">
+                <dt><span class="trait__name">발볼 너비</span><span class="trait__desc">앞발에서 가장 넓은 부분</span></dt>
+                <dd>
+                  <span class="trait__row"><span class="trait__num">103 mm</span><span class="trait__sep" aria-hidden="true">·</span><span class="trait__level">넓음</span></span>
+                  <span class="trait__ref">참고 평균 95 mm · 예시</span>
+                </dd>
+              </div>
+              <div class="trait">
+                <dt><span class="trait__name">발등 높이</span><span class="trait__desc">바닥에서 발등 가장 높은 곳까지</span></dt>
+                <dd>
+                  <span class="trait__row"><span class="trait__num">59 mm</span><span class="trait__sep" aria-hidden="true">·</span><span class="trait__level">높음</span></span>
+                  <span class="trait__ref">참고 평균 53 mm · 예시</span>
+                </dd>
+              </div>
+              <div class="trait">
+                <dt><span class="trait__name">아치 높이</span><span class="trait__desc">바닥에서 안쪽 아치까지</span></dt>
+                <dd>
+                  <span class="trait__row"><span class="trait__num">19 mm</span><span class="trait__sep" aria-hidden="true">·</span><span class="trait__level">낮음</span></span>
+                  <span class="trait__ref">참고 평균 25 mm · 예시</span>
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- 발 특성 체크 포인트 -->
+          <section class="card card-check" aria-labelledby="checkTitle">
+            <div class="card-header">
+              <h2 class="t-heading-md" id="checkTitle">발 특성 체크 포인트</h2>
+              <p class="card-sub card-sub--wrap">보유 신발을 비교할 때 살펴볼 부분이에요</p>
+            </div>
+            <ul class="checks">
+              <li><strong>넓은 토박스</strong><span>발볼이 넓어요</span></li>
+              <li><strong>높은 갑피 · 끈 조절</strong><span>발등이 높아요</span></li>
+              <li><strong>아치 서포트 깔창</strong><span>아치가 낮아요</span></li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- 편하게 신었던 조건 -->
+        <section class="card card-comfort" aria-labelledby="comfortTitle">
+          <div class="card-title-row">
+            <div class="card-header">
+              <h2 class="t-heading-md" id="comfortTitle">편하게 신었던 조건</h2>
+              <p class="card-sub">착용 기록 기반 · 보유 신발 3켤레에서 편안함을 남긴 조건이에요</p>
+            </div>
+            <a class="card-action" href="shoes.html" aria-label="나의 신발에서 보기">
+              <img src="assets/icons/arrow-right-30.svg" width="30" height="30" alt="">
+            </a>
+          </div>
+          <ul class="comforts">
+            <li>
+              <img class="comforts__photo" src="assets/img/comfort-daily.png" width="48" height="48" alt="">
+              <p class="comforts__text"><span>일상 운동화 · 하루 종일 신을 때</span><strong>앞발 공간이 넉넉한 게 좋았어요</strong></p>
+              <p class="comforts__count"><span>편안 기록</span><span class="comforts__num">12</span><span class="comforts__unit">회</span></p>
+            </li>
+            <li>
+              <img class="comforts__photo" src="assets/img/comfort-running.png" width="48" height="48" alt="">
+              <p class="comforts__text"><span>러닝화 · 오래 걸을 때</span><strong>푹신한 쿠션이 편했어요</strong></p>
+              <p class="comforts__count"><span>편안 기록</span><span class="comforts__num">9</span><span class="comforts__unit">회</span></p>
+            </li>
+            <li>
+              <img class="comforts__photo" src="assets/img/comfort-slipon.png" width="48" height="48" alt="">
+              <p class="comforts__text"><span>슬립온 · 오래 서 있을 때</span><strong>양털 안감이 포근해서 편했어요</strong></p>
+              <p class="comforts__count"><span>편안 기록</span><span class="comforts__num">5</span><span class="comforts__unit">회</span></p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

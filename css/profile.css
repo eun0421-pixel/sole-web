@@ -1,0 +1,219 @@
+/* =========================================================
+   sole — 발 프로필
+   기준: Figma 최종 프레임 › 나의 발 프로필 (Foot Profile) · 제목 옆 채움 시안
+         1440 × 1024 열림 504:41229 · 닫힘 504:41389
+   ≥1280: Figma 좌표 그대로 (왼쪽 467 | 오른쪽 659, 닫힘 534 | 752 — 비율 그대로 늘어남)
+   1024–1279 / 768–1023 / <768: Figma 시안 없음 → 제안 배치 (RESULT-07 §4)
+   글꼴(Pyeojin Gothic) 파일이 없어 대체 글꼴일 때도 위치가 같도록 글줄 높이를 Figma 높이로 고정
+   ========================================================= */
+
+.main--profile {
+  display: grid; align-items: stretch; gap: var(--layout-gutter);
+  grid-template-columns: minmax(0, 467fr) minmax(0, 659fr);
+}
+.main--profile .t-heading-md { line-height: 26px; white-space: nowrap; }   /* heading/md 22 → 26 */
+.card-sub--wrap { white-space: normal; }
+.card-title-row--top { align-items: flex-start; }
+/* 제목 옆에 버튼 · 칩이 있는 줄: 부제가 길면(대체 글꼴) 버튼을 밀어내지 않고 줄바꿈 */
+.card-title-row > .card-header { min-width: 0; }
+.card-title-row > .card-header .card-sub { white-space: normal; }
+.card-title-row > :not(.card-header) { flex: none; }
+
+/* ---------- 왼쪽: 제목 + 발 사진 ---------- */
+.profile-left { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }   /* 제목 96–183 → 카드 215 */
+.profile-head { display: flex; flex-direction: column; gap: var(--space-4); }
+.profile-head .t-display { white-space: nowrap; }
+.profile-head__sub { font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); }
+
+.card-photo { flex: 1; gap: var(--space-4); }
+.card-photo .card-title-row { min-height: 51px; }
+
+/* 사진: 정사각 원본을 비율 그대로 꽉 채움(cover). 측정선은 사진 기준 좌표라 칸 크기가 바뀌어도 발볼 위에 머묾 */
+.foot-photo {
+  position: relative; flex: 1; min-height: 0; margin: 0;
+  overflow: hidden; border-radius: var(--radius-md);
+  background: #BDBAB5;                                           /* 사진 바닥색 — 불러오기 전 자리 */
+  container-type: size;
+}
+.foot-photo__stage {
+  position: absolute; left: 50%; top: 50%;
+  width: max(100cqw, 100cqh); height: max(100cqw, 100cqh);
+  transform: translate(-50%, -50%);
+}
+.foot-photo__stage > img { display: block; width: 100%; height: 100%; }
+.foot-photo__side { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.foot-photo[data-view="side"] .foot-photo__stage { display: none; }
+.foot-photo[data-view="side"] .foot-photo__side { display: block; }
+
+.foot-guide {                                                    /* guide/발볼 측정 위치 — 원본 1024 기준 x 339–663, y 359 */
+  position: absolute; left: 33.1%; width: 31.6%; top: calc(35.1% - 5.25px); height: 32px;
+  color: var(--color-chart-line-strong);
+}
+.foot-guide__line { position: absolute; left: 0; right: 0; top: 0; height: 12px; }
+.foot-guide__line::before { content: ""; position: absolute; left: 0; right: 0; top: 5.25px; height: 1.5px; background: currentColor; }
+.foot-guide__line::after {
+  content: ""; position: absolute; inset: 0;
+  border-inline: 1.5px solid currentColor;
+}
+.foot-guide__label {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  font: 400 12px/15px var(--font-ui); white-space: nowrap;
+}
+.photo-tag { position: absolute; left: var(--space-4); top: var(--space-4); }
+
+.thumbs { display: flex; gap: var(--space-3); }
+.thumb { display: flex; flex-direction: column; gap: var(--space-1); text-align: left; border-radius: var(--radius-md); }
+.thumb__img {
+  width: 72px; height: 72px; overflow: hidden;
+  border: 2px solid transparent; border-radius: var(--radius-md);
+  transition: border-color .2s ease-out;
+}
+.thumb__img img { width: 100%; height: 100%; object-fit: cover; }
+.thumb:not(.is-selected) .thumb__img { border-width: 0; }
+.thumb:hover:not(.is-selected) .thumb__img { opacity: .85; }  /* hover: 제안값 */
+.thumb.is-selected .thumb__img { border-color: var(--color-border-control-strong); }
+.thumb__label { font: 400 12px/14px var(--font-ui); color: var(--color-text-tertiary-default); white-space: nowrap; }
+.thumb.is-selected .thumb__label { color: var(--color-text-primary-default); }
+
+/* ---------- 오른쪽 ---------- */
+.profile-right { display: flex; flex-direction: column; gap: var(--layout-gutter); min-width: 0; }
+
+/* 기본 정보 */
+.card-basic { flex: none; }
+.basic-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.field__label { font: 400 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }
+.input-unit {
+  display: flex; align-items: center; gap: 4px;
+  height: 42px; padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-control-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-card-default);
+  font: 700 14px/17px var(--font-ui);
+  cursor: text;
+  transition: border-color .2s ease-out;
+}
+.input-unit:hover { border-color: var(--color-border-control-strong); }                 /* hover: 제안값 */
+.input-unit:focus-within { border-color: var(--color-border-control-strong); outline: 2px solid var(--color-border-control-selected); outline-offset: 1px; }
+.input-unit.is-invalid { border-color: var(--color-text-accent-default); }
+.input-unit input {
+  width: 0; flex: 1; min-width: 0;
+  border: 0; padding: 0; background: none; outline: none;
+  font: inherit; color: var(--color-text-primary-default);
+  -moz-appearance: textfield;
+}
+.input-unit input::-webkit-outer-spin-button,
+.input-unit input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.input-unit__suffix { flex: none; }
+/* Figma 값은 ‘55 kg’ 한 덩어리 → 숫자 폭만큼만 넓혀 단위를 바로 옆에 붙임 */
+.input-unit input { field-sizing: content; flex: none; width: auto; min-width: 1ch; max-width: calc(100% - 3em); }
+
+.profile-row { display: grid; grid-template-columns: minmax(0, 409fr) minmax(0, 240fr); gap: var(--layout-gutter); }
+
+/* AI 발 특성 분석 (Cool) */
+.card-ai { gap: var(--space-6); }
+.ai-meta { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); flex: none; }
+.ai-meta__date { font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
+.traits { flex: 1; display: flex; flex-direction: column; margin: 0; }
+.trait {
+  flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  border-bottom: 1px solid rgb(29 52 58 / 24%);                  /* border/divider/on-cool α0.24 */
+}
+.trait:last-child { border-bottom: 0; }
+.trait dt { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.trait__name { font: 600 16px/19px var(--font-ui); white-space: nowrap; }
+.trait__desc { font: 400 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }
+.trait dd { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin: 0; flex: none; }
+.trait__row { display: flex; align-items: center; gap: var(--space-3); white-space: nowrap; }
+.trait__num { font: 400 24px/30px var(--font-numeric); text-align: right; min-width: 103px; }
+.trait__sep { font: 400 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }
+.trait__level { font: 600 16px/19px var(--font-ui); }
+.trait__ref { display: flex; align-items: center; height: 20px; font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
+
+/* 발 특성 체크 포인트 */
+.card-check { gap: var(--space-6); }
+.checks { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.checks li {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2);
+  border-bottom: 1px solid var(--color-border-divider-default);
+}
+.checks li:last-child { border-bottom: 0; }
+.checks strong { font: 700 14px/17px var(--font-ui); }
+.checks span { font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default); }
+
+/* 편하게 신었던 조건 */
+.card-comfort { gap: var(--space-6); }
+.card-comfort .card-title-row { min-height: 51px; }
+.comforts { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.comforts li {
+  flex: 1; display: flex; align-items: center; gap: var(--space-4);
+  border-bottom: 1px solid var(--color-border-divider-default);
+}
+.comforts li:last-child { border-bottom: 0; }
+.comforts__photo { flex: none; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+.comforts__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.comforts__text span { font: 400 13px/16px var(--font-ui); color: var(--color-text-tertiary-default); }
+.comforts__text strong { font: 600 16px/19px var(--font-ui); }
+.comforts__count { flex: none; display: flex; align-items: baseline; gap: 2px; white-space: nowrap; }
+.comforts__count > span:first-child { margin-right: var(--space-2); font: 400 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }
+.comforts__num { font: 400 24px/30px var(--font-numeric); }
+.comforts__unit { font: 600 16px/19px var(--font-ui); }
+
+/* ≥1280: Figma 높이 고정 (본문 96–975) */
+@media (min-width: 1280px) {
+  .card-basic { height: 177px; }
+  .profile-row { height: 352px; }
+  .card-comfort { height: 330px; }
+  .card-photo { height: 760px; flex: none; }
+}
+
+/* =========================================================
+   768–1279 — 같은 폭 2칸으로 다시 배치
+     제목    제목
+     발 사진 기본 정보
+     발 사진 AI 발 특성
+     체크    편했던 조건
+   (열 묶음 div는 display: contents로 풀어 카드만 격자에 놓음)
+   ========================================================= */
+@media (max-width: 1279px) {
+  .main--profile {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "head head" "photo basic" "photo ai" "check comfort";
+    grid-template-rows: auto auto 1fr auto;
+    align-content: start;
+  }
+  .traits, .checks, .comforts, .trait, .checks li, .comforts li { flex: none; }
+  .profile-left, .profile-right, .profile-row { display: contents; }
+  .profile-head { grid-area: head; margin-bottom: 22px; }        /* 격자 간격 10 + 22 = 제목 아래 32 */
+  .card-photo   { grid-area: photo; }
+  .card-basic   { grid-area: basic; }
+  .card-ai      { grid-area: ai; }
+  .card-check   { grid-area: check; }
+  .card-comfort { grid-area: comfort; }
+  .foot-photo { flex: none; aspect-ratio: 486 / 539; }
+  .basic-fields { grid-template-columns: 1fr 1fr; }
+  .basic-fields .field:last-child { grid-column: 1 / -1; }
+  .trait, .checks li, .comforts li { min-height: 72px; padding-block: var(--space-2); }
+  .comforts li { flex-wrap: wrap; row-gap: var(--space-1); }
+  .comforts__text { flex: 1 1 calc(100% - 64px); }                /* 사진 48 + 간격 16 옆 전체 → 편안 기록은 아래 줄 */
+  .comforts__count { margin-left: 64px; }
+}
+
+/* < 768 — 모바일: 한 줄 */
+@media (max-width: 767px) {
+  .main--profile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "photo" "basic" "ai" "check" "comfort";
+    grid-template-rows: none;
+  }
+  .profile-head { margin-bottom: var(--space-2); }
+  .profile-head .t-display { font-size: 34px; line-height: 42px; }
+  .card-photo .card-title-row { flex-direction: column; align-items: stretch; gap: var(--space-3); }
+  .card-photo .card-title-row .button-secondary { align-self: flex-start; }
+  .card-sub { white-space: normal; }
+  .card-ai .card-title-row { flex-direction: column; gap: var(--space-3); }
+  .ai-meta { flex-direction: row; align-items: center; gap: var(--space-2); }
+  .trait { flex-wrap: wrap; }
+  .trait dd { align-items: flex-start; }
+  .trait__num { min-width: 0; text-align: left; }
+}

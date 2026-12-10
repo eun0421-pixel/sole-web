@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sole · 설정</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<!-- Figma: 장채은 › 최종 프레임 › 설정 (Settings) · 제목 옆 채움 시안 — 연결된 기기a (열림 504:41549 / 닫힘 504:41734)
+     초기화 확인 · 변경 실패 모양은 상태 예시 300:6626 -->
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="app" data-sidebar="expanded">
+    <!-- ============ Sidebar (Menubar) ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+      <div class="sidebar__inner">
+        <div class="sidebar__logo-row">
+          <a class="sidebar__logo" href="index.html" aria-label="sole 대시보드">
+            <img class="logo-full" src="assets/img/logo-full.svg" width="100" height="59" alt="sole.">
+            <img class="logo-mark" src="assets/img/logo-mark.svg" width="23" height="39" alt="sole.">
+          </a>
+          <button class="icon-button sidebar__toggle" type="button" id="sidebarToggle"
+                  aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기">
+            <img class="icon-20" src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+
+        <nav class="nav">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">메뉴</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="index.html" title="대시보드">
+                <span class="nav-item__icon"><img class="icon-dashboard" src="assets/icons/nav-dashboard-group-default.svg" width="16" height="16" alt=""></span>
+                <span class="nav-item__label">대시보드</span></a></li>
+              <li><a class="nav-item" href="fit.html" title="착화감 분석">
+                <span class="nav-item__icon"><img src="assets/icons/nav-chart-line.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">착화감 분석</span></a></li>
+              <li><a class="nav-item" href="shoes.html" title="나의 신발">
+                <span class="nav-item__icon"><img class="icon-shoes" src="assets/icons/nav-shoes-group.svg" width="19" height="12" alt=""></span>
+                <span class="nav-item__label">나의 신발</span></a></li>
+              <li><a class="nav-item" href="activity.html" title="활동 기록">
+                <span class="nav-item__icon"><img src="assets/icons/nav-calendar.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">활동 기록</span></a></li>
+            </ul>
+          </div>
+          <hr class="nav__divider">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">개인</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="profile.html" title="발 프로필">
+                <span class="nav-item__icon"><img src="assets/icons/nav-foot.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">발 프로필</span></a></li>
+              <li><a class="nav-item is-active" href="settings.html" aria-current="page" title="설정">
+                <span class="nav-item__icon"><img src="assets/icons/nav-settings-active.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">설정</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ============ Top bar (날짜 이동 없음) ============ -->
+    <header class="topbar">
+      <button class="icon-button topbar__menu" type="button" id="mobileMenu" aria-controls="sidebar" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <img class="topbar__logo" src="assets/img/logo-full.svg" width="72" height="42" alt="sole.">
+      <div class="topbar__actions">
+        <button class="bare-button" type="button" aria-label="알림">
+          <img src="assets/icons/bell-30.svg" width="30" height="30" alt="">
+        </button>
+        <button class="avatar" type="button" aria-label="내 계정">
+          <img src="assets/img/profile-160.png" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Main ============ -->
+    <main class="main main--settings" id="main">
+      <div class="settings-head">
+        <div class="settings-head__text">
+          <h1 class="t-display">설정</h1>
+          <p class="settings-head__sub">착화감 분석에 필요한 데이터와 기록 환경을 관리하세요.</p>
+        </div>
+        <!-- 제목 옆 채움: 기기 알약 398×40 -->
+        <div class="device-pill" role="group" aria-label="연결된 기기">
+          <span class="device-pill__item"><span class="status-dot" aria-hidden="true"></span>Apple Watch</span>
+          <span class="device-pill__divider" aria-hidden="true"></span>
+          <span class="device-pill__item"><span class="status-dot" aria-hidden="true"></span>iPhone</span>
+          <span class="device-pill__divider" aria-hidden="true"></span>
+          <span class="device-pill__sync"><span id="syncTime">09:30</span> 동기화</span>
+          <button class="icon-button" type="button" id="deviceManage" aria-label="연결된 기기 관리">
+            <img src="assets/icons/nav-settings.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-content">
+        <!-- 1. 데이터 수집 및 연동 (12열) -->
+        <section class="card card-collect" aria-labelledby="collectTitle">
+          <h2 class="t-heading-md" id="collectTitle">데이터 수집 및 연동</h2>
+          <ul class="collect-groups">
+            <li class="collect-group">
+              <span class="collection-status"><span class="collection-status__dot" aria-hidden="true"></span>자동 수집</span>
+              <strong>걸음 수 · 보행 거리 · 활동 시간</strong>
+              <span class="collect-group__via">Apple 건강 · 스마트워치와 아이폰 기록</span>
+            </li>
+            <li class="collect-group">
+              <span class="collection-status"><span class="collection-status__dot" aria-hidden="true"></span>자동 수집</span>
+              <strong>활동 유형 · 실내·실외</strong>
+              <span class="collect-group__via">Apple 건강 운동 기록 · 활동 후 확인</span>
+            </li>
+            <li class="collect-group">
+              <span class="collection-status collection-status--manual"><span class="collection-status__dot" aria-hidden="true"></span>사용자 직접 기록</span>
+              <strong>착용 신발 · 노면 · 착화감</strong>
+              <span class="collect-group__via">활동 후 직접 기록 · 지난 값 기본 제안</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="settings-row settings-row--top">
+          <!-- 2. 착화감 기록 설정 (7열) -->
+          <section class="card card-settings" aria-labelledby="recordTitle">
+            <h2 class="t-heading-md" id="recordTitle">착화감 기록 설정</h2>
+            <ul class="setting-list">
+              <li class="setting">
+                <div class="setting__label"><span class="setting__name" id="lblRecordMode">기본 기록 방식</span></div>
+                <div class="setting__control">
+                  <span class="select-sm"><select data-key="recordMode" aria-labelledby="lblRecordMode">
+                    <option>활동 종료 후</option><option>활동 중</option><option>필요할 때</option>
+                  </select></span>
+                </div>
+              </li>
+              <li class="setting">
+                <div class="setting__label">
+                  <span class="setting__name" id="lblRecordItems">기록 항목</span>
+                  <span class="setting__desc">피로감 · 압박감 · 쓸림은 필수</span>
+                </div>
+                <div class="setting__control" role="group" aria-labelledby="lblRecordItems">
+                  <button class="side-option is-selected" type="button" aria-pressed="true" data-multi="recordItems" data-value="cushion">체감 쿠션</button>
+                  <button class="side-option is-selected" type="button" aria-pressed="true" data-multi="recordItems" data-value="spot">불편감 부위</button>
+                </div>
+              </li>
+              <li class="setting">
+                <div class="setting__label"><span class="setting__name" id="lblDiscomfort">불편감 처음 기록 시점</span></div>
+                <div class="setting__control">
+                  <span class="select-sm"><select data-key="discomfortBasis" aria-labelledby="lblDiscomfort">
+                    <option>착용 후 경과 시간</option><option>시각</option>
+                  </select></span>
+                  <button class="toggle" type="button" role="switch" aria-checked="true" data-key="discomfortOn" aria-labelledby="lblDiscomfort"></button>
+                </div>
+              </li>
+              <li class="setting">
+                <div class="setting__label"><span class="setting__name" id="lblExtra">활동 후 추가 기록</span></div>
+                <div class="setting__control" role="group" aria-labelledby="lblExtra">
+                  <button class="side-option is-selected" type="button" aria-pressed="true" data-multi="extraItems" data-value="foot">발 상태</button>
+                  <button class="side-option is-selected" type="button" aria-pressed="true" data-multi="extraItems" data-value="env">환경</button>
+                  <button class="side-option is-selected" type="button" aria-pressed="true" data-multi="extraItems" data-value="memo">메모</button>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 3. 알림 및 점검 (5열) -->
+          <section class="card card-settings" aria-labelledby="alertTitle">
+            <h2 class="t-heading-md" id="alertTitle">알림 및 점검</h2>
+            <ul class="setting-list">
+              <li class="setting">
+                <div class="setting__label"><span class="setting__name" id="lblFitAlert">착화감 기록 알림</span></div>
+                <div class="setting__control">
+                  <span class="select-sm"><select data-key="fitAlertTiming" aria-labelledby="lblFitAlert">
+                    <option>활동 종료 직후</option><option>30분 후</option><option>1시간 후</option>
+                  </select></span>
+                  <button class="toggle" type="button" role="switch" aria-checked="true" data-key="fitAlertOn" aria-labelledby="lblFitAlert"></button>
+                </div>
+              </li>
+              <li class="setting">
+                <div class="setting__label">
+                  <span class="setting__name" id="lblSole">밑창 점검 알림</span>
+                  <span class="setting__desc" id="nextCheck">다음 점검 12월 14일</span>
+                </div>
+                <div class="setting__control">
+                  <div class="segmented" role="radiogroup" aria-labelledby="lblSole">
+                    <button class="side-option" type="button" role="radio" aria-checked="false" data-weeks="1">1주</button>
+                    <button class="side-option is-selected" type="button" role="radio" aria-checked="true" data-weeks="2">2주</button>
+                    <button class="side-option" type="button" role="radio" aria-checked="false" data-weeks="4">4주</button>
+                    <button class="side-option" type="button" role="radio" aria-checked="false" data-weeks="custom">직접</button>
+                  </div>
+                  <button class="toggle" type="button" role="switch" aria-checked="true" data-key="soleAlertOn" aria-labelledby="lblSole"></button>
+                </div>
+              </li>
+              <li class="setting">
+                <div class="setting__label"><span class="setting__name" id="lblRemeasure">발 재측정 알림</span></div>
+                <div class="setting__control">
+                  <span class="select-sm"><select data-key="remeasureCycle" aria-labelledby="lblRemeasure">
+                    <option>1개월마다</option><option selected>3개월마다</option><option>6개월마다</option>
+                  </select></span>
+                  <button class="toggle" type="button" role="switch" aria-checked="false" data-key="remeasureOn" aria-labelledby="lblRemeasure"></button>
+                </div>
+              </li>
+              <li class="setting">
+                <div class="setting__label"><span class="setting__name" id="lblPending">미완료 기록 알림</span></div>
+                <div class="setting__control">
+                  <button class="toggle" type="button" role="switch" aria-checked="true" data-key="pendingOn" aria-labelledby="lblPending"></button>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="settings-row settings-row--bottom">
+          <!-- 4. 데이터 관리 (7열) -->
+          <section class="card card-settings card-settings--links" aria-labelledby="dataTitle">
+            <h2 class="t-heading-md" id="dataTitle">데이터 관리</h2>
+            <ul class="setting-list">
+              <li class="setting"><div class="setting__label"><span class="setting__name">데이터 내보내기</span></div>
+                <div class="setting__control"><button class="value-link" type="button" data-detail="데이터 내보내기">형식 확정 전<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
+              <li class="setting"><div class="setting__label"><span class="setting__name">저장된 사진</span></div>
+                <div class="setting__control"><button class="value-link" type="button" data-detail="저장된 사진">발 측정 · 신발 · 밑창 점검<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
+              <li class="setting"><div class="setting__label"><span class="setting__name">수집 데이터와 권한</span></div>
+                <div class="setting__control"><button class="value-link" type="button" data-detail="수집 데이터와 권한">확인<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
+              <li class="setting"><div class="setting__label"><span class="setting__name">기록 삭제</span></div>
+                <div class="setting__control"><button class="value-link" type="button" data-detail="기록 삭제">골라서 삭제<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
+              <li class="setting setting--last"><div class="setting__label"><span class="setting__name" id="lblReset">전체 기록 초기화</span></div>
+                <div class="setting__control"><button class="button-secondary" type="button" id="resetBtn" aria-describedby="lblReset" aria-haspopup="dialog">초기화</button></div></li>
+            </ul>
+          </section>
+
+          <!-- 5. 일반 설정 · 계정 (5열) -->
+          <section class="card card-settings card-settings--links" aria-labelledby="generalTitle">
+            <h2 class="t-heading-md" id="generalTitle">일반 설정</h2>
+            <ul class="setting-list">
+              <li class="setting"><div class="setting__label"><span class="setting__name" id="lblDist">거리 단위</span></div>
+                <div class="setting__control"><span class="select-sm"><select data-key="distUnit" aria-labelledby="lblDist"><option>km</option><option>mile</option></select></span></div></li>
+              <li class="setting"><div class="setting__label"><span class="setting__name" id="lblLen">발 길이 단위 (측정값)</span></div>
+                <div class="setting__control"><span class="select-sm"><select data-key="lenUnit" aria-labelledby="lblLen"><option>mm</option><option>cm</option></select></span></div></li>
+              <li class="setting"><div class="setting__label"><span class="setting__name" id="lblWeight">체중 단위</span></div>
+                <div class="setting__control"><span class="select-sm"><select data-key="weightUnit" aria-labelledby="lblWeight"><option>kg</option><option>lb</option></select></span></div></li>
+              <li class="setting"><div class="setting__label"><span class="setting__name" id="lblTime">시간 표시</span></div>
+                <div class="setting__control"><span class="select-sm"><select data-key="timeFormat" aria-labelledby="lblTime"><option>24시간</option><option>12시간</option></select></span></div></li>
+              <li class="setting setting--last"><div class="setting__label"><span class="setting__name">계정</span></div>
+                <div class="setting__control"><span class="account-email">example@email.com</span><button class="button-secondary" type="button" id="logoutBtn">로그아웃</button></div></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 전체 기록 초기화 확인 (상태 예시 300:6626) -->
+  <dialog class="confirm" id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDesc">
+    <h2 class="t-heading-md" id="resetTitle">전체 기록을 초기화할까요?</h2>
+    <p id="resetDesc">활동 기록, 착화감 기록, 발 측정 · 신발 · 밑창 점검 사진이 모두 삭제되고 되돌릴 수 없어요. 보유 신발 목록과 계정은 남아요.</p>
+    <form method="dialog" class="confirm__actions">
+      <button class="button-secondary" value="cancel" autofocus>취소</button>
+      <button class="button-primary" value="confirm">초기화</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/common.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

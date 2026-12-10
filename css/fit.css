@@ -1,0 +1,214 @@
+/* =========================================================
+   sole — 착화감 분석 화면 (main.css 공통 위에 덧씀)
+   기준: Figma 최종 프레임 › 착화감 분석 (1440 × 1024, 열림 504:40079 · 닫힘 504:40379)
+   열 배치(≥1280): 제목·신발 단면 6열 | Control Panel 3열 | 카드 2장 3열 | 보행 그래프 12열
+   그래프는 Figma에서 폭만 늘어나고(열림 244 → 닫힘 284) 높이는 그대로라 가로는 %, 세로는 px
+   ========================================================= */
+
+.fit-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--layout-gutter);
+  row-gap: 22px;                                             /* 카드 아래 781 → 보행 섹션 803 */
+}
+.fit-hero     { grid-column: 1 / span 6; min-width: 0; }
+.control-panel{ grid-column: 7 / span 3; min-width: 0; }
+.fit-right    { grid-column: 10 / span 3; min-width: 0; display: flex; flex-direction: column; gap: var(--layout-gutter); }
+.gait         { grid-column: 1 / -1; min-width: 0; }
+
+/* ---------- Page Header ---------- */
+.fit-header { display: flex; flex-direction: column; gap: var(--space-6); }
+.fit-header__title { display: flex; flex-direction: column; gap: var(--space-4); }
+.fit-header__profile { word-break: keep-all; }               /* 좁은 화면에서 낱말 중간에서 줄바꿈하지 않게 */
+.foot-status { display: flex; flex-direction: column; gap: var(--space-3); }
+.status-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.status-tag { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.fit-header__profile, .foot-status h2, .status-tag { line-height: 17px; }   /* Figma 글줄 높이 17 고정 (대체 글꼴이어도 높이 유지) */
+.status-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.status-tag--pressure::before { background: var(--color-blue-500); }
+.status-tag--fatigue::before  { background: var(--color-orange-600); }
+
+/* ---------- 신발 단면 (Figma Group 160 · 534.37 × 486) ---------- */
+.fit-stage {
+  position: relative;
+  width: min(534.37px, 100%);
+  aspect-ratio: 534.37 / 486;
+  container-type: inline-size;
+  margin: var(--space-8) auto 0;                             /* 제목 아래 253 → 285 */
+}
+.fit-stage > * { position: absolute; }
+.fit-stage__shoe  { left: 13.32%; top: 0; width: 86.68%; height: 89.06%; }
+.fit-stage__glow  { left: 23.37%; top: 45.84%; width: 53.70%; height: 36.06%; max-width: none; }
+.fit-stage__label { left: 0; top: 40.33%; font: 400 calc(12 / 534.37 * 100cqw)/normal var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
+.fit-stage__value { left: 0; top: 42.07%; font: 400 calc(64 / 534.37 * 100cqw)/normal var(--font-numeric); color: var(--color-text-primary-default); white-space: nowrap; }
+.fit-stage__leader{ left: 23.95%; top: 50.82%; width: 20.99%; height: 15.43%; max-width: none; }
+.fit-stage__dot   { left: 44.13%; top: 65.36%; width: 1.497%; aspect-ratio: 1; border-radius: 50%; background: var(--color-text-primary-default); }
+.fit-stage__sole  { left: 15.37%; top: 75.96%; width: 84.63%; height: 24.05%; overflow: hidden; }   /* Figma Mask group */
+.fit-stage__sole img { position: absolute; left: .84%; top: 8.61%; width: 181.04%; height: 79.4%; max-width: none; }
+
+/* =========================================================
+   Control Panel
+   ========================================================= */
+.control-panel {
+  display: flex; flex-direction: column; gap: var(--space-5);
+  padding: 20px var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card-default);
+  box-shadow: 0 4px 10px rgb(24 42 48 / 4%);                /* Figma drop-shadow 0 4 10 #182A300A */
+}
+.control-panel > h2 { line-height: 24px; }
+.field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.field__label { line-height: 16px; }                         /* Figma 글줄 높이 고정 (대체 글꼴 대비) */
+fieldset.field { display: block; margin: 0; padding: 0; border: 0; }
+.field__label { color: var(--color-text-secondary-default); }
+fieldset.field > legend { float: left; width: 100%; padding: 0; margin: 0 0 var(--space-2); }
+fieldset.field > .option-grid { clear: both; }
+
+/* --- Select Small 24 (Large 42 기본 모양은 main.css 공통) --- */
+.select--sm { width: 70px; flex: none; }
+.select--sm select { height: 24px; padding: 0 24px 0 var(--space-2); font: 400 12px/normal var(--font-ui); }
+.select--sm::after { right: var(--space-2); width: 16px; height: 16px; background-image: url("../assets/icons/chevron-down-16.svg"); }
+
+/* --- Option (활동 · 지면 · 착지) --- */
+.option-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
+.option {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  min-width: 0;
+  border: 1px solid var(--color-border-control-default);
+  border-radius: 12px;
+  background: var(--color-background-page-default);
+  font: 400 11px/normal var(--font-ui);                      /* caption/md */
+  color: var(--color-text-secondary-default);
+  transition: background-color .2s ease-out, box-shadow .2s ease-out, border-color .2s ease-out;
+}
+.option:hover { border-color: var(--color-border-control-strong); }       /* hover: 제안값 */
+.option.is-selected {
+  background: var(--color-surface-card-default);
+  box-shadow: 0 1px 2px rgb(48 51 54 / 10%);
+  color: var(--color-text-primary-default);
+}
+.option__label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; line-height: 13px; }
+.option.is-selected .option__label::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--color-icon-brand-active);
+}
+.option--icon  { height: 56px; }
+.option--thumb { padding: var(--space-1); }
+.option--thumb img { width: 100%; height: 52px; object-fit: cover; border-radius: var(--radius-sm); }
+.option--chip  { flex-direction: row; height: 28px; padding: 0 var(--space-3); border-radius: var(--radius-full); }
+.option--chip .option__label { gap: 6px; }
+
+.control-panel .button-secondary { width: 100%; }               /* 기본 모양은 main.css (공통) */
+
+/* =========================================================
+   시간별 감각 변화 (Warm)
+   ========================================================= */
+.card-title-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.card-title-row h2 { white-space: nowrap; }
+/* Figma 글줄 높이 고정: 제목 26 · 요약 17 · 점수 40 */
+.card-trend h2, .card-compare h2 { line-height: 26px; }
+.card-trend .card-header > p { line-height: 17px; }
+.trend-score { height: 40px; }
+.trend-score { display: flex; align-items: baseline; justify-content: space-between; color: var(--color-text-primary-default); white-space: nowrap; }
+
+.trend-chart { height: 235px; flex: none; }
+.trend-chart__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trend-chart__grid line { stroke: var(--color-brown-900); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.trend-chart__line { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trend-chart__line--a { stroke: var(--color-orange-800); stroke-width: 2.3; }
+.trend-chart__line--b { stroke: var(--color-blue-700); stroke-width: 1.6; stroke-dasharray: 5 4; stroke-linecap: butt; }
+.trend-y, .trend-x, .trend-legend { position: absolute; font: 400 10px/normal var(--font-ui); color: var(--color-text-data-default); white-space: nowrap; }
+.trend-y { right: 95.38%; text-align: right; }
+.trend-x { top: 199.72px; transform: translateX(-50%); }
+.trend-legend { top: 221.72px; left: 25.31%; display: flex; gap: 13px; }
+.trend-legend li { display: flex; align-items: center; gap: 5px; }
+.trend-legend__line { width: 13.44px; height: 0; border-top: 2px solid var(--color-orange-800); }
+.trend-legend__line--b { width: 14.24px; border-top: 1.6px dashed var(--color-blue-700); }
+
+/* =========================================================
+   착용 조건별 감각 비교 (Cool)
+   ========================================================= */
+.compare-tabs { display: flex; gap: var(--space-4); }
+.tab-sm {
+  height: 20px; padding-bottom: var(--space-1);
+  border-bottom: 2px solid transparent;
+  font: 400 13px/normal var(--font-ui);                      /* body/sm */
+  color: var(--color-text-primary-default);
+}
+.tab-sm:hover { border-bottom-color: rgb(230 106 50 / 35%); }   /* hover: 제안값 */
+.tab-sm.is-selected { font-weight: 500; border-bottom-color: var(--color-icon-brand-active); }
+
+.compare-chart { height: 195px; flex: none; }
+.compare-chart > *, .cc-rows > * { position: absolute; }
+.cc-axis { top: 0; transform: translateX(-50%); font: 400 10px/normal var(--font-ui); color: var(--color-text-tertiary-default); }
+.cc-vline { top: 17.61px; height: 151.54px; width: 1px; margin-left: -.5px; background: var(--color-neutral-200); }
+.cc-rows { inset: 0; }
+.cc-label { left: 0; font: 400 12px/normal var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; transform: translateY(-9.52px); }
+.cc-track { left: 24.87%; right: 4.31%; height: 1px; margin-top: -.5px; background: var(--color-neutral-200); }
+.cc-range { height: 1.4px; margin-top: -.7px; }
+.cc-dot { width: 6px; height: 6px; border-radius: 50%; border: .6px solid var(--color-neutral-200); transform: translate(-50%, -50%); }
+.cc-dot--big { width: 9px; height: 9px; }
+.cc-legend {
+  top: 180.69px; left: 22.3%; right: 0;
+  display: flex; justify-content: space-between;
+  font: 400 10px/normal var(--font-ui); color: var(--color-text-secondary-default);
+}
+.cc-legend li { display: flex; align-items: center; gap: 4.4px; white-space: nowrap; }
+.cc-legend li::before { content: ""; width: 7.44px; height: 9.23px; border-radius: 50%; background: var(--dot); }
+
+/* =========================================================
+   보행 중 발에 가해지는 힘 (Group 108 · 1136/1296 × 148.82)
+   ========================================================= */
+.gait { display: flex; flex-direction: column; gap: var(--space-5); }
+.gait__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.gait__header h2 { line-height: 24px; }
+.gait__load { white-space: nowrap; line-height: 21px; }        /* Figma 높이 24 · 21 고정 */
+.gait__load-value { font: 600 18px/normal var(--font-ui); color: var(--color-orange-500); }
+.gait-scroll { overflow-x: auto; overflow-y: hidden; }
+.gait-chart { position: relative; height: 148.82px; }
+.gait-chart > * { position: absolute; }
+.gait-bar { bottom: 40.39px; width: 2.86%; }                 /* 막대 아래 끝 108.43 */
+.gait-bar--cool    { opacity: .19; background: linear-gradient(var(--color-blue-400), rgb(213 227 229 / 0)); }
+.gait-bar--mix     { opacity: .19; background: linear-gradient(var(--color-orange-200), rgb(130 169 176 / 15%)); }
+.gait-bar--warm    { opacity: .19; background: linear-gradient(var(--color-orange-500), rgb(247 189 144 / 0)); }
+.gait-bar--near    { opacity: .19; background: linear-gradient(var(--color-orange-200), rgb(243 121 66 / 43%)); }
+.gait-bar--current { background: linear-gradient(var(--color-orange-200), rgb(243 121 66 / 69%)); }
+.gait-marker { top: 0; width: 24px; height: 24px; transform: translateX(-50%); }
+.gait-line { left: .5%; right: .18%; top: 108.48px; height: 1.5px; background: var(--color-neutral-700); }
+.gait-node { top: 102px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-neutral-700); transform: translateX(-50%); }
+.gait-node--start { left: 0; transform: none; }               /* 양 끝 점은 폭이 줄어도 그래프 밖으로 나가지 않게 */
+.gait-node--end   { right: 0; transform: none; }
+.gait-step { top: 127.22px; transform: translateX(-50%); font: 400 10px/normal var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
+.gait-step--start { transform: none; }
+
+/* =========================================================
+   ≥1280 — Figma 좌표 그대로
+   ========================================================= */
+@media (min-width: 1280px) {
+  .main--fit { padding-bottom: 28px; }                       /* 보행 섹션 아래 끝 995.8 → 프레임 1024 */
+  .fit-hero, .control-panel { height: 685px; }               /* 96 → 781 */
+  .card-trend   { height: 382px; }
+  .card-compare { height: 293px; }
+  .option-grid  { grid-template-columns: repeat(3, 79px); }  /* 열림·닫힘 모두 79 고정 */
+  .fit-stage    { margin-left: max(0px, calc((100% - 534.37px) / 2 - 16px)); }  /* 열림 0 · 닫힘 37 */
+}
+
+/* =========================================================
+   768–1279 — 제목·단면 2칸, 아래 Control Panel | 카드
+   ========================================================= */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .fit-hero { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--layout-gutter); align-items: start; }
+  .fit-stage { margin-top: 0; }
+  .control-panel { grid-column: 1 / span 6; }
+  .fit-right { grid-column: 7 / span 6; }
+}
+
+/* =========================================================
+   < 768 — 모바일 (기준 390)
+   ========================================================= */
+@media (max-width: 767px) {
+  .fit-hero, .control-panel, .fit-right { grid-column: 1 / -1; }
+  .fit-grid { row-gap: var(--space-6); }
+  .fit-header .t-display { font-size: 34px; line-height: 42px; }   /* display 44 → 모바일 제안값 */
+  .fit-stage { margin-top: var(--space-6); }
+  .gait-chart { min-width: 720px; }
+}

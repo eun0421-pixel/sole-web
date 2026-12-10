@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sole · 대시보드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<!-- Figma: 장채은 › 최종 프레임 › 메인 · 오늘의 활동 B안 (열림 504:39701 / 닫힘 504:39890) -->
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="app" data-sidebar="expanded">
+    <!-- ============ Sidebar (Menubar) ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+      <div class="sidebar__inner">
+        <div class="sidebar__logo-row">
+          <a class="sidebar__logo" href="index.html" aria-label="sole 대시보드">
+            <img class="logo-full" src="assets/img/logo-full.svg" width="100" height="59" alt="sole.">
+            <img class="logo-mark" src="assets/img/logo-mark.svg" width="23" height="39" alt="sole.">
+          </a>
+          <button class="icon-button sidebar__toggle" type="button" id="sidebarToggle"
+                  aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기">
+            <img class="icon-20" src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+
+        <nav class="nav">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">메뉴</p>
+            <ul class="nav__list">
+              <li><a class="nav-item is-active" href="index.html" aria-current="page" title="대시보드">
+                <span class="nav-item__icon"><img class="icon-dashboard" src="assets/icons/nav-dashboard-group.svg" width="16" height="16" alt=""></span>
+                <span class="nav-item__label">대시보드</span></a></li>
+              <li><a class="nav-item" href="fit.html" title="착화감 분석">
+                <span class="nav-item__icon"><img src="assets/icons/nav-chart-line.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">착화감 분석</span></a></li>
+              <li><a class="nav-item" href="shoes.html" title="나의 신발">
+                <span class="nav-item__icon"><img class="icon-shoes" src="assets/icons/nav-shoes-group.svg" width="19" height="12" alt=""></span>
+                <span class="nav-item__label">나의 신발</span></a></li>
+              <li><a class="nav-item" href="activity.html" title="활동 기록">
+                <span class="nav-item__icon"><img src="assets/icons/nav-calendar.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">활동 기록</span></a></li>
+            </ul>
+          </div>
+          <hr class="nav__divider">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">개인</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="profile.html" title="발 프로필">
+                <span class="nav-item__icon"><img src="assets/icons/nav-foot.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">발 프로필</span></a></li>
+              <li><a class="nav-item" href="settings.html" title="설정">
+                <span class="nav-item__icon"><img src="assets/icons/nav-settings.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">설정</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ============ Top bar ============ -->
+    <header class="topbar">
+      <button class="icon-button topbar__menu" type="button" id="mobileMenu" aria-controls="sidebar" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <img class="topbar__logo" src="assets/img/logo-full.svg" width="72" height="42" alt="sole.">
+      <div class="topbar__actions">
+        <div class="date-nav">
+          <button class="icon-button" type="button" id="datePrev" aria-label="이전 날짜">
+            <img class="icon-20" src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+          </button>
+          <time class="date-nav__value t-body-xl" id="dateValue" datetime="2026-12-05" aria-live="polite">2026.12.05</time>
+          <button class="icon-button" type="button" id="dateNext" aria-label="다음 날짜">
+            <img class="icon-20" src="assets/icons/chevron-right-20.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+        <button class="bare-button" type="button" aria-label="알림">
+          <img src="assets/icons/bell-30.svg" width="30" height="30" alt="">
+        </button>
+        <button class="avatar" type="button" aria-label="내 계정">
+          <img src="assets/img/profile-160.png" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Main ============ -->
+    <main class="main" id="main">
+      <div class="content-grid">
+
+        <!-- ----- 왼쪽 5열: 히어로 시각화 ----- -->
+        <section class="hero" aria-labelledby="pageTitle">
+          <div class="page-header">
+            <h1 class="page-header__title t-display" id="pageTitle">오늘 내 발의<br>상태는 어떤가요?</h1>
+            <div class="metric-tabs" role="tablist" aria-label="지표">
+              <button class="tab-underline is-selected" role="tab" aria-selected="true" data-metric="fatigue" id="tab-fatigue" aria-controls="todayScore">피로감</button>
+              <button class="tab-underline" role="tab" aria-selected="false" data-metric="pressure" id="tab-pressure" aria-controls="todayScore" tabindex="-1">압박감</button>
+              <button class="tab-underline" role="tab" aria-selected="false" data-metric="friction" id="tab-friction" aria-controls="todayScore" tabindex="-1">쓸림</button>
+            </div>
+          </div>
+
+          <div class="today-score" id="todayScore" role="tabpanel" aria-labelledby="tab-fatigue">
+            <div class="today-score__header">
+              <h2 class="t-heading-sm">오늘의 착화감</h2>
+              <p class="t-body-sm text-tertiary" id="scoreLabel">평균 피로감</p>
+            </div>
+            <p class="t-num-hero" id="scoreValue">5.8</p>
+          </div>
+
+          <figure class="foot-stage" aria-label="발 부위별 수치">
+            <img class="foot-stage__heatmap" src="assets/img/foot-heatmap.svg" width="250" height="530" alt="발바닥 히트맵: 발볼과 뒤꿈치가 진하게 표시됨">
+            <img class="foot-stage__lead lead--ball" src="assets/img/lead-group161.svg" alt="">
+            <img class="foot-stage__lead lead--arch" src="assets/img/lead-union.svg" alt="">
+            <img class="foot-stage__lead lead--heel" src="assets/img/lead-union1.svg" alt="">
+            <span class="foot-stage__label label--ball">발볼</span>
+            <span class="foot-stage__value value--ball" data-part="ball">7.0</span>
+            <span class="foot-stage__label label--arch">아치</span>
+            <span class="foot-stage__value value--arch" data-part="arch">3.0</span>
+            <span class="foot-stage__label label--heel">뒤꿈치</span>
+            <span class="foot-stage__value value--heel" data-part="heel">6.0</span>
+          </figure>
+
+          <div class="heat-legend">
+            <img class="heat-legend__scale" src="assets/img/heat-scale.svg" width="406" height="13" alt="강도 범례: 흰색(통증 없음)부터 주황(매우 강함)까지 5단계">
+            <div class="heat-legend__labels t-caption-lg text-tertiary"><span>통증 없음</span><span>매우 강함</span></div>
+          </div>
+        </section>
+
+        <!-- ----- 오른쪽 7열: 카드 묶음 ----- -->
+        <section class="dashboard-grid" aria-label="오늘의 요약">
+          <div class="row-top">
+            <!-- Card · Warm : 시간대별 착화감 변화 -->
+            <article class="card card--warm card--pad-16 card-hourly">
+              <div class="card-hourly__main">
+                <header class="card-header">
+                  <h2 class="t-heading-md">시간대별 착화감 변화</h2>
+                  <p class="t-body-md">14:00 체감 피로감</p>
+                </header>
+                <p class="score-row"><span class="t-num-hero">5.8</span><span class="t-num-md">/ 10</span></p>
+                <div class="chart chart-hourly" role="img" aria-label="08시부터 18시까지 피로감이 오르며 14시 5.8, 16시에 가장 높음">
+                  <img class="ch-grid" style="top:5.24%" src="assets/chart/hourly-grid.svg" alt="">
+                  <img class="ch-grid" style="top:32.46%" src="assets/chart/hourly-grid.svg" alt="">
+                  <img class="ch-grid" style="top:59.16%" src="assets/chart/hourly-grid.svg" alt="">
+                  <img class="ch-grid" style="top:86.39%" src="assets/chart/hourly-grid.svg" alt="">
+                  <img class="ch-area" src="assets/chart/hourly-area.svg" alt="">
+                  <img class="ch-line" src="assets/chart/hourly-line.svg" alt="">
+                  <img class="ch-marker" src="assets/chart/hourly-marker-line.svg" alt="">
+                  <img class="ch-point" src="assets/chart/hourly-point.svg" alt="">
+                  <span class="ch-x t-caption-lg" style="left:3.62%">08시</span>
+                  <span class="ch-x t-caption-lg" style="left:22.23%">10시</span>
+                  <span class="ch-x t-caption-lg" style="left:40.85%">12시</span>
+                  <span class="ch-x t-caption-lg" style="left:59.17%">14시</span>
+                  <span class="ch-x t-caption-lg" style="left:77.79%">16시</span>
+                  <span class="ch-x t-caption-lg" style="left:96.1%">18시</span>
+                </div>
+              </div>
+
+              <div class="activity-timeline">
+                <div class="activity-timeline__header">
+                  <h3 class="t-title-md-strong">활동 타임라인</h3>
+                  <div class="chips" role="radiogroup" aria-label="활동 선택">
+                    <button class="chip" role="radio" aria-checked="false" data-activity="move">이동</button>
+                    <button class="chip" role="radio" aria-checked="false" data-activity="indoor">실내 활동</button>
+                    <button class="chip is-selected" role="radio" aria-checked="true" data-activity="stand">오래 서있기</button>
+                    <button class="chip" role="radio" aria-checked="false" data-activity="walk">걷기</button>
+                  </div>
+                </div>
+                <p class="t-body-sm-relaxed activity-timeline__desc" id="activityDesc" aria-live="polite">
+                  <strong>발볼이 넓은 편</strong>이라 오래 서 있으면 체중이 발 앞쪽으로 몰려요.<br>
+                  그래서 이 시간대에 <strong>발볼 피로감이 가장 크게 올랐어요</strong>.
+                </p>
+              </div>
+            </article>
+
+            <div class="right-column">
+              <!-- Card · Cool : 오늘의 인사이트 -->
+              <article class="card card--cool card--pad-16 card-insight">
+                <header class="card-header">
+                  <h2 class="t-heading-md">오늘의 인사이트</h2>
+                  <p class="t-body-md">발 앞부분의 피로감이 높아요</p>
+                </header>
+                <div class="card-insight__summary">
+                  <dl class="stats">
+                    <div class="stat stat--w120"><dt class="t-body-md text-tertiary">불편한 부위</dt><dd class="t-num-md">발볼</dd></div>
+                    <div class="stat"><dt class="t-body-md text-tertiary">어제 대비</dt><dd class="t-num-md">+1.2</dd></div>
+                  </dl>
+                </div>
+              </article>
+
+              <!-- Card · White : 오늘의 활동 -->
+              <article class="card card--pad-16 card-activity">
+                <div>
+                  <header class="card-header card-header--action">
+                    <div class="card-header__titles">
+                      <h2 class="t-heading-md">오늘의 활동</h2>
+                      <p class="t-body-md">평소보다 서 있는 시간이 길었어요</p>
+                    </div>
+                    <a class="card-action" href="activity.html" aria-label="활동 기록 보기">
+                      <img src="assets/icons/arrow-right-30.svg" width="30" height="30" alt="">
+                    </a>
+                  </header>
+                  <dl class="stats-grid">
+                    <div class="stat stat--w120"><dt class="t-body-md text-tertiary">걸음 수</dt><dd class="t-num-md">8,420</dd></div>
+                    <div class="stat stat--emphasis"><dt class="t-body-md-strong text-tertiary">서 있는 시간</dt><dd class="t-num-md text-accent">4.5h</dd></div>
+                    <div class="stat stat--w120"><dt class="t-body-md text-tertiary">이동 거리</dt><dd class="t-num-md">5.6km</dd></div>
+                    <div class="stat"><dt class="t-body-md text-tertiary">착용 시간</dt><dd class="t-num-md">8.2h</dd></div>
+                  </dl>
+                </div>
+                <div class="worn-shoe">
+                  <div class="worn-shoe__thumb"><img src="assets/img/shoe-thumb-400.png" alt="일상 운동화 사진"></div>
+                  <div class="worn-shoe__info">
+                    <p class="t-caption-lg text-tertiary">오늘 착용한 신발</p>
+                    <p class="t-title-lg">일상 운동화</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Card · White : 최근 7일 착화감 변화 -->
+          <article class="card card-7day">
+            <header class="card-header card-header--action card-header--center">
+              <h2 class="t-heading-md">최근 7일 착화감 변화</h2>
+              <a class="card-action" href="fit.html" aria-label="최근 7일 착화감 자세히 보기">
+                <img src="assets/icons/arrow-right-30.svg" width="30" height="30" alt="">
+              </a>
+            </header>
+            <div class="chart-controls">
+              <button class="date-range t-body-md-strong text-tertiary" type="button" aria-haspopup="listbox" title="기간 선택 (펼친 목록 시안 없음)">
+                11.29 — 12.05
+                <img src="assets/icons/chevron-down-20-a.svg" width="15" height="9" alt="">
+              </button>
+              <ul class="legend" aria-label="범례">
+                <li class="legend-item"><img src="assets/icons/legend-dot-fatigue.svg" width="8" height="8" alt=""><span class="t-caption-lg text-tertiary">피로감</span></li>
+                <li class="legend-item"><img src="assets/icons/legend-dot-pressure.svg" width="8" height="8" alt=""><span class="t-caption-lg text-tertiary">압박감</span></li>
+                <li class="legend-item"><img src="assets/icons/legend-dot-friction.svg" width="8" height="8" alt=""><span class="t-caption-lg text-tertiary">쓸림</span></li>
+              </ul>
+            </div>
+            <div class="chart-scroll">
+              <div class="chart chart-7day" role="img" aria-label="11월 29일부터 12월 5일까지 피로감 3.2에서 5.8로 상승, 압박감과 쓸림은 그보다 낮게 유지">
+                <img class="c7-grid" style="top:3.43%" src="assets/chart/7day-0.svg" alt="">
+                <img class="c7-grid" style="top:24%" src="assets/chart/7day-0.svg" alt="">
+                <img class="c7-grid" style="top:44.57%" src="assets/chart/7day-0.svg" alt="">
+                <img class="c7-grid" style="top:45.14%" src="assets/chart/7day-0.svg" alt="">
+                <img class="c7-grid" style="top:85.71%" src="assets/chart/7day-0.svg" alt="">
+                <span class="c7-y t-caption-md" style="top:0">10</span>
+                <span class="c7-y t-caption-md" style="top:20.57%">7.5</span>
+                <span class="c7-y t-caption-md" style="top:41.14%">5</span>
+                <span class="c7-y t-caption-md" style="top:61.71%">2.5</span>
+                <span class="c7-y t-caption-md" style="top:82.29%">0</span>
+                <img class="c7-series" style="top:35.71%;height:29.71%" src="assets/chart/7day-2.svg" alt="">
+                <img class="c7-series" style="top:48.86%;height:20.57%" src="assets/chart/7day-3.svg" alt="">
+                <img class="c7-series" style="top:64.29%;height:16%" src="assets/chart/7day-1.svg" alt="">
+                <span class="c7-x t-caption-lg" style="left:6.18%">11.29</span>
+                <span class="c7-x t-caption-lg" style="left:21.27%">11.30</span>
+                <span class="c7-x t-caption-lg" style="left:36.52%">12.01</span>
+                <span class="c7-x t-caption-lg" style="left:51.77%">12.02</span>
+                <span class="c7-x t-caption-lg" style="left:66.85%">12.03</span>
+                <span class="c7-x t-caption-lg" style="left:82.1%">12.04</span>
+                <span class="c7-x t-caption-lg" style="left:97.35%">12.05</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* sole — 설정 (Settings) · 배치 유형 I
+   Figma 504:41549(열림) / 504:41734(닫힘). 1440 기준: 제목 96~183 → 32 → 본문 215~975
+   12열 데이터 수집 175 / 7+5 행 283 / 7+5 행 282, 행 간격 10 */
+
+.main--settings { display: flex; flex-direction: column; gap: var(--space-8); }
+
+/* ---------- Page Header + 기기 알약 (제목 옆 채움) ---------- */
+.settings-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: var(--space-4); flex-wrap: wrap;
+}
+.settings-head__text { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.settings-head__sub { font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); }
+
+.device-pill {
+  display: inline-flex; align-items: center; gap: var(--space-4); flex: none;
+  height: 40px; padding: 0 6px 0 20px;
+  border: 1px solid var(--color-border-control-default);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-card-default);
+  white-space: nowrap;
+}
+.device-pill__item { display: inline-flex; align-items: center; gap: var(--space-2); font: 600 16px/19px var(--font-ui); }  /* title/md */
+.device-pill__divider { width: 1px; height: 16px; background: var(--color-border-divider-default); }
+.device-pill__sync { font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); font-variant-numeric: tabular-nums; }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-surface-tag-dark); flex: none; }
+
+/* ---------- 본문 ---------- */
+.settings-content {
+  container: settings / inline-size;
+  display: flex; flex-direction: column; gap: var(--layout-gutter);
+}
+.settings-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gutter); }
+
+/* 1. 데이터 수집 및 연동 — 수집 경로별 3칸 */
+.collect-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.collect-group {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-panel-default);
+}
+.collect-group strong { font: 600 14px/17px var(--font-ui); }                                   /* body/md-strong */
+.collect-group__via { font: 400 13px/16px var(--font-ui); color: var(--color-text-secondary-default); }  /* body/sm */
+
+/* Collection Status — 점 8 + body/sm, 간격 8 */
+.collection-status { display: inline-flex; align-items: center; gap: var(--space-2); font: 400 13px/16px var(--font-ui); white-space: nowrap; }
+.collection-status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-surface-tag-dark); flex: none; }
+.collection-status--manual .collection-status__dot { background: var(--color-surface-tag-light); }
+
+/* ---------- 설정 카드 · 설정 행 ---------- */
+.main--settings .card > h2 { line-height: 26px; }             /* Figma 제목 높이 26 고정(대체 글꼴 대비) */
+.card-settings { gap: var(--space-4); }                       /* 제목 → 목록 16 */
+.setting-list { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.setting {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  min-height: 48px; padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-divider-default);
+}
+.setting:last-child { border-bottom: 0; }
+.setting__label { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.setting__name { font: 600 14px/17px var(--font-ui); }                                         /* body/md-strong */
+.setting__desc { font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default); }  /* caption/lg */
+.setting__error { font: 400 12px/14px var(--font-ui); color: var(--color-text-accent-default); }
+.setting__control { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+
+/* 데이터 관리 · 일반 설정: 행 36, 마지막 행(초기화·계정)은 위 16 띄우고 남는 높이를 가짐 */
+.card-settings--links .setting { min-height: 36px; padding: 0; }
+.card-settings--links .setting--last { flex: 1 0 auto; min-height: 48px; padding-top: var(--space-4); align-items: center; }
+
+/* 기록 항목 · 추가 기록의 Option Text: 여러 개 고를 수 있음 */
+.segmented { display: flex; gap: var(--space-1); }
+
+/* ---------- Select Small 24 (12px 글자 + chevron 16) ---------- */
+.select-sm { position: relative; display: inline-flex; flex: none; }
+.select-sm select {
+  appearance: none; -webkit-appearance: none;
+  field-sizing: content;
+  height: 24px; padding: 0 28px 0 var(--space-2);               /* 8 + 글자 + 4 + 16 + 8 */
+  border: 1px solid var(--color-border-control-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-card-default);
+  font: 400 12px/normal var(--font-ui);
+  color: var(--color-text-primary-default);
+  cursor: pointer;
+  transition: border-color .2s ease-out, opacity .2s ease-out;
+}
+.select-sm select:hover:enabled { border-color: var(--color-border-control-strong); }    /* hover: 제안값 */
+.select-sm::after {
+  content: ""; position: absolute; right: var(--space-2); top: 50%;
+  width: 16px; height: 16px; transform: translateY(-50%); pointer-events: none;
+  background: url("../assets/icons/chevron-down-16.svg") center / contain no-repeat;
+  transition: opacity .2s ease-out;
+}
+.select-sm:has(select:disabled) { opacity: .4; }
+.select-sm select:disabled { cursor: default; }
+
+/* 꺼진 토글에 딸린 옵션 */
+.side-option:disabled, .segmented:has(:disabled) { opacity: .4; cursor: default; }
+.segmented .side-option:disabled { opacity: 1; }
+
+/* ---------- Toggle 40 × 24 (안쪽 4, 손잡이 16) — On 주황 / Off border/control/strong ---------- */
+.toggle {
+  position: relative; flex: none;
+  width: 40px; height: 24px; border-radius: var(--radius-full);
+  background: var(--color-border-control-strong);
+  transition: background-color .2s ease-out;
+}
+.toggle::after {
+  content: ""; position: absolute; left: var(--space-1); top: var(--space-1);
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--color-control-radio-outline);
+  transition: transform .2s ease-out;
+}
+.toggle[aria-checked="true"] { background: var(--color-control-radio-selected); }
+.toggle[aria-checked="true"]::after { transform: translateX(16px); }
+@media (prefers-reduced-motion: reduce) { .toggle, .toggle::after { transition: none; } }
+
+/* ---------- 값 + chevron 링크 ---------- */
+.value-link {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font: 400 13px/16px var(--font-ui); color: var(--color-text-secondary-default);
+  white-space: nowrap; border-radius: var(--radius-sm);
+}
+.value-link img { flex: none; transition: transform .2s ease-out; }
+.value-link:hover { color: var(--color-text-primary-default); }          /* hover: 제안값 */
+.value-link:hover img { transform: translateX(2px); }
+.account-email { font: 400 13px/16px var(--font-ui); color: var(--color-text-secondary-default); overflow-wrap: anywhere; }
+
+/* ---------- Button · Primary Small (초기화 확인) ---------- */
+.button-primary {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  height: 32px; padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-control-selected);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-control-selected);
+  font: 700 14px/17px var(--font-ui); color: var(--color-text-control-selected);
+  white-space: nowrap;
+  transition: background-color .2s ease-out;
+}
+.button-primary:hover { background: var(--color-orange-200); }          /* hover: 제안값 */
+
+/* ---------- 초기화 확인 대화상자 (상태 예시 300:6626, 420폭) ---------- */
+.confirm {
+  width: min(420px, calc(100vw - 32px)); margin: auto; padding: var(--space-6);
+  border: 0; border-radius: var(--radius-lg);
+  background: var(--color-surface-card-default); color: var(--color-text-primary-default);
+  box-shadow: var(--shadow-card);
+}
+.confirm::backdrop { background: rgb(48 52 53 / 30%); }       /* surface/overlay 30% */
+.confirm p { margin-top: var(--space-4); font: 400 14px/1.5 var(--font-ui); color: var(--color-text-secondary-default); }
+.confirm__actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-4); }
+
+/* =========================================================
+   7 + 5 두 열 — 본문 폭이 1020 이상일 때만 (알림 카드 안 밑창 행 368 + 여백 48 이 들어가는 폭)
+   열림 1440 = 659 / 467, 닫힘 1440 = 752 / 534
+   ========================================================= */
+/* 860~1019 (1280 열림 · 1024 닫힘 등): 두 열 같은 폭, 높이는 내용대로 */
+@container settings (min-width: 860px) {
+  .settings-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container settings (min-width: 1020px) {
+  .settings-row { grid-template-columns: minmax(0, 659fr) minmax(0, 467fr); }
+  .card-collect { height: 175px; }
+  .settings-row--top { height: 283px; }
+  .settings-row--bottom { height: 282px; }
+  .settings-row--top .setting { flex: 1 1 0; min-height: 0; padding: 0; }
+  .settings-row .card-settings--links .setting--last { min-height: 0; }
+}
+
+/* =========================================================
+   <768 — 한 열, 기기 알약 줄임
+   ========================================================= */
+@media (max-width: 767px) {
+  .settings-head .t-display { font-size: 34px; line-height: 42px; }
+  .settings-head__text { gap: var(--space-2); }
+  .device-pill { gap: 10px; padding-left: 14px; }
+  .device-pill__divider { display: none; }
+  .device-pill__item { font-size: 14px; line-height: 17px; }
+  .device-pill__sync { font-size: 13px; }
+  .collect-groups { grid-template-columns: minmax(0, 1fr); }
+  .setting { padding: var(--space-3) 0; }
+  .card-settings--links .setting { padding: var(--space-2) 0; }
+  .card-settings--links .setting--last { padding-top: var(--space-4); }
+}
