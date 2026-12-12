@@ -399,14 +399,24 @@ strong { font-weight: 600; }
 
 /* --- 최근 7일 착화감 변화 --- */
 .chart-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
-.date-range { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; border-radius: var(--radius-sm); }
-.date-range img { width: 20px; height: 20px; padding: 5.67px 2.33px; object-fit: contain; }
+/* 기간 드롭다운 — 펼친 목록 시안이 없어 Select와 같은 방침(브라우저 기본 목록). 겉모습은 Figma 글자 + 꺾쇠 그대로 (2026-12-13) */
+.date-range { position: relative; display: inline-flex; align-items: center; white-space: nowrap; border-radius: var(--radius-sm); }
+.date-range__select {
+  appearance: none; -webkit-appearance: none;
+  padding: 0 calc(20px + var(--space-2)) 0 0; border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--color-text-tertiary-default); cursor: pointer;
+}
+.date-range__select:hover { color: var(--color-text-secondary-default); }   /* hover: 제안값 */
+.date-range::after {
+  content: ""; position: absolute; right: 0; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); pointer-events: none;
+  background: url("../assets/icons/chevron-down-20-a.svg") center / 15px 9px no-repeat;
+}
 .legend { display: flex; gap: var(--space-6); }
 .legend-item { display: flex; align-items: center; gap: var(--space-1); }
 .chart-scroll { flex: none; overflow-x: auto; overflow-y: hidden; }
 .chart-7day { aspect-ratio: 623 / 175; }
 .c7-grid   { left: 4.98%; width: 93.9%; height: 1px; margin-top: -.5px; }
-.c7-series { left: 5.62%; width: 92.62%; }
+.c7-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }   /* 선 · 점은 js/main.js가 값으로 그림 (Figma 7day-1~3과 같은 좌표) */
 .c7-y { position: absolute; right: 97.27%; text-align: right; color: var(--color-text-tertiary-default); }
 .c7-x { position: absolute; top: 92%; transform: translateX(-50%); white-space: nowrap; color: var(--color-text-tertiary-default); }
 

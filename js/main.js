@@ -41,6 +41,45 @@
     desc.innerHTML = ACTIVITIES[chip.dataset.activity];
   });
 
+  /* ---------- 최근 7일 착화감 변화 · 기간 드롭다운 ----------
+     0번(11.29–12.05) = Figma 7day 그래프 값을 그대로 옮긴 것, 1~3번 = 예시값(제안).
+     좌표: Figma 차트 623 × 175 — 0점 y 150, 10점 y 6, 날짜 x = 6.18% + 15.195% 간격 */
+  var WEEKS = [
+    { end: [12, 5],  fatigue: [3.2, 4.1, 2.8, 5.1, 4.8, 4.6, 5.8], pressure: [2.3, 3.2, 2.6, 3.8, 3.1, 3.7, 4.2], friction: [1.0, 1.8, 1.5, 2.3, 1.8, 2.0, 2.1] },
+    { end: [11, 28], fatigue: [2.9, 3.6, 4.2, 3.3, 4.5, 3.9, 3.4], pressure: [2.1, 2.7, 3.3, 2.6, 3.4, 3.0, 2.8], friction: [0.8, 1.2, 1.9, 1.4, 2.0, 1.6, 1.3] },
+    { end: [11, 21], fatigue: [3.8, 3.1, 2.7, 3.5, 4.0, 3.2, 2.9], pressure: [2.9, 2.4, 2.0, 2.7, 3.1, 2.5, 2.2], friction: [1.5, 1.1, 0.9, 1.4, 1.7, 1.2, 1.0] },
+    { end: [11, 14], fatigue: [2.4, 2.9, 3.3, 2.6, 3.0, 3.6, 3.1], pressure: [1.8, 2.2, 2.6, 2.0, 2.4, 2.8, 2.5], friction: [0.6, 0.9, 1.2, 0.8, 1.1, 1.4, 1.2] }
+  ];
+  var SERIES = [["friction", "var(--color-chart-metric-friction)", "쓸림"], ["pressure", "var(--color-chart-metric-pressure)", "압박감"], ["fatigue", "var(--color-chart-metric-fatigue)", "피로감"]];
+  var weekSelect = document.getElementById("weekRange");
+  var weekLines = document.getElementById("weekLines");
+  var weekChart = document.getElementById("weekChart");
+  var weekX = weekChart.querySelectorAll(".c7-x");
+  function wx(i) { return (6.18 + i * 15.195) / 100 * 623; }
+  function wy(v) { return 150 - v * 14.4; }
+  function weekDays(w) {
+    var end = new Date(2026, w.end[0] - 1, w.end[1]), out = [];
+    for (var i = 6; i >= 0; i--) { var d = new Date(end); d.setDate(end.getDate() - i); out.push(d); }
+    return out;
+  }
+  function renderWeek(k) {
+    var w = WEEKS[k], days = weekDays(w), svg = "";
+    SERIES.forEach(function (s) {
+      var vals = w[s[0]];
+      svg += '<polyline fill="none" stroke="' + s[1] + '" stroke-width="2.3" points="' +
+             vals.map(function (v, i) { return wx(i).toFixed(1) + "," + wy(v).toFixed(1); }).join(" ") + '"/>';
+      vals.forEach(function (v, i) {
+        svg += '<circle cx="' + wx(i).toFixed(1) + '" cy="' + wy(v).toFixed(1) + '" r="4" fill="' + s[1] + '" stroke="var(--color-neutral-200)"/>';
+      });
+    });
+    weekLines.innerHTML = svg;
+    days.forEach(function (d, i) { weekX[i].textContent = pad(d.getMonth() + 1) + "." + pad(d.getDate()); });
+    var f = w.fatigue, first = days[0], last = days[6];
+    weekChart.setAttribute("aria-label", (first.getMonth() + 1) + "월 " + first.getDate() + "일부터 " + (last.getMonth() + 1) + "월 " + last.getDate() +
+      "일까지 피로감 " + f[0].toFixed(1) + "에서 " + f[6].toFixed(1) + ", 압박감 " + w.pressure[6].toFixed(1) + ", 쓸림 " + w.friction[6].toFixed(1) + (k ? " (예시값)" : ""));
+  }
+  weekSelect.addEventListener("change", function () { renderWeek(+weekSelect.value); });
+
   /* ---------- 날짜 이동 ---------- */
   var BASE = new Date(2026, 11, 5);                 // 시안 날짜 2026.12.05 (예시 데이터 기준일)
   var current = new Date(BASE);
@@ -60,4 +99,5 @@
   document.getElementById("datePrev").addEventListener("click", function () { moveDate(-1); });
   document.getElementById("dateNext").addEventListener("click", function () { moveDate(1); });
   renderDate();
+  renderWeek(0);
 })();

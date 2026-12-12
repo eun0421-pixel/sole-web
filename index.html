@@ -231,10 +231,14 @@
               </a>
             </header>
             <div class="chart-controls">
-              <button class="date-range t-body-md-strong text-tertiary" type="button" aria-haspopup="listbox" title="기간 선택 (펼친 목록 시안 없음)">
-                11.29 — 12.05
-                <img src="assets/icons/chevron-down-20-a.svg" width="15" height="9" alt="">
-              </button>
+              <label class="date-range">
+                <select class="date-range__select t-body-md-strong" id="weekRange" aria-label="기간 선택">
+                  <option value="0" selected>11.29 — 12.05</option>
+                  <option value="1">11.22 — 11.28</option>
+                  <option value="2">11.15 — 11.21</option>
+                  <option value="3">11.08 — 11.14</option>
+                </select>
+              </label>
               <ul class="legend" aria-label="범례">
                 <li class="legend-item"><img src="assets/icons/legend-dot-fatigue.svg" width="8" height="8" alt=""><span class="t-caption-lg text-tertiary">피로감</span></li>
                 <li class="legend-item"><img src="assets/icons/legend-dot-pressure.svg" width="8" height="8" alt=""><span class="t-caption-lg text-tertiary">압박감</span></li>
@@ -242,7 +246,7 @@
               </ul>
             </div>
             <div class="chart-scroll">
-              <div class="chart chart-7day" role="img" aria-label="11월 29일부터 12월 5일까지 피로감 3.2에서 5.8로 상승, 압박감과 쓸림은 그보다 낮게 유지">
+              <div class="chart chart-7day" id="weekChart" role="img" aria-label="11월 29일부터 12월 5일까지 피로감 3.2에서 5.8로 상승, 압박감과 쓸림은 그보다 낮게 유지">
                 <img class="c7-grid" style="top:3.43%" src="assets/chart/7day-0.svg" alt="">
                 <img class="c7-grid" style="top:24%" src="assets/chart/7day-0.svg" alt="">
                 <img class="c7-grid" style="top:44.57%" src="assets/chart/7day-0.svg" alt="">
@@ -253,9 +257,7 @@
                 <span class="c7-y t-caption-md" style="top:41.14%">5</span>
                 <span class="c7-y t-caption-md" style="top:61.71%">2.5</span>
                 <span class="c7-y t-caption-md" style="top:82.29%">0</span>
-                <img class="c7-series" style="top:35.71%;height:29.71%" src="assets/chart/7day-2.svg" alt="">
-                <img class="c7-series" style="top:48.86%;height:20.57%" src="assets/chart/7day-3.svg" alt="">
-                <img class="c7-series" style="top:64.29%;height:16%" src="assets/chart/7day-1.svg" alt="">
+                <svg class="c7-lines" id="weekLines" viewBox="0 0 623 175" aria-hidden="true"></svg>
                 <span class="c7-x t-caption-lg" style="left:6.18%">11.29</span>
                 <span class="c7-x t-caption-lg" style="left:21.27%">11.30</span>
                 <span class="c7-x t-caption-lg" style="left:36.52%">12.01</span>
