@@ -28,23 +28,60 @@
 .status-tag--pressure::before { background: var(--color-blue-500); }
 .status-tag--fatigue::before  { background: var(--color-orange-600); }
 
-/* ---------- 신발 단면 (Figma Group 160 · 534.37 × 486) ---------- */
+/* ---------- 신발 단면 (Figma fit/foot-stage 729:14099 · 단면 좌표 534.37 × 486) ----------
+   보기 창(view) = 단면 x 67.2부터 Control Panel 앞까지. 그 안의 track(발 전체 930)을 관찰 방향에 따라 옆으로 옮김
+   --u = 단면 1px, --pan = track을 왼쪽으로 옮긴 거리, --stage-ext = 보기 창이 단면 오른쪽 밖으로 늘어난 거리 (js/fit.js) */
 .fit-stage {
   position: relative;
   width: min(534.37px, 100%);
   aspect-ratio: 534.37 / 486;
   container-type: inline-size;
   margin: var(--space-8) auto 0;                             /* 제목 아래 253 → 285 */
+  --u: calc(100cqw / 534.37);
 }
 .fit-stage > * { position: absolute; }
-.fit-stage__shoe  { left: 13.32%; top: 0; width: 86.68%; height: 89.06%; }
-.fit-stage__glow  { left: 23.37%; top: 45.84%; width: 53.70%; height: 36.06%; max-width: none; }
+.fit-stage__view {
+  left: calc(67.2 * var(--u)); top: 0; bottom: 0; right: calc(-1 * var(--stage-ext, 0px));
+  overflow: hidden;
+}
+.fit-stage__view.is-scroll {                                 /* 발 전체: 가로 스크롤 (Figma Focus=All · scroll-hint) */
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--color-icon-neutral-muted) var(--color-border-divider-default);
+}
+.fit-stage__view.is-scroll::-webkit-scrollbar { height: 4px; }
+.fit-stage__view.is-scroll::-webkit-scrollbar-track { background: var(--color-border-divider-default); border-radius: var(--radius-full); }
+.fit-stage__view.is-scroll::-webkit-scrollbar-thumb { background: var(--color-icon-neutral-muted); border-radius: var(--radius-full); }
+.fit-stage__view:focus-visible { outline: 2px solid var(--color-border-control-selected); outline-offset: 2px; }
+.fit-stage__track {
+  position: relative; height: 100%;
+  width: calc(930 * var(--u)); margin-left: calc(-67.2 * var(--u));
+  transform: translateX(calc(-1 * var(--pan, 0px)));
+  transition: transform .45s ease-out;
+}
+.fit-stage__track > * { position: absolute; }
+.fit-stage__shoe  { left: calc(71.2 * var(--u)); top: 0; width: calc(865.6 * var(--u)); height: calc(432.8 * var(--u)); max-width: none; }   /* 발 전체 그림 1774 × 887 */
+.fit-stage__glow  { left: calc(124.88 * var(--u)); top: calc(222.78 * var(--u)); width: calc(286.95 * var(--u)); height: calc(175.25 * var(--u)); max-width: none; }
 .fit-stage__label { left: 0; top: 40.33%; font: 400 calc(12 / 534.37 * 100cqw)/normal var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
 .fit-stage__value { left: 0; top: 42.07%; font: 400 calc(64 / 534.37 * 100cqw)/normal var(--font-numeric); color: var(--color-text-primary-default); white-space: nowrap; }
-.fit-stage__leader{ left: 23.95%; top: 50.82%; width: 20.99%; height: 15.43%; max-width: none; }
-.fit-stage__dot   { left: 44.13%; top: 65.36%; width: 1.497%; aspect-ratio: 1; border-radius: 50%; background: var(--color-text-primary-default); }
-.fit-stage__sole  { left: 15.37%; top: 75.96%; width: 84.63%; height: 24.05%; overflow: hidden; }   /* Figma Mask group */
-.fit-stage__sole img { position: absolute; left: .84%; top: 8.61%; width: 181.04%; height: 79.4%; max-width: none; }
+.fit-stage__leader{ left: 0; top: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }   /* js가 그리는 지시선 (Figma fit-leader 모양) */
+.fit-stage__leader path { fill: none; stroke: var(--color-text-primary-default); stroke-width: 1; transition: opacity .2s ease-out; }
+.fit-stage__dot   { left: calc(235.8 * var(--u)); top: calc(317.65 * var(--u)); width: calc(8 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: var(--color-text-primary-default); }
+.fit-stage__sole  { left: calc(82.13 * var(--u)); top: calc(369.1 * var(--u)); width: calc(848 * var(--u)); height: calc(116.9 * var(--u)); overflow: hidden; }   /* Figma Mask group (848 = 발 전체 폭) */
+.fit-stage__sole img { position: absolute; left: .448%; top: 8.61%; width: 96.55%; height: 79.4%; max-width: none; }
+/* 같은 그림을 두 장 겹쳐 쿠션(위 60.67%)과 바닥(아래)을 나눔 → 쿠션만 눌림
+   --cushion-scale: 쿠션 두께 비율 (0.62 ~ 1.16), --press-px: 발 모형이 내려가는 거리 (js/fit.js)
+   걷기 · 아스팔트 · 발바닥 접촉(Figma 기본)은 1, 하중 × 활동 × 지면 단단함에 따라 눌리거나 부풂 */
+.fit-stage { --cushion-scale: 1; --press-px: 0px; }
+.fit-stage__ground  { clip-path: inset(60.67% 0 0 0); }
+.fit-stage__ground.is-entering { opacity: 0; transition: opacity .3s ease-out; }   /* 지면 바꿀 때 새 그림이 겹쳐 서서히 나타남 (js setGround) */
+.fit-stage__ground.is-entering.is-in { opacity: 1; }
+.fit-stage__cushion { clip-path: inset(0 0 39.33% 0); transform-origin: 50% 60.67%; transform: scaleY(var(--cushion-scale, 1)); }
+.fit-stage__shoe, .fit-stage__glow, .fit-stage__dot, .fit-stage__leader { transform: translateY(var(--press-px)); }
+.fit-stage__cushion, .fit-stage__shoe, .fit-stage__glow, .fit-stage__dot, .fit-stage__leader { transition: transform .25s ease-out, opacity .25s ease-out; }
+.fit-stage__glow, .fit-stage__dot { transition: transform .25s ease-out, opacity .25s ease-out, left .3s ease-out, top .3s ease-out, width .3s ease-out, height .3s ease-out; }   /* 관찰 방향을 바꾸면 표시가 미끄러지듯 옮겨 감 */
+@media (prefers-reduced-motion: reduce) {
+  .fit-stage__cushion, .fit-stage__shoe, .fit-stage__glow, .fit-stage__dot, .fit-stage__leader, .fit-stage__track, .gait-bar, .gait-marker { transition: none; }
+}
 
 /* =========================================================
    Control Panel
@@ -147,6 +184,9 @@ fieldset.field > .option-grid { clear: both; }
 .cc-range { height: 1.4px; margin-top: -.7px; }
 .cc-dot { width: 6px; height: 6px; border-radius: 50%; border: .6px solid var(--color-neutral-200); transform: translate(-50%, -50%); }
 .cc-dot--big { width: 9px; height: 9px; }
+.cc-dot--picked { box-shadow: 0 0 0 1.5px var(--color-surface-card-default), 0 0 0 3px currentColor; color: var(--color-text-primary-default); }   /* 조건 적용: 고른 계열 */
+.cc-dot--dim { opacity: .3; }
+.cc-legend li.is-picked { font-weight: 600; color: var(--color-text-primary-default); }
 .cc-legend {
   top: 180.69px; left: 22.3%; right: 0;
   display: flex; justify-content: space-between;
@@ -163,7 +203,8 @@ fieldset.field > .option-grid { clear: both; }
 .gait__header h2 { line-height: 24px; }
 .gait__load { white-space: nowrap; line-height: 21px; }        /* Figma 높이 24 · 21 고정 */
 .gait__load-value { font: 600 18px/normal var(--font-ui); color: var(--color-orange-500); }
-.gait-scroll { overflow-x: auto; overflow-y: hidden; }
+.gait__load-value.is-very-high { color: var(--color-orange-800); font-weight: 700; }   /* 매우 높음: 같은 주황 계열에서 가장 진하게 (색 의미 규칙 5 — 피로 = 주황) */
+.gait-scroll { overflow-x: auto; overflow-y: hidden; padding-top: var(--space-8); margin-top: calc(-1 * var(--space-8)); }   /* 가장 높은 막대(106.83) 위 아이콘(최대 30.5px 위로)이 잘리지 않게 위로 여유 — 배치는 그대로 */
 .gait-chart { position: relative; height: 148.82px; }
 .gait-chart > * { position: absolute; }
 .gait-bar { bottom: 40.39px; width: 2.86%; }                 /* 막대 아래 끝 108.43 */
@@ -171,8 +212,11 @@ fieldset.field > .option-grid { clear: both; }
 .gait-bar--mix     { opacity: .19; background: linear-gradient(var(--color-orange-200), rgb(130 169 176 / 15%)); }
 .gait-bar--warm    { opacity: .19; background: linear-gradient(var(--color-orange-500), rgb(247 189 144 / 0)); }
 .gait-bar--near    { opacity: .19; background: linear-gradient(var(--color-orange-200), rgb(243 121 66 / 43%)); }
-.gait-bar--current { background: linear-gradient(var(--color-orange-200), rgb(243 121 66 / 69%)); }
-.gait-marker { top: 0; width: 24px; height: 24px; transform: translateX(-50%); }
+.gait-bar { transition: opacity .2s ease-out; }
+.gait-bar.is-active { opacity: 1; background: linear-gradient(var(--color-orange-200), rgb(243 121 66 / 69%)); }   /* 고른 순간: 100% · 나머지는 원래 투명도 */
+.gait-chart { cursor: ew-resize; touch-action: pan-x pan-y; user-select: none; }
+.gait-chart:focus-visible { outline: 2px solid var(--color-text-accent-default); outline-offset: 4px; border-radius: var(--radius-sm); }
+.gait-marker { top: 0; width: 24px; height: 24px; transform: translateX(-50%); transition: left .2s ease-out, top .2s ease-out; pointer-events: none; }
 .gait-line { left: .5%; right: .18%; top: 108.48px; height: 1.5px; background: var(--color-neutral-700); }
 .gait-node { top: 102px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-neutral-700); transform: translateX(-50%); }
 .gait-node--start { left: 0; transform: none; }               /* 양 끝 점은 폭이 줄어도 그래프 밖으로 나가지 않게 */
@@ -211,4 +255,10 @@ fieldset.field > .option-grid { clear: both; }
   .fit-header .t-display { font-size: 34px; line-height: 42px; }   /* display 44 → 모바일 제안값 */
   .fit-stage { margin-top: var(--space-6); }
   .gait-chart { min-width: 720px; }
+  /* 21-1: 가로로 밀 수 있다는 표시 — 발 단면 ‘발 전체’ 스크롤 막대와 같은 모양 + 오른쪽 끝이 흐려짐(끝까지 밀면 사라짐) */
+  .gait-scroll { scrollbar-width: thin; scrollbar-color: var(--color-icon-neutral-muted) var(--color-border-divider-default); padding-bottom: var(--space-2); }
+  .gait-scroll::-webkit-scrollbar { height: 4px; }
+  .gait-scroll::-webkit-scrollbar-track { background: var(--color-border-divider-default); border-radius: var(--radius-full); }
+  .gait-scroll::-webkit-scrollbar-thumb { background: var(--color-icon-neutral-muted); border-radius: var(--radius-full); }
+  .gait-scroll:not(.is-end) { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
 }

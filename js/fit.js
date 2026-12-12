@@ -2,6 +2,7 @@
    - Control Panel 선택(라디오·셀렉트)과 필터 초기화
    - 시간별 감각 변화: 감각 선택 → 선 그래프 다시 그림
    - 착용 조건별 감각 비교: 신발별·지면별·착지별 탭 → 점 그래프 다시 그림
+   - 보행 중 발에 가해지는 힘: 좌우로 순간 고르기 → 막대 · 하중 강도 · 쿠션 눌림
    Figma 값: 피로감(시간별), 신발별(비교). 나머지는 시안이 없어 넣은 예시값 — 확정 필요 */
 (function () {
   "use strict";
@@ -29,8 +30,18 @@
   function points(vals) { return vals.map(function (v, i) { return TREND_X[i] + "," + trendY(v).toFixed(2); }).join(" "); }
 
   var trendChart = document.getElementById("trendChart");
+  /* 피로감은 위 신발 단면의 ‘뒤꿈치 피로감’과 같은 값 (착지 · 활동 유형에 따라 바뀜)
+     → 점수 = 그 값, 두 선은 시작값은 두고 늘어나는 폭만 같은 비율로 (Figma 6.8일 때 그대로) */
+  var heelFatigue = 6.8;
+  function scaled(t) {
+    if (t !== TRENDS.fatigue || heelFatigue === 6.8) return t;
+    var f = heelFatigue / 6.8;
+    function grow(vals) { return vals.map(function (v) { return Math.min(10, vals[0] + (v - vals[0]) * f); }); }
+    return { name: t.name, summary: heelFatigue < 5 ? "이 조건에서는 피로감이 천천히 쌓여요" : t.summary,
+             score: fmt(heelFatigue), delta: "+" + fmt(heelFatigue - t.a[0]), a: grow(t.a), b: grow(t.b) };
+  }
   function renderTrend(key) {
-    var t = TRENDS[key];
+    var t = scaled(TRENDS[key]);
     var last = t.a[t.a.length - 1], diff = last - t.a[0];
     document.getElementById("trendSummary").textContent = t.summary;
     document.getElementById("trendScore").textContent = t.score || fmt(last);
@@ -43,10 +54,13 @@
   }
   var trendSelect = document.getElementById("trendMetric");
   trendSelect.addEventListener("change", function () {
-    renderTrend(trendSelect.value);
-    if (TRENDS[trendSelect.value].example) toast(TRENDS[trendSelect.value].name + " 그래프는 예시값이에요 (Figma 시안 없음)");
+    renderTrend(trendSelect.value);   // 압박감 · 통증 · 쿠션감 = Figma ‘착화감 · 예시값 상태’ 시트 (21)
   });
   renderTrend("fatigue");
+  document.addEventListener("fit:fatigue", function (e) {
+    heelFatigue = e.detail;
+    if (trendSelect.value === "fatigue") renderTrend("fatigue");
+  });
 
   /* =========================================================
      착용 조건별 감각 비교 — 0 = 24.87%, 10 = 95.69% (폭 244/284 모두 같은 비율)
@@ -78,8 +92,24 @@
   var rowsEl = document.getElementById("compareRows");
   var legendEl = document.getElementById("compareLegend");
   var comparePanel = document.getElementById("compareChart");
+  /* Control Panel에서 조건을 바꾸면(처음 상태와 다르면) 고른 계열만 진하게 · 테두리, 나머지는 흐리게 */
+  var SERIES_OF = {
+    shoe:    function () { return ["daily", "running", "slipon"].indexOf(document.getElementById("fShoe").value); },
+    ground:  function () { return ["asphalt", "track", "grass"].indexOf(pickedValue("ground")); },
+    landing: function () { return ["heel", "mid", "fore"].indexOf(pickedValue("landing")); }
+  };
+  function pickedValue(group) {
+    var el = document.querySelector("[data-group=" + group + "] .is-selected");
+    return el ? el.dataset.value : "";
+  }
+  function conditionsAreDefault() {
+    return document.getElementById("fShoe").value === "daily" && pickedValue("ground") === "asphalt" && pickedValue("landing") === "heel";
+  }
+  var compareKey = "shoe";
   function renderCompare(key) {
+    compareKey = key;
     var set = COMPARE[key], html = "", desc = [];
+    var sel = conditionsAreDefault() ? -1 : SERIES_OF[key]();   // -1: Figma 기본 모습
     set.rows.forEach(function (row, r) {
       var y = ROW_Y[r] + "px";
       var vals = row.dots.map(function (d) { return d[1]; });
@@ -90,7 +120,8 @@
       html += '<span class="cc-range" style="top:' + y + ";left:" + xPct(lo) + ";width:" + ((hi - lo) * 7.082).toFixed(2) + "%;background:" +
               (row.hl ? "var(--color-orange-800)" : "var(--color-neutral-300)") + '"></span>';
       row.dots.forEach(function (d) {
-        html += '<span class="cc-dot' + (d[2] ? " cc-dot--big" : "") + '" style="top:' + y + ";left:" + xPct(d[1]) +
+        var mark = sel < 0 ? "" : d[0] === sel ? " cc-dot--picked" : " cc-dot--dim";
+        html += '<span class="cc-dot' + (d[2] ? " cc-dot--big" : "") + mark + '" style="top:' + y + ";left:" + xPct(d[1]) +
                 ";background:" + SERIES_COLORS[d[0]] + '"></span>';
       });
       desc.push(ROW_NAMES[r] + " " + row.dots.map(function (d) { return set.legend[d[0]] + " " + fmt(d[1]); }).join(", "));
@@ -99,25 +130,60 @@
     rowsEl.setAttribute("role", "img");
     rowsEl.setAttribute("aria-label", desc.join(". ") + (set.example ? " (예시값)" : ""));
     legendEl.innerHTML = set.legend.map(function (name, i) {
-      return '<li style="--dot:' + SERIES_COLORS[i] + '">' + name + "</li>";
+      return '<li style="--dot:' + SERIES_COLORS[i] + '"' + (i === sel ? ' class="is-picked"' : "") + ">" + name + "</li>";
     }).join("");
   }
   var compareTabs = Array.prototype.slice.call(document.querySelectorAll(".compare-tabs .tab-sm"));
   sole.radioGroup(compareTabs, "aria-selected", function (tab) {
     comparePanel.setAttribute("aria-labelledby", tab.id);
-    renderCompare(tab.dataset.set);
-    if (COMPARE[tab.dataset.set].example) toast(tab.textContent + " 비교는 예시값이에요 (Figma 시안 없음)");
+    renderCompare(tab.dataset.set);   // 지면별 · 착지별 = Figma ‘착화감 · 예시값 상태’ 시트 (21)
   });
   renderCompare("shoe");
+  // 신발 · 지면 · 착지를 바꾸면 그 기준 탭으로 옮겨 보여 줌 (예시값 알림 없이)
+  document.addEventListener("fit:conditions", function (e) {
+    var key = { shoe: "shoe", ground: "ground", landing: "landing", reset: "shoe" }[e.detail] || compareKey;   // 초기화 → Figma처럼 신발별
+    compareTabs.forEach(function (t) {
+      var on = t.dataset.set === key;
+      t.classList.toggle("is-selected", on);
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on) comparePanel.setAttribute("aria-labelledby", t.id);
+    });
+    renderCompare(key);
+  });
 
   /* =========================================================
      Control Panel — 선택 결과 화면은 시안이 없어 표시만 바뀜
      ========================================================= */
-  var noticed = false;
-  function filterChanged() {
-    if (noticed) return;
-    noticed = true;
-    toast("필터별 결과는 Figma 시안이 없어 선택 표시만 바뀌어요");
+  // 지면 유형 → 신발 단면 쿠션 아래 지면 그림 (Figma fit/ground-strip 컴포넌트와 같음)
+  var stageGround = document.getElementById("stageGround");
+  function setGround(value) {                                // 새 지면 그림을 위에 겹쳐 .3s 동안 서서히 나타나게 (쿠션 · 발 움직임과 같은 속도감)
+    if (!stageGround) return;
+    var src = "assets/img/fit-ground-" + value + ".svg";
+    if (stageGround.getAttribute("src") === src) return;
+    var next = stageGround.cloneNode(false);
+    next.removeAttribute("id"); next.classList.add("is-entering");
+    next.src = src;
+    stageGround.parentNode.insertBefore(next, stageGround.nextSibling);
+    var done = function () {
+      stageGround.src = src;
+      if (next.parentNode) next.parentNode.removeChild(next);
+    };
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { done(); return; }
+    next.addEventListener("load", function () {
+      requestAnimationFrame(function () { next.classList.add("is-in"); });
+      setTimeout(done, 320);
+    }, { once: true });
+  }
+  // 모든 선택이 화면을 바꿈 → 신발 단면 · 보행 그래프 · 비교 카드가 'fit:conditions'를 듣고 다시 그림
+  function conditionsChanged(what) {
+    document.dispatchEvent(new CustomEvent("fit:conditions", { detail: what }));
+  }
+  function filterChanged(el) {
+    var grp = el.closest("[data-group]");
+    if (grp.dataset.group === "ground") setGround(el.dataset.value);
+    conditionsChanged(grp.dataset.group);
   }
   var groups = [];
   document.querySelectorAll(".control-panel [role=radiogroup]").forEach(function (g) {
@@ -126,7 +192,11 @@
     sole.radioGroup(items, "aria-checked", filterChanged);
   });
   var selects = Array.prototype.slice.call(document.querySelectorAll(".control-panel select"));
-  selects.forEach(function (s) { s.addEventListener("change", filterChanged); });
+  selects.forEach(function (s) {
+    s.addEventListener("change", function () {
+      conditionsChanged(s.id === "fShoe" ? "shoe" : "view");
+    });
+  });
 
   document.getElementById("filterReset").addEventListener("click", function () {
     groups.forEach(function (g) {
@@ -138,6 +208,307 @@
       });
     });
     selects.forEach(function (s) { s.value = s.dataset.default; });
+    var g = document.querySelector("[data-group=ground] .is-selected");
+    if (g) setGround(g.dataset.value);
+    conditionsChanged("reset");
     toast("필터를 처음 상태로 되돌렸어요");
   });
+  /* =========================================================
+     신발 단면 + 보행 그래프 — Control Panel · 그래프 순간에 따라 함께 바뀜
+     - 보행 그래프: 좌우로 순간 고르기 (고른 막대 100%, 러너 아이콘이 막대 위 8px)
+       서 있기면 ‘서 있는 동안’ 시간 그래프로 바뀜 (시작 · 1 · 2 · 3시간)
+     - 신발 단면: 관찰 방향 → 표시 부위(뒤꿈치 피로감 · 발볼 압박감 · 발 전체 피로도)
+       착지 · 활동 → 값, 하중 중심(뒤꿈치 ↔ 앞꿈치) → 쿠션이 그 부분만 더 눌림
+     - 오늘의 발 상태 · 시간별 감각 변화(피로감)도 같은 값
+     ========================================================= */
+  (function () {
+    var chart = document.getElementById("gaitChart");
+    if (!chart) return;
+    var bars = Array.prototype.slice.call(chart.querySelectorAll(".gait-bar"));
+    var marker = document.getElementById("gaitMarker");
+    var loadEl = document.getElementById("gaitLoad");
+    var titleEl = document.getElementById("gaitTitle");
+    var nodes = Array.prototype.slice.call(chart.querySelectorAll(".gait-node:not(.gait-node--start):not(.gait-node--end)"));
+    var steps = Array.prototype.slice.call(chart.querySelectorAll(".gait-step"));
+    var stage = document.querySelector(".fit-stage");
+    var MAX = 106.83;
+    var gaitScroll = chart.parentElement;                     // 21-1: 끝까지 밀면 오른쪽 흐림을 없앰 (모바일)
+    function gaitEnd() { gaitScroll.classList.toggle("is-end", gaitScroll.scrollLeft + gaitScroll.clientWidth >= gaitScroll.scrollWidth - 2); }
+    gaitScroll.addEventListener("scroll", gaitEnd, { passive: true });
+    window.addEventListener("resize", gaitEnd); gaitEnd();                                         // 걷기 그래프 가장 높은 막대 (Figma)
+
+    /* ---------- 그래프 데이터: 걷기 · 달리기 = Figma 막대 그대로 / 서 있기 = 시간 그래프 ---------- */
+    var WALK = {
+      title: "보행 중 발에 가해지는 힘",
+      aria: "한 걸음 동안의 하중 — 좌우로 움직여 순간 고르기",
+      icon: "assets/icons/gait-run.svg",
+      bars: bars.map(function (b) { return { left: parseFloat(b.style.left), h: parseFloat(b.style.height) }; }),
+      nodes: nodes.map(function (n) { return n.style.left; }),
+      steps: steps.map(function (s) { return [s.style.left, s.textContent]; }),
+      phase: function (pct) { return pct < 29.1 ? "착지 전" : pct < 53 ? "초기 접촉" : pct < 63.7 ? "발바닥 접촉" : "발끝 밀기"; }
+    };
+    // 서 있기: 체중은 거의 같지만 오래 설수록 몸이 흔들리고 쿠션이 꺼져 조금씩 커짐 (제안값)
+    var STAND_H = [72, 73, 72, 74, 75, 74, 76, 77, 76, 78, 79, 78, 80, 81, 81];
+    var STAND = {
+      title: "서 있는 동안 발에 가해지는 힘",
+      aria: "서 있는 동안의 하중 — 좌우로 움직여 시간 고르기",
+      icon: "assets/icons/gait-stand.svg",
+      bars: STAND_H.map(function (h, i) { return { left: 1.5 + i * 6.6, h: h }; }),
+      nodes: ["25%", "50%", "75%"],
+      steps: [["0.593%", "시작"], ["25%", "1시간"], ["50%", "2시간"], ["75%", "3시간"]],
+      phase: function (pct) {
+        var m = Math.round(pct / 25 * 60 / 10) * 10;
+        return m < 60 ? "서 있은 지 " + m + "분" : "서 있은 지 " + Math.floor(m / 60) + "시간" + (m % 60 ? " " + (m % 60) + "분" : "");
+      }
+    };
+    var mode = WALK;
+    var current = bars.findIndex(function (b) { return b.classList.contains("is-active"); });
+    var base = WALK.bars[current].h / MAX;                    // Figma 기본 순간의 하중 → 쿠션 모습 그대로
+
+    function picked(group, fallback) {
+      var el = document.querySelector("[data-group=" + group + "] .is-selected");
+      return el ? el.dataset.value : fallback;
+    }
+    function val(id, fallback) { var el = document.getElementById(id); return (el && el.value) || fallback; }
+
+    /* ---------- 계수 (제안값 · RESULT-15 §4 · §5, RESULT-17) ---------- */
+    var ACTIVITY = { walk: 1, run: 1.7, stand: 0.5 };          // 쿠션이 받는 힘
+    var GROUND = { asphalt: 1, brick: 0.97, indoor: 0.92, track: 0.8, dirt: 0.74, grass: 0.66 };
+    var SHOE = { daily: { t: 1, s: 1 }, running: { t: 1.08, s: 1.2 }, slipon: { t: 0.72, s: 0.8 } };
+    var HEEL_LAND = { heel: 1, mid: 0.78, fore: 0.55 }, HEEL_ACT = { walk: 1, run: 1.25, stand: 0.9 };
+    var BALL_LAND = { heel: 0.8, mid: 1, fore: 1.35 },  BALL_ACT = { walk: 1, run: 1.3, stand: 1.05 };
+    // 아치(낮은 아치): 발 중앙 착지 · 오래 서 있기에서 더 지침 — 기본 3.0 = 대시보드 발 그림 ‘아치 3.0’ (제안값, RESULT-20)
+    var ARCH_LAND = { heel: 1, mid: 1.25, fore: 0.9 },  ARCH_ACT = { walk: 1, run: 1.2, stand: 1.4 };
+
+    function force(r) { return r * (ACTIVITY[picked("activity", "walk")] || 1) * (GROUND[picked("ground", "asphalt")] || 1); }
+    function level(c) { return c < 0.35 ? "낮음" : c < 0.8 ? "보통" : c < 1.2 ? "높음" : "매우 높음"; }
+
+    /* ---------- 관찰 방향 → 표시 부위 (단면 좌표 534.37 × 486 px, Figma fit/foot-stage 729:14099) ----------
+       box = 기운 그림 [x, y, 폭, 높이], dot = 점 가운데. 발 그림: 뒤꿈치 끝 149 · 아치 480 · 발볼 672 · 발끝 852 */
+    var POINTS = {
+      heel: { label: "뒤꿈치 피로감", box: [124.88, 222.78, 286.95, 175.25], dot: [239.8, 321.7] },
+      arch: { label: "아치 피로감",   box: [350, 255, 200, 140],             dot: [450, 334] },   // 21-1: 발 안쪽 오목한 곳 쪽으로 30 왼쪽
+      ball: { label: "발볼 압박감",   box: [567, 265, 210, 135],             dot: [672, 338] },
+      all:  { label: "발 전체 피로도", box: [120, 199, 740, 224],            dot: [430, 322], alpha: 0.6 }   // 점 = 기운 색 안쪽, 넓게 퍼지니 옅게
+    };
+    var VIEW_X = 67.2, TRACK_W = 930, ARCH_X = 450, TOE_X = 852;
+    // 기운 색 = 대시보드 발 그림 아래 범례(통증 없음 → 매우 강함) 5단계. 값 0–10을 2씩 나눔
+    // 색은 tokens.css 의 chart/heat/level0–4 에서 읽음 (data URL 그림이라 var()를 직접 못 씀). 읽지 못하면 같은 값으로 대체
+    var HEAT = ["#FFFFFF", "#FCE2A1", "#FBD2AF", "#F8B997", "#F37942"].map(function (fb, i) {
+      var v = getComputedStyle(document.documentElement).getPropertyValue("--color-chart-heat-level" + i).trim();
+      return v || fb;
+    });
+    var HEAT_NAME = ["통증 없음", "약함", "보통", "강함", "매우 강함"];
+    function heatLevel(v) { return Math.max(0, Math.min(4, Math.floor(v / 2))); }
+    function glowSrc(lv) {                                    // fit-heel-glow.svg와 같은 모양 · 흐림, 가운데 = 단계 색, 가장자리 = 한 단계 옅은 색
+      var edge = HEAT[Math.max(0, lv - 1)];
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="286.936" height="175.225" viewBox="0 0 286.936 175.225">' +
+        '<defs><filter id="b" x="0" y="0" width="286.936" height="175.225" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="16.4543"/></filter>' +
+        '<radialGradient id="g" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(143.468 87.6125) rotate(90) scale(54.7038 110.559)">' +
+        '<stop offset="0.485577" stop-color="' + HEAT[lv] + '"/><stop offset="1" stop-color="' + edge + '"/></radialGradient></defs>' +
+        '<ellipse cx="143.468" cy="87.6125" rx="110.559" ry="54.7038" fill="url(#g)" filter="url(#b)"/></svg>';
+      return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
+    var glow = stage.querySelector(".fit-stage__glow");
+    var dot = stage.querySelector(".fit-stage__dot");
+    var labelEl = stage.querySelector(".fit-stage__label");
+    var stageValue = document.getElementById("stageValue");
+    // 지시선: 그림 대신 같은 모양의 선(가로 47 → 대각선)을 그려 점이 어디 있든 이어지게
+    var oldLeader = stage.querySelector(".fit-stage__leader");
+    var NS = "http://www.w3.org/2000/svg";
+    var leader = document.createElementNS(NS, "svg");
+    leader.setAttribute("class", "fit-stage__leader");
+    leader.setAttribute("viewBox", "0 0 534.37 486");
+    leader.setAttribute("preserveAspectRatio", "none");
+    leader.setAttribute("aria-hidden", "true");
+    var leaderPath = document.createElementNS(NS, "path");
+    leaderPath.setAttribute("vector-effect", "non-scaling-stroke");
+    leader.appendChild(leaderPath);
+    oldLeader.replaceWith(leader);
+
+    /* ---------- 보기 창: 뒤꿈치 = 그대로 · 아치 = 창 가운데 · 발볼 = 발끝까지 보이게 · 발 전체 = 가로 스크롤 ---------- */
+    var view = document.getElementById("stageView");
+    var track = document.getElementById("stageTrack");
+    var panel = document.querySelector(".control-panel");
+    var hero = stage.parentElement;
+    var focusKey = "heel", panPx = 0;
+    function unit() { return stage.clientWidth / 534.37; }
+    function layoutView() {                                   // 보기 창을 Control Panel(같은 줄일 때) 또는 열 끝까지 늘림
+      var sr = stage.getBoundingClientRect(), pr = panel.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      var sameRow = pr.top < sr.bottom && pr.bottom > sr.top && pr.left >= sr.right - 1;
+      var ext = Math.max(0, (sameRow ? pr.left : hr.right) - sr.right);
+      stage.style.setProperty("--stage-ext", ext.toFixed(1) + "px");
+    }
+    function panFor(key) {
+      var u = unit(), w = view.clientWidth, max = Math.max(0, (TRACK_W - VIEW_X) * u - w);
+      var p = key === "arch" ? (ARCH_X - VIEW_X) * u - w / 2
+            : key === "ball" ? (TOE_X + 28 - VIEW_X) * u - w
+            : 0;
+      return Math.max(0, Math.min(max, p));
+    }
+    function applyFocus(key) {
+      layoutView();
+      var scroll = key === "all";
+      if (key !== focusKey || !scroll) { view.scrollLeft = 0; }
+      focusKey = key;
+      view.classList.toggle("is-scroll", scroll);
+      if (scroll) view.setAttribute("aria-label", "발 전체 — 좌우로 밀어 보기"); else view.removeAttribute("aria-label");
+      if (scroll) view.tabIndex = 0; else view.tabIndex = -1;
+      panPx = scroll ? 0 : panFor(key);
+      stage.style.setProperty("--pan", panPx.toFixed(1) + "px");
+      drawLeader();
+    }
+    function drawLeader() {                                   // 점이 옮겨 가도 숫자에서 점까지 이어지게 (단면 좌표)
+      var p = POINTS[focusKey], u = unit() || 1;
+      var shift = (panPx + view.scrollLeft) / u;
+      var x = p.dot[0] - shift, y = p.dot[1];
+      var inView = x > VIEW_X + 6 && x < (view.clientWidth / u) + VIEW_X - 6;
+      leaderPath.setAttribute("d", "M127.98 247.48H" + Math.max(128, x - 64.8).toFixed(2) + "L" + x.toFixed(2) + " " + y.toFixed(2));
+      leaderPath.style.opacity = inView ? 1 : 0;
+    }
+    view.addEventListener("scroll", drawLeader, { passive: true });
+    window.addEventListener("resize", function () { applyFocus(focusKey); });
+
+    function point(key) {
+      var p = POINTS[key], c = function (n) { return "calc(" + n + " * var(--u))"; };
+      glow.style.left = c(p.box[0]); glow.style.top = c(p.box[1]);
+      glow.style.width = c(p.box[2]); glow.style.height = c(p.box[3]);
+      glow.style.opacity = p.alpha || "";                    // 발 전체만 기운을 더 투명하게 (Figma Focus=All glow 60%)
+      dot.style.left = c(p.dot[0] - 4); dot.style.top = c(p.dot[1] - 4);
+      labelEl.textContent = p.label;
+      applyFocus(key);
+    }
+
+    /* ---------- 값: 뒤꿈치 피로감 · 발볼 압박감 · 발 전체 ---------- */
+    var statusList = document.querySelector(".status-tags");
+    var problemOpt = document.querySelector('#fView option[value="problem"]');
+    var PART_NAME = { heel: "뒤꿈치", ball: "발볼", arch: "아치" };
+    function tag(tone, text) { return '<li class="status-tag status-tag--' + tone + ' t-body-md">' + text + "</li>"; }
+    function updateStage() {
+      var land = picked("landing", "heel"), act = picked("activity", "walk");
+      var heel = Math.min(10, 6.8 * HEEL_LAND[land] * HEEL_ACT[act]);
+      var ball = Math.min(10, 5.2 * BALL_LAND[land] * BALL_ACT[act]);
+      var arch = Math.min(10, 3.0 * ARCH_LAND[land] * ARCH_ACT[act]);
+      var all = (heel + ball + arch) / 3;
+      var viewSel = val("fView", "problem");
+      var key = viewSel === "problem" ? (heel >= ball && heel >= arch ? "heel" : ball >= arch ? "ball" : "arch") : viewSel;   // 문제 지점 = 가장 나쁜 곳
+      var probKey = heel >= ball && heel >= arch ? "heel" : ball >= arch ? "ball" : "arch";
+      if (problemOpt) problemOpt.textContent = "문제 지점: " + PART_NAME[probKey];   // 21-1: 옵션 글자가 지금 고른 부위를 따라감
+      var v = key === "heel" ? heel : key === "ball" ? ball : key === "arch" ? arch : all;
+      point(key);
+      stageValue.textContent = v.toFixed(1);
+      var lv = heatLevel(v);
+      if (glow.dataset.level !== String(lv)) { glow.src = glowSrc(lv); glow.dataset.level = lv; }   // 값이 낮아지면 범례의 옅은 색으로
+      stage.setAttribute("aria-label", "신발 착용 단면: " + POINTS[key].label + " " + v.toFixed(1) + " · 강도 " + HEAT_NAME[lv]);
+      // 오늘의 발 상태: 부종은 프로필 값 그대로, 피로 · 압박은 값에 따라 (6 이상 · 4.5 이상)
+      var html = tag("pressure", "약간의 부종");
+      if (heel >= 6) html += tag("fatigue", "뒤꿈치 피로"); else if (heel >= 4.5) html += tag("fatigue", "뒤꿈치 약간 피로");
+      if (ball >= 6) html += tag("pressure", "발볼 압박"); else if (ball >= 4.5) html += tag("pressure", "발볼 약간 압박");
+      if (arch >= 6) html += tag("fatigue", "아치 피로"); else if (arch >= 4.5) html += tag("fatigue", "아치 약간 피로");
+      statusList.innerHTML = html;
+      document.dispatchEvent(new CustomEvent("fit:fatigue", { detail: Math.round(heel * 10) / 10 }));   // 시간별 감각 변화
+    }
+
+    /* ---------- 쿠션: 세로 띠 20장으로 나눠 하중 중심 쪽이 더 눌리게 ---------- */
+    var SLICES = 36;                                          // 쿠션 848 폭(발 전체)을 약 24px씩
+    var cushion0 = stage.querySelector(".fit-stage__cushion");
+    var slices = [], sliceU = [];
+    for (var i = 0; i < SLICES; i++) {
+      var sl = i === 0 ? cushion0 : cushion0.cloneNode(false);
+      var p0 = i / SLICES, p1 = (i + 1) / SLICES;            // 쿠션 상자(fit-stage__sole) 안 위치
+      var img0 = (p0 * 100 - 0.448) / 96.55 * 100, img1 = i === SLICES - 1 ? 100 : (p1 * 100 - 0.448) / 96.55 * 100;
+      sl.style.clipPath = "inset(0 " + Math.max(0, 100 - img1 - 0.05).toFixed(3) + "% 39.33% " + Math.max(0, img0 - 0.05).toFixed(3) + "%)";
+      if (i) cushion0.parentNode.appendChild(sl);
+      slices.push(sl);
+      // 발 길이 위치 u (0 뒤꿈치 끝 · 1 발끝): 단면 x = 82.13 + p·848 px, 뒤꿈치 끝 149 · 발끝 852 (발 전체 그림에서 잰 값)
+      sliceU.push((82.13 + (p0 + p1) / 2 * 848 - 149) / 703);
+    }
+    // 하중 중심: 뒤꿈치 착지는 뒤 → 앞으로, 발 중앙은 가운데부터, 앞꿈치는 앞에서 시작해 잠깐 뒤로, 서 있기는 뒤쪽 60%
+    function centerOfPressure(i) {
+      var t = i / (bars.length - 1), land = picked("landing", "heel");
+      if (picked("activity", "walk") === "stand") return 0.38;
+      if (land === "mid") return 0.4 + 0.32 * t;
+      if (land === "fore") return t < 0.35 ? 0.66 : 0.5 + 0.22 * (t - 0.35) / 0.65;
+      return 0.12 + 0.6 * t;
+    }
+    function updateCushion(c) {
+      var sh = SHOE[val("fShoe", "daily")] || SHOE.daily;
+      var d = c - base, kk = 1 - (d > 0 ? 0.32 * sh.s : 0.22) * d, comp = 1 - kk;
+      var cop = centerOfPressure(current);
+      var w = sliceU.map(function (u) { return 0.3 + 1.4 * Math.exp(-Math.pow((u - cop) / 0.17, 2)); });
+      var mean = w.reduce(function (a, b) { return a + b; }, 0) / w.length;
+      var ks = w.map(function (wi) {
+        var k = comp > 0 ? 1 - comp * wi / mean : kk;          // 눌릴 때만 부위별 차이, 부풀 때는 고르게
+        return Math.max(0.45, Math.min(1.16, sh.t * k));       // 1.16 넘으면 쿠션 위가 잘림
+      });
+      slices.forEach(function (sl, k) { sl.style.transform = "scaleY(" + ks[k].toFixed(3) + ")"; });
+      // 발 모형은 단단한 덩어리라 가장 덜 눌린 곳에 얹힘 → 하중이 몰린 곳은 쿠션이 꺼진 자리가 보임
+      var kFoot = 0;
+      ks.forEach(function (k, j) { if (sliceU[j] > 0.05 && sliceU[j] < 0.78) kFoot = Math.max(kFoot, k); });
+      var h = cushion0.offsetHeight;
+      stage.style.setProperty("--cushion-scale", kFoot.toFixed(3));
+      stage.style.setProperty("--press-px", (h * 0.6067 * (1 - kFoot)).toFixed(2) + "px");
+    }
+
+    /* ---------- 그래프 모드 (걷기 · 달리기 ↔ 서 있기) ---------- */
+    function setMode(m) {
+      if (m === mode) return;
+      mode = m;
+      titleEl.textContent = m.title;
+      chart.setAttribute("aria-label", m.aria);
+      marker.src = m.icon;
+      bars.forEach(function (b, k) { b.style.left = m.bars[k].left + "%"; b.style.height = m.bars[k].h + "px"; });
+      nodes.forEach(function (n, k) { n.style.left = m.nodes[k]; });
+      steps.forEach(function (s, k) { s.style.left = m.steps[k][0]; s.textContent = m.steps[k][1]; });
+    }
+
+    function select(i) {
+      i = Math.max(0, Math.min(bars.length - 1, i));
+      current = i;
+      bars.forEach(function (b, k) { b.classList.toggle("is-active", k === i); });
+      var it = mode.bars[i], r = it.h / MAX, c = force(r), lv = level(c);
+      marker.style.left = (it.left + 1.43) + "%";              // 막대 폭 2.86%의 가운데
+      marker.style.top = (108.43 - it.h - 24 - 8.12).toFixed(2) + "px";   // 막대 위 끝과 늘 8.12 간격
+      loadEl.textContent = lv;
+      loadEl.classList.toggle("is-very-high", lv === "매우 높음");
+      chart.setAttribute("aria-valuenow", String(i + 1));
+      chart.setAttribute("aria-valuetext", mode.phase(it.left + 1.43) + " · 하중 " + lv);
+      updateCushion(c);
+    }
+    function nearest(clientX) {
+      var rect = chart.getBoundingClientRect();
+      var pct = (clientX - rect.left) / rect.width * 100;
+      var best = 0, d = Infinity;
+      mode.bars.forEach(function (it, k) { var dd = Math.abs(it.left + 1.43 - pct); if (dd < d) { d = dd; best = k; } });
+      return best;
+    }
+
+    var dragging = false;
+    chart.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") return;                  // 터치는 가로 스크롤을 살리고 탭으로 고름
+      dragging = true;
+      chart.setPointerCapture(e.pointerId);
+      select(nearest(e.clientX));
+    });
+    chart.addEventListener("pointermove", function (e) { if (dragging) select(nearest(e.clientX)); });
+    chart.addEventListener("pointerup", function () { dragging = false; });
+    chart.addEventListener("pointercancel", function () { dragging = false; });
+    chart.addEventListener("click", function (e) { select(nearest(e.clientX)); });   // 터치 탭 · 마우스 클릭
+    chart.addEventListener("keydown", function (e) {
+      var step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+      if (step) select(current + step);
+      else if (e.key === "Home") select(0);
+      else if (e.key === "End") select(bars.length - 1);
+      else return;
+      e.preventDefault();
+    });
+    function refresh() {
+      setMode(picked("activity", "walk") === "stand" ? STAND : WALK);
+      updateStage();
+      select(current);
+    }
+    window.addEventListener("resize", function () { select(current); });
+    document.addEventListener("fit:conditions", refresh);
+    refresh();
+  })();
 })();

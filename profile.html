@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/measure.css">
 </head>
 <!-- Figma: 장채은 › 최종 프레임 › 나의 발 프로필 (Foot Profile) · 제목 옆 채움 시안 (열림 504:41229 / 닫힘 504:41389) -->
 <body>
@@ -96,7 +98,7 @@
               <h2 class="t-heading-md" id="photoTitle">발 사진</h2>
               <p class="card-sub">2026.12.05 측정 · 다시 찍으면 AI 분석을 새로 해요</p>
             </div>
-            <button class="button-secondary button-secondary--lg" type="button" id="remeasure">다시 측정하기</button>
+            <button class="button-secondary button-secondary--lg" type="button" id="remeasure" aria-haspopup="dialog">다시 측정하기</button>
           </div>
 
           <figure class="foot-photo" id="footPhoto" data-view="top">
@@ -249,6 +251,96 @@
       </div>
     </main>
   </div>
+
+  <!-- ============ 부가 05 · 발 다시 측정하기 (모달 M 945) — Figma 05-1 504:44798 · 05-2 504:45244 ============ -->
+  <dialog class="modal" id="measureModal" aria-labelledby="measureTitle" data-step="1">
+    <form class="measure" id="measureForm" method="dialog" novalidate>
+      <header class="modal__header">
+        <div class="modal__title-row">
+          <div class="modal__titles">
+            <h2 id="measureTitle">발 다시 측정하기</h2>
+            <p id="measureSub">1단계 · 발 사진 두 장을 올려 주세요</p>
+          </div>
+          <button class="button-secondary" type="button" data-close>닫기</button>
+        </div>
+        <ol class="stepper" aria-label="측정 단계">
+          <li class="stepper__step" id="mStep1" aria-current="step"><span class="stepper__num">1</span>발 사진 등록</li>
+          <li class="stepper__line" aria-hidden="true"></li>
+          <li class="stepper__step" id="mStep2"><span class="stepper__num">2</span>측정 위치 확인</li>
+          <li class="stepper__line" aria-hidden="true"></li>
+          <li class="stepper__step"><span class="stepper__num">3</span>분석 결과 확인 (발 프로필)</li>
+        </ol>
+      </header>
+
+      <!-- 1단계: 발 사진 등록 -->
+      <div class="modal__body measure__step" id="measureStep1">
+        <div class="measure__photos">
+          <fieldset class="field">
+            <legend class="field__label">측정할 발</legend>
+            <div class="options" role="radiogroup" aria-label="측정할 발" id="measureFoot">
+              <button class="side-option" type="button" role="radio" aria-checked="false" data-foot="left">왼발</button>
+              <button class="side-option is-selected" type="button" role="radio" aria-checked="true" data-foot="right">오른발</button>
+            </div>
+          </fieldset>
+          <div class="measure__cards">
+            <div class="measure-card">
+              <p class="measure-card__title"><strong>발 윗면</strong><span>위에서 수직으로</span></p>
+              <div class="measure-photo measure-photo--top"><img src="assets/img/measure-top.png" width="252" height="280" alt="위에서 내려다본 발 사진. A4 용지 위에 발이 놓여 있음" data-shot="top"></div>
+              <label class="button-secondary file-button">사진 다시 등록<input type="file" accept="image/*" data-shot-input="top"></label>
+            </div>
+            <div class="measure-card">
+              <p class="measure-card__title"><strong>발 안쪽 측면</strong><span>바닥 높이에서</span></p>
+              <div class="measure-photo measure-photo--side"><img src="assets/img/measure-side.png" width="330" height="280" alt="바닥 높이에서 찍은 발 안쪽 옆모습 사진" data-shot="side"></div>
+              <label class="button-secondary file-button">사진 다시 등록<input type="file" accept="image/*" data-shot-input="side"></label>
+            </div>
+          </div>
+        </div>
+        <div class="panel measure__guide">
+          <div class="measure__guide-group">
+            <p class="panel__title">촬영 방향 · 자세</p>
+            <p>· 맨발로 서서 체중을 고르게 실어요</p>
+            <p>· 윗면은 발 바로 위에서 수직으로 찍어요</p>
+            <p>· 측면은 휴대폰을 바닥에 내려 찍어요</p>
+            <p>· 발 전체와 발목이 화면에 들어오게 해요</p>
+          </div>
+          <div class="measure__guide-group">
+            <p class="panel__title">기준 물체 배치</p>
+            <p>· A4 용지 위에 발을 올려 크기를 재요</p>
+            <p>· 용지 네 모서리가 모두 보이게 찍어요</p>
+            <p>· 측면은 용지 끝에 뒤꿈치를 맞춰요</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2단계: 측정 위치 확인 -->
+      <div class="modal__body measure__step" id="measureStep2" hidden>
+        <div class="measure__lines">
+          <div class="measure-photo measure-photo--top2" id="lineTop"><img src="assets/img/measure-top.png" width="228" height="253" alt="발 윗면 사진 위 측정선: 발 길이와 발볼 너비" data-shot="top"></div>
+          <div class="measure-photo measure-photo--side2" id="lineSide"><img src="assets/img/measure-side.png" width="377" height="253" alt="발 측면 사진 위 측정선: 발등 높이와 아치 높이" data-shot="side"></div>
+        </div>
+        <section class="measure__values" aria-labelledby="mValuesTitle">
+          <div class="form-section__head">
+            <h3 class="measure__values-title" id="mValuesTitle">측정값 (추정)</h3>
+            <p class="form-section__desc" id="measurePrevDate">이전 측정 12.05와 비교</p>
+          </div>
+          <p class="meta-chip">사진 기반 추정</p>
+          <dl class="measure__rows" id="measureRows"><!-- js --></dl>
+          <div class="panel" id="measureHintBox">
+            <p id="measureHint">측정선 끝의 점을 끌면 기준점이 바뀌고 값이 다시 계산돼요. 저장하면 발 프로필 화면에서 결과를 확인해요.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="modal__footer">
+        <p class="modal__note" id="measureNote">사진은 크기 추정에만 쓰고 저장하지 않아요</p>
+        <div class="modal__footer-left" id="measureRestartWrap" hidden><button class="button-cancel" type="button" id="measureRestart">다시 측정하기</button></div>
+        <button class="button-cancel" type="button" data-close id="measureCancel">취소</button>
+        <button class="button-cancel" type="button" id="measurePrev" hidden>이전 단계</button>
+        <button class="button-solid" type="button" id="measureNext">다음 단계</button>
+        <button class="button-solid" type="submit" id="measureSave" hidden>프로필에 저장하기</button>
+      </footer>
+    </form>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="js/common.js"></script>

@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/activity.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/shoe-calendar.css">
+  <link rel="stylesheet" href="css/detail-modals.css">
 </head>
 <!-- Figma: 장채은 › 최종 프레임 › 활동 기록 · 시안 D — 인사이트 띠 + 타임라인 (열림 504:41069 / 닫힘 504:41149) -->
 <body>
@@ -163,7 +166,7 @@
             <p class="insight__label">기간 불편감 발생률</p>
             <p class="insight__value"><strong id="insRate">24회 중 9회</strong><span class="insight__note" id="insRatePct">37.5%</span></p>
           </div>
-          <a class="insight-link" href="fit.html">분석 자세히 보기 <span aria-hidden="true">→</span></a>
+          <a class="insight-link" id="detailLink" href="activity-detail.html">분석 자세히 보기 <span aria-hidden="true">→</span></a>
         </section>
 
         <!-- ----- 전체 활동 기록 (타임라인) ----- -->
@@ -191,8 +194,163 @@
     </main>
   </div>
 
+  <!-- ============ 부가 01 · 착화감 기록 드로어 (오른쪽 440) — Figma 504:43935 ============ -->
+  <dialog class="drawer" id="recordDrawer" aria-labelledby="recordTitle">
+    <form class="record" id="recordForm" method="dialog" novalidate>
+      <header class="modal__header">
+        <div class="modal__title-row">
+          <div class="modal__titles">
+            <h2 id="recordTitle">착화감 기록</h2>
+            <p id="recordSub">아침 활동 기록을 마무리해 주세요</p>
+          </div>
+          <button class="button-secondary" type="button" data-close>닫기</button>
+        </div>
+      </header>
+
+      <div class="drawer__body">
+        <!-- 자동 수집 요약 -->
+        <section class="record-auto" aria-label="자동 수집한 활동 정보">
+          <div class="record-auto__top">
+            <p class="meta-chip">자동 수집</p>
+            <button class="button-secondary" type="button" id="recordEdit">수정</button>
+          </div>
+          <p class="record-auto__when" id="recordWhen">12.08 (화) 08:10 – 09:22 · 걷기 · 실외</p>
+          <p class="record-auto__what" id="recordWhat">일상 운동화 · Nike · 1시간 12분 · 4.1 km</p>
+          <div class="record-auto__ground">
+            <p id="recordGround">지면 · 포장도로 80% · 비포장 20%</p>
+            <p class="meta-chip" id="recordGroundChip">경로 기반 추정</p>
+          </div>
+          <!-- 21: 자동 수집 값 수정 (Figma 부가 01 · 자동 수집 값 수정) — ‘수정’을 누르면 요약 자리에 펼침 -->
+          <div class="record-edit" id="recordEditBox" hidden>
+            <div class="field-row">
+              <div class="field"><label class="field__label" for="editStart">시작</label><input class="input" type="time" id="editStart" step="300"></div>
+              <div class="field"><label class="field__label" for="editEnd">끝</label><input class="input" type="time" id="editEnd" step="300"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label class="field__label" for="editType">활동</label>
+                <div class="select"><select id="editType"><option>평지 보행</option><option>경사로 보행</option><option>비포장도로 보행</option><option>장시간 서 있기</option></select></div></div>
+              <div class="field"><label class="field__label" for="editKm">거리 (km)</label><input class="input" type="number" id="editKm" min="0" max="60" step="0.1" inputmode="decimal"></div>
+            </div>
+            <fieldset class="field"><legend class="field__label">장소</legend>
+              <div class="options" role="radiogroup" aria-label="장소" id="editEnv">
+                <button class="side-option" type="button" role="radio" aria-checked="false" data-value="실외">실외</button>
+                <button class="side-option" type="button" role="radio" aria-checked="false" data-value="실내">실내</button>
+              </div></fieldset>
+            <p class="field__error" id="editError" hidden></p>
+            <div class="record-edit__actions">
+              <button class="button-cancel" type="button" id="editCancel">취소</button>
+              <button class="button-solid" type="button" id="editApply">적용</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 착화감 -->
+        <section class="form-section">
+          <div class="form-section__head">
+            <h3 class="form-section__title">착화감</h3>
+            <p class="form-section__desc">0 = 전혀 없음 · 10 = 매우 심함</p>
+          </div>
+          <div class="record-sliders" id="feelSliders"><!-- js: 피로감 · 압박감 · 쓸림 · 체감 쿠션 --></div>
+        </section>
+
+        <hr class="form-divider">
+
+        <!-- 불편감 -->
+        <section class="form-section">
+          <div class="record-toggle">
+            <h3 class="form-section__title" id="discomfortLabel">불편감이 있었어요</h3>
+            <button class="toggle" type="button" role="switch" aria-checked="true" aria-labelledby="discomfortLabel" id="discomfortToggle"></button>
+          </div>
+          <div class="record-discomfort" id="discomfortBox">
+            <div class="options" id="partOptions" role="group" aria-label="불편했던 부위">
+              <button class="side-option" type="button" data-part="toe">발가락</button>
+              <button class="side-option is-selected" type="button" data-part="ball">발볼</button>
+              <button class="side-option" type="button" data-part="instep">발등</button>
+              <button class="side-option" type="button" data-part="arch">아치</button>
+              <button class="side-option is-selected" type="button" data-part="heel">뒤꿈치</button>
+            </div>
+            <div class="record-sliders" id="partSliders"><!-- js: 고른 부위별 강도 --></div>
+          </div>
+        </section>
+
+        <!-- 추가 기록 (선택) -->
+        <details class="record-more">
+          <summary>
+            <span class="record-more__titles">
+              <strong>추가 기록 (선택)</strong>
+              <span>처음 불편 시점 · 발 상태 · 편했던 조건 · 메모</span>
+            </span>
+            <img src="assets/icons/chevron-down-20.svg" width="20" height="20" alt="">
+          </summary>
+          <div class="record-more__body">
+            <div class="field">
+              <label class="field__label" for="recFirst">처음 불편 시점 (착용 후, 분)</label>
+              <input class="input" id="recFirst" type="number" min="0" max="600" step="1" inputmode="numeric" placeholder="예: 35">
+            </div>
+            <fieldset class="field">
+              <legend class="field__label">발 상태</legend>
+              <div class="options" id="recFoot">
+                <button class="side-option" type="button">부음</button>
+                <button class="side-option" type="button">땀이 많음</button>
+                <button class="side-option" type="button">물집</button>
+                <button class="side-option" type="button">평소와 같음</button>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="recComfort">편했던 조건</label>
+              <input class="input" id="recComfort" type="text" placeholder="예: 평지에서는 괜찮았어요" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="field__label" for="recMemo">메모</label>
+              <input class="input" id="recMemo" type="text" placeholder="예: 내리막에서 발볼이 눌렸어요" autocomplete="off">
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="button-cancel" type="button" data-close>취소</button>
+        <button class="button-solid" type="submit">기록 저장하기</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ============ 21: 기간 직접 선택 (Figma 활동 기록 · 기간 직접 선택) · 모달 S 560 ============ -->
+  <dialog class="modal modal--sm" id="rangeModal" aria-labelledby="rangeTitle">
+    <div class="cal">
+      <header class="modal__header"><div class="modal__title-row"><div class="modal__titles">
+        <h2 id="rangeTitle">기간 직접 선택</h2><p>시작일과 끝날을 차례로 눌러 주세요</p>
+      </div></div>
+        <div class="range-pick">
+          <div id="rangeFromBox" class="is-active"><span>시작</span><strong id="rangeFrom">—</strong></div>
+          <div id="rangeToBox"><span>끝</span><strong id="rangeTo">—</strong></div>
+        </div>
+      </header>
+      <div class="modal__body cal__body">
+        <div class="cal__nav">
+          <button class="icon-button" type="button" id="rangePrev" aria-label="이전 달"><img src="assets/icons/chevron-left-20.svg" width="20" height="20" alt=""></button>
+          <h3 class="cal__month" id="rangeMonth" aria-live="polite">2026년 12월</h3>
+          <button class="icon-button" type="button" id="rangeNext" aria-label="다음 달"><img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button>
+        </div>
+        <div class="cal__grid" role="grid" aria-labelledby="rangeMonth" id="rangeGrid">
+          <div class="cal__week" role="row"><span class="cal__wd" role="columnheader">일</span><span class="cal__wd" role="columnheader">월</span><span class="cal__wd" role="columnheader">화</span><span class="cal__wd" role="columnheader">수</span><span class="cal__wd" role="columnheader">목</span><span class="cal__wd" role="columnheader">금</span><span class="cal__wd" role="columnheader">토</span></div>
+        </div>
+        <ul class="cal__legend" aria-label="표시 설명">
+          <li><span class="cal__key cal__key--done" aria-hidden="true"></span>활동 기록 있음</li>
+          <li><span class="cal__key cal__key--today" aria-hidden="true"></span>오늘 (12.08)</li>
+        </ul>
+      </div>
+      <footer class="modal__footer">
+        <p class="modal__note" id="rangeNote">기록은 2026.11.10부터 있어요</p>
+        <button class="button-cancel" type="button" data-close>취소</button>
+        <button class="button-solid" type="button" id="rangeApply" disabled>적용</button>
+      </footer>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="js/common.js"></script>
+  <script src="js/activity-data.js"></script>
   <script src="js/activity.js"></script>
 </body>
 </html>

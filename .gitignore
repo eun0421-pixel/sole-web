@@ -3,5 +3,10 @@
 
 # 편집기 · OS 임시 파일
 .vscode/
+.DS_Store
 Thumbs.db
 desktop.ini
+
+# 폰트 원본(otf · ttf, 각 4MB 안팎) — 웹에는 변환한 woff2만 올림
+fonts/*.otf
+fonts/*.ttf

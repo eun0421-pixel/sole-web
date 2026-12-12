@@ -8,6 +8,10 @@
 > **2026-12-10 정정 (사용자 확정)**: ① 제목 계열 텍스트 스타일(`display`·`heading/*`·`title/md-strong`·`title/sm`) 글꼴은 **Pyeojin Gothic**(이전 ‘42dot Sans’ 기록은 틀림) ② 사이드바 개인 섹션 메뉴 이름은 **‘발 프로필’**(‘나의 발 프로필’ 아님). 프레임 이름과 작업 로그 속 옛 표기는 기록이라 그대로 둠. 구현 기준 페이지 `최종 프레임`(504:39699)은 아래 「메뉴바 열림 · 닫힘 화면 목록」의 복사본 — 조사 내용은 `RESEARCH-figma-504-39699.md`.
 > **2026-12-10 갱신**: 최신 화면 13종 모두 메뉴바 **열림 · 닫힘 두 버전** 등록(6장 「메뉴바 열림 · 닫힘 화면 목록」). 개요 표 최신화: Semantic 50개(`surface/overlay/default` 30%), 텍스트 스타일 31개(`num/base`), 페인트 스타일 3개(`overlay/modal` 미사용), 컴포넌트 `Shoe Tab`(Photo 속성) · Glass 스타일 축 · Button Tone · 새 아이콘 4종 반영, 미사용 `Activity Item`과 아이콘 9개는 `_archive (미사용)`.
 
+> **2026-12-13 갱신 (RESULT-19)**: Figma와 다시 대조 — Semantic **51개**(`surface/chip/glass` 원시값 예외 추가), 컴포넌트 위치 `최종 프레임 › SOLE · Main Components`(663:13437), 로고 = `Logo / Full` · `Logo / Mark` 컴포넌트, 아이콘 수 최신화, 포폴 디자인 시스템 보드와의 대조표 「1-8」.
+> **2026-12-13 갱신 (RESULT-20)**: 착화감 분석 발 단면 = 컴포넌트 **`fit/foot-stage`**(729:14099, `Focus` Heel · Arch · Ball · All, 슬롯 `Foot`). 관찰 방향에 **아치** 추가 — 아치는 보기 창 가운데, 발볼은 발끝까지, 발 전체는 가로 스크롤. 「2-1」 · 「6 Components」.
+> **2026-12-13 갱신 (RESULT-21)**: 시안 없던 화면 Figma 추가(각 메뉴 열림 · 닫힘) — 설정 상세 6종 · 활동 기간 직접 선택 · 자동 수집 값 수정 · 신발 이전 점검 비교 · 오른쪽 신발, 예시값 상태(대시보드 압박감 · 쓸림, 착화감 카드 시트). 모달 패턴 「2 › 상세 모달」, 화면 목록 「6 › 21 새 화면」. `fit/foot-stage` Arch 이동 160 → 130 · 점 450. 관찰 방향 첫 항목 = `문제 지점: 부위`.
+
 ---
 
 ## 1. Design Tokens
@@ -15,7 +19,7 @@
 토큰은 색상 2층(**Atomic** 원색 → **Semantic** 용도), 간격·반경 1층으로 둡니다. 화면과 컴포넌트에는 Semantic만 연결합니다.
 상세 실제 사용값과 위치는 `DESIGN-VALUES.md`를 봅니다.
 
-### 1-1. Color — Atomic (Figma 컬렉션 `Atomic`, 38개)
+### 1-1. Color — Atomic (Figma 컬렉션 `Atomic`, 39개)
 
 이름 규칙: `계열/계열+단계` (예: `Neutral/Neutral900`, 코드 `var(--color-neutral-900)`). 단계는 밝을수록 작은 숫자입니다. Scope는 모두 비워 속성 선택 목록에 나오지 않습니다. "보완"은 단계를 채우기 위한 중간값으로 현재 시안에는 쓰이지 않습니다.
 
@@ -27,12 +31,13 @@
 | **Slate** | 500 `#858B99` (푸른 기 회색, 차트 '쓸림') |
 | **Brown** | 900 `#4D2020` (데이터 수치 텍스트, 차트 보조선) |
 | **Heat** | 0 `#FFFFFF` · 1 `#FCE2A1` · 2 `#FBD2AF` · 3 `#F8B997` · 4 `#F37942` (히트맵 범례 단계) |
+| **Alpha** (2026-12-13) | White35 `#FFFFFF` α0.35 (725:50248, 코드 `var(--color-alpha-white-35)`) — 투명도를 가진 원색. Glass 칩 배경 |
 
 통합 기록: `#777777`·`#999999` → Neutral500, `#333333`·`#242424` → Neutral900, `#AE5A37` → Orange800, `#F2F2F2` → Neutral200.
 
-### 1-2. Color — Semantic (Figma 컬렉션 `Semantic`, 50개, Mode `Light`)
+### 1-2. Color — Semantic (Figma 컬렉션 `Semantic`, 51개, Mode `Light`)
 
-이름 규칙: `용도/역할/변형` (변형이 없으면 `default`). 모두 Atomic을 참조(Alias)합니다. 코드 `var(--color-용도-역할-변형)`.
+이름 규칙: `용도/역할/변형` (변형이 없으면 `default`). 모두 Atomic을 참조(Alias)합니다. (2026-12-13: 원시값이던 `surface/chip/glass`를 새 Atomic `Alpha/White35`에 연결해 예외 없앰) 코드 `var(--color-용도-역할-변형)`.
 
 | 토큰 | → Atomic | 쓰임 |
 |---|---|---|
@@ -44,6 +49,7 @@
 | `surface/control/selected` | Orange100 | 선택된 탭·옵션 |
 | `surface/control/subtle` | Blue100 | 아이콘 버튼, Chip 컴포넌트 Selected 기본값 |
 | `surface/chip/strong` | Brown900 | 그라디언트 카드 위 선택 칩 (2026-12-08 추가, 교수님 피드백) |
+| `surface/chip/glass` (719:27747, 2026-12-13 문서 반영) | Alpha/White35 | 그라디언트 카드 위 Glass 칩 배경. Figma 설명 ‘Glass 칩 배경 · 그라데이션 카드 위 반투명 흰색 (35%)’. 스코프 FRAME_FILL·SHAPE_FILL. 사용: Chip `Style=Glass, Surface=Gradient` 원본과 메인 B안 칩. 코드 `var(--color-surface-chip-glass)` |
 | `surface/nav/active` | Orange50 | 활성 메뉴 |
 | `surface/tag/light` · `surface/tag/dark` | Blue300 · Blue500 | 상태 태그 |
 | `text/primary/default` | Neutral900 | 기본 텍스트 |
@@ -80,6 +86,7 @@
 |---|---|---|
 | `card/warm` (스타일) | linear · `#F2F4F5` α1 0% → `#F7BD90` α1 54% → `#F37942` α1 100% | 핵심 지표 카드 (시간대별, 착용 시간별, 착용 요약) |
 | `card/cool` (스타일) | linear · `#F2F4F5` α1 0% → `#D5E3E5` α1 44% → `#8CBAC2` α1 100% | 인사이트·비교 카드 |
+| `banner/insight` (스타일, 2026-12-13) | linear · `#FCE3D1` → `#DBEBED`, **왼쪽 → 오른쪽(방향 규칙의 예외 — 가로로 긴 띠)** | 활동 기록 인사이트 띠 |
 | 스타일 없음 | linear · `#D5E3E5` α0.86 → `#FFFFFF` α0.35 | 시간대별 차트 선 아래 영역 |
 | 스타일 없음 | linear · `#82A9B0` α1 → `#D5E3E5` α0 / `#F7BD90` α1 → `#82A9B0` α0.15 / `#F37942` α1 → `#F7BD90` α0 / `#F7BD90` α1 → `#F37942` α0.43·0.63·0.69 | 보행 중 발에 가해지는 힘 막대 |
 
@@ -93,7 +100,7 @@
 |---|---|---|
 | `font/ui` | Pyeojin Gothic | 한글 UI 전반, 사이드바 메뉴(2026-12-08부터) |
 | `font/heading` | Pyeojin Gothic | `display`, `heading/*`, `title/md-strong`, `title/sm` (2026-12-10 사용자 확정 — 이전 기록 ‘42dot Sans’는 틀림) |
-| `font/brand` | Manrope | 로고만 |
+| 로고 | (서체 토큰 없음) | 2026-12-13 Manrope · 텍스트 스타일 `brand/logo` 삭제. **로고는 컴포넌트 `Logo / Full`(532:11156, ‘sole.’ 워드마크) · `Logo / Mark`(532:11157, ‘s.’ 심볼)** — Pyeojin Gothic Extra-bold를 그림으로 만든 것. 웹은 `assets/img/logo-full.svg` · `logo-mark.svg` (2026-12-13 확인) |
 | `font/numeric` | Orbitron | 수치(점수·통계) |
 
 **Text Style (Pyeojin Gothic)** — line-height는 auto, `display`만 54 고정, `body/sm-relaxed*`만 160%. `display`·`heading/*`·`title/md-strong`·`title/sm`을 포함한 한글 텍스트 스타일은 모두 **Pyeojin Gothic**입니다(2026-12-10 사용자 확정. 2026-12-08의 ‘42dot Sans’ 기록은 틀림). 웹에서는 Pyeojin Gothic GitHub 배포판을 웹폰트로 씁니다.
@@ -133,7 +140,7 @@
 | `num/sm` | 12 Regular | 12(/10 단위, 축 수치) |
 | `num/base` (2026-12-09) | 16 Regular, 줄 높이 auto | 'n / N회' 같은 작은 비율 수치(활동 드로어, 06 상세 분석) |
 
-**Brand (Manrope)**: `brand/logo` 40 Bold.
+**로고**: 컴포넌트 `Logo / Full` · `Logo / Mark` (텍스트 스타일 아님, 2026-12-13 `brand/logo` 삭제).
 **Nav (Pyeojin Gothic, 2026-12-08 Manrope → 펴진 고딕)**: `nav/active` 15 Bold, `nav/default` 14 Regular, `nav/section` 11 Regular.
 
 **스타일 연결 규칙 (2026-12-06)** — 텍스트는 반드시 위 스타일 중 하나에 연결합니다. 크기·굵기·자간을 레이어에서 직접 바꾸면 스타일 연결이 풀리므로 하지 않습니다.
@@ -176,6 +183,26 @@
 | `shadow/card` | `#182A30` 4%, y4, blur20 | 모든 카드(`Card` White·Warm·Cool)와 Control Panel |
 | ~~`shadow/card-alt`~~ | `#000000` 8%, x2 y2, blur12.6 | 흰 카드에 쓰이던 값 → `shadow/card`로 통합 완료 |
 
+### 1-8. 포폴 디자인 시스템 보드와의 대조 (2026-12-13)
+
+`포폴` 페이지(460:20712)의 디자인 시스템 보드 — `SOLE · Design System B`(660:14699), `디자인 시스템 수정본`(664:47977), `디자인 시스템 A·B·C`(686:14976 · 15133 · 15289) — 는 위 토큰을 줄여 보여 주는 요약판입니다. 값은 모두 위 토큰과 같습니다.
+
+| 보드 이름 | 보드 값 · 설명 | 토큰 |
+|---|---|---|
+| Primary | `#F37942` 주요 행동 · 지표 | `brand/primary/default` (Orange500) |
+| Warm | `#F2F4F5 → #F37942` 피로 · 불편감 | 페인트 스타일 `card/warm` (중간 스톱 `#F7BD90`은 보드에서 생략) |
+| Cool | `#F2F4F5 → #8CBAC2` 분석 · 요약 | 페인트 스타일 `card/cool` (중간 스톱 `#D5E3E5` 생략) |
+| Text | `#303435` 제목 · 본문 | `text/primary/default` |
+| Sub text | `#626D70` 부가 설명 | `text/secondary/default` |
+| Accent | `#E66A32` 강조 · 변화량 | `text/accent/default` |
+| Active | `#FDE8DC` 선택 상태 | `surface/nav/active` (Orange50) |
+| Background | `#F8FAFA` 페이지 배경 | `background/page/default` |
+| Atomic → Semantic 표 (660:14699) | Orange500 · Orange600 · Orange50 · Neutral900 · Orange600 · Blue500 · Slate500 | `brand/primary` · `text/accent` · `surface/nav/active` · `text/primary` · `chart/metric/fatigue` · `pressure` · `friction` — 1-2와 같음 |
+
+- 서체: 보드의 굵기 표기는 ‘Regular / Medium / Semi-bold / Bold’(2026-12-13 쓰지 않는 Light를 보드 7곳에서 뺌). 숫자 = Orbitron.
+- 컴포넌트 예시(664:47977): ‘저장’ = Button `Tone=Solid` Primary, ‘오래 서있기’ = Chip Glass 선택, ‘AI 추정’ = Meta Chip, ‘마모 보통’ = Tag, ‘왼발·오른발’ = Option Radio, ‘최근 7일’ = Tab 선택, ‘발생 · 미기록’ = Record Status.
+- 색 의미(4장 규칙 5)와 보드 설명이 다르게 보이는 곳: 보드는 Cool을 ‘분석 · 요약’ 카드 배경으로, 규칙 5는 Blue를 ‘압박감 · 보조 상태’ 데이터 색으로 설명합니다. 하나는 카드 배경, 하나는 데이터 색이라 서로 부딪히지 않습니다.
+
 ---
 
 ## 2. 반복 UI 컴포넌트와 패턴
@@ -202,6 +229,8 @@
 | **Activity Timeline Item** (2026-12-09 신규, 388:13903) | `State`: Default · Selected / `Discomfort`: Yes · No (Selected는 Yes만) / `Date` `Time` `Title` `Place` `Shoe` `Stats` `Note`(글자) / 안에 Tag(Glass Alert·Muted) | **활동 기록 시안 D 타임라인 한 줄** — 날짜·시간(88) · 점 12(불편감 있음 `text/accent`, 없음 `text/tertiary`, 테두리 흰색 3) · 카드(여백 12·18, 간격 10, radius 14, 헤어라인 `border/control/default`). Default 카드 = `background/page/default`, Selected = `surface/card/default` + 그림자 + 날짜 `text/accent` + 메모 줄(`background/page/default`, 글자 `text/control/selected`). 기존 `Activity Item`(325:8940, 카드형 목록)과 다른 컴포넌트 |
 | **Shoe Tab** (2026-12-09, 388:14096) | `State`: Selected · Default / `Photo`: Image · None | 나의 신발 신발 선택 탭(밑줄형). Selected = 사진 64 + `heading/md` + 정보 줄 + 아래 선 2(`text/accent` 계열 변수 93:1210), Default = 라벨 본문 스타일, 정보 줄 숨김. Photo=None은 `surface` 채움 64 + icon/30/shoes. 나의 신발 탭 화면에서 사용
 | **ground/*** (2026-12-08 신규) | asphalt · paving · track · grass · dirt · indoor | 지면 유형 썸네일, **72×52**(12-08 40 → 52) 평면 일러스트, 모서리 `radius/sm`. 처음 드롭다운 썸네일(회색 + 흰 점)과 같은 스타일. 색은 Atomic 팔레트 값(그림 요소라 변수 미연결): 아스팔트 #888888+#EEEEEE · 보도블록 #DDDDDD+#B2B2B2 · 트랙 #F37942+#FFFFFF · **잔디 #8CC46A + #4E8F3A·#6AAE4C·#A9D88A(사용자 요청으로 팔레트 밖 초록 — 그림 요소 예외)** · 흙길 #F7BD90+#A84923·#C75A2B · 실내 #F2F4F5+#DDDDDD. Components 섹션 `Ground Thumbnails` 프레임 |
+| **fit/foot-stage** (2026-12-13 신규, 729:14099) | `Focus`: Heel · Arch · Ball · All / `Label` `Value`(글자) / `Foot`(슬롯) | **착화감 분석 발 단면**. 573 × 486(열림 — 닫힘 인스턴스는 616 폭). 보기 창(x 67.2부터, 잘라 보임) 안에서 발 전체 그림(865.6 폭)을 옆으로 옮김: Heel 0 · Arch 130(아치 450이 창 가운데 — 12-13 RESULT-21에서 160 → 130, 기운 · 점 30 왼쪽) · Ball 307(발끝이 보이게) · All 0 + 가로 스크롤(기운 투명도 60%)(아래 막대 4px `border/divider/default` + `icon/neutral/muted`). 숫자 · 라벨 · 지시선은 왼쪽 고정, 지시선 끝은 점을 따라감 — **점은 항상 기운 색 안쪽에**(지시선이 색에 닿게). 기운 색 = 통증 범례 5단계 변수(인스턴스에서 덮어씀). `Foot` 슬롯 = 발 그림 · 쿠션 · `fit/ground-strip` — 화면마다 다른 눌림 · 쿠션 모양을 넣음. 웹 `.fit-stage__view` / `__track` |
+| **상세 모달 · 확인창** (2026-12-13 패턴, RESULT-21) | S 560 · M 945 · 확인창 420 · 드로어 440 | 원본 없이 조립. 흰 판 `surface/card/default` + `radius/lg` + 점검 달력 모달(579:8208)과 같은 그림자, 뒤에 `overlay`(`surface/overlay/default`). 머리 32(제목 `heading/md` + 설명 `body/md` `text/secondary`, 닫기 = Button Secondary Small), 본문 좌우 32 · 구역 간격 24, 필드 라벨 `caption/lg` `text/secondary`, 목록 줄 = 위아래 12 + 아래 구분선 `border/divider/default`(체크 20 `radius/sm`: 선택 `control/radio/selected` + 흰 체크 / 기본 `border/control/strong` 1.5), 아래 줄 = 위 구분선 + 안내 `caption/lg` `text/tertiary` + Button Large Solid(Secondary · Primary). 확인창은 여백 24 · Button Small. 날짜 범위 = `calendar/day` + 범위 칸 `surface/control/subtle` · 양끝 주황 원. 웹 `css/detail-modals.css` |
 | **Meta Chip** (2026-12-06 신규) | `Kind`: Source · Period · Source on Gradient / **`Style`: Default · Glass**(2026-12-09) / `Label` | 상태가 아닌 **부가 정보**(데이터 출처·기간). 높이 28, 좌우 12(`space/3`), `caption/lg`, radius/full. Source = `surface/control/subtle`(#D5E3E5) + `text/primary/default`(#303435) — 점검 기록 · 사진 기반 추정 · 사용자 체감 기록. Period = `surface/card/default` + `border/control/strong` + `text/secondary/default` — 2026.03.02부터 | **(2026-12-08~09) `Kind`: Source on Gradient 추가(흰 바탕), `Style`: Default · Glass 추가** — Glass = 흰 카드 위 `background/page/default` + 헤어라인 / 그라디언트 위 흰색 α0.35 + 헤어라인 흰색 α0.9, 글자 `text/secondary` |
 | **Option** | `Type`: Text · Radio · **Thumbnail**(2026-12-08) · **Icon**(2026-12-09) / `State`: Default · Selected / **`Style`: Default · Glass**(2026-12-09) / `Label` / `Thumbnail`(swap, `ground/*`) / `Icon`(swap, walk · run · stand) | radius/sm, Text 높이 28 · Radio 높이 42(라디오 아이콘 + 라벨 세로, 간격 4) · **Thumbnail 폭 80 · 높이 79(여백 4, 간격 4, 위 썸네일 72×52 + 아래 라벨 `caption/md`)**. 선택 = 오렌지 3종 세트. Thumbnail은 이미지로 구분되는 선택지(지면 유형)용 | **(2026-12-09) `Type`: Icon 추가** — 아이콘 20 + 라벨(세로, 간격 4), `Icon`(swap: `icon/20/walk`·`run`·`stand`), 아이콘 색 = 라벨 색. 활동 유형(걷기·달리기·서 있기)에 사용 — 라디오 원 대신. **`Style`: Default · Glass 추가** — Glass 기본 = `background/page/default` + `border/control/default`, Text는 알약형(`radius/full`) 좌우 12 · HUG, Icon·Thumbnail은 radius 12; Glass 선택 = 흰색 + 그림자 + 주황 점 6(라벨 앞) + `text/primary`, 글자 크기는 기본과 같음(`caption/md`). Radio Glass 선택은 점 없음 |
 | **Select** | `Leading`: None · Thumbnail / `Size`: Large · Small (2026-12-08) / `Value` | **드롭다운은 항상 Select** (칩·탭에 꺾쇠를 붙여 쓰지 않음). Large = 42 높이, 좌우 12, 값 `title/sm`, 꺾쇠 `icon/20`, 폭 고정·꺾쇠 오른쪽 끝(Control Panel·입력 폼). **Small = 24 높이(Tab Medium·Small과 같음), 좌우 8(`space/2`), 값-꺾쇠 간격 4(`space/1`), 값 `caption/lg`, 꺾쇠 `icon/16/chevron-down`, 폭 HUG 후 정수 고정** — 카드 헤더처럼 세부 내용 안에 들어가는 작은 드롭다운(예: 핵심 ‘시간별 감각 변화’ 카드 제목 줄의 지표 선택 ‘피로감’). 공통: radius/sm(각진 모서리로 알약형 탭·칩과 구분), `surface/card/default`, `border/control/default`, 값 `text/primary/default`. Small × Thumbnail 조합은 없음 |
@@ -328,25 +357,25 @@
 
 ## 6. Figma 반영 현황 (Page 4)
 
-### Variables — 4개 컬렉션, 104개
+### Variables — 4개 컬렉션, 106개 (2026-12-13 Figma 확인)
 | 컬렉션 | 개수 | Mode | 내용 |
 |---|---|---|---|
-| `Atomic` | 38 | Value | 1-1 전체. Scope 없음(속성 선택 목록에서 숨김). 라이브러리 게시 시에도 숨기지 않기로 결정(2026-12-06) |
-| `Semantic` | 50 | Light | 1-2 전체. 모두 Atomic 참조(Alias), 원시값 없음. 2026-12-08 `surface/chip/strong`, `text/inverse/default` 추가. 2026-12-09 `border/divider/on-cool`, `surface/overlay/default` 추가 |
+| `Atomic` | 39 | Value | 1-1 전체. Scope 없음(속성 선택 목록에서 숨김). 라이브러리 게시 시에도 숨기지 않기로 결정(2026-12-06) |
+| `Semantic` | 51 | Light | 1-2 전체. 모두 Atomic 참조(Alias). `surface/chip/glass`(719:27747) → `Alpha/White35`(2026-12-13). 2026-12-08 `surface/chip/strong`, `text/inverse/default` 추가. 2026-12-09 `border/divider/on-cool`, `surface/overlay/default` 추가 |
 | `Spacing` | 12 | Value | `space/1·2·3·4·5·6·8·10`, `layout/gutter 10`, `layout/page-margin 32`, `layout/sidebar-expanded 240`, `layout/sidebar-collapsed 80` |
 | `Radius` | 4 | Value | `radius/sm 5`, `md 10`, `lg 20`, `full 999` |
 
 모든 변수에 용도별 스코프와 Web code syntax(`var(--color-neutral-900)`, `var(--color-text-primary-default)` 형식)가 지정되어 있습니다. 등록만 하고 레이어에 연결하지 않은 변수: Atomic 보완 단계 10개, `space/8`, `layout/page-margin`, `layout/sidebar-expanded`·`collapsed`.
 
 ### Styles
-- **Text 31개** (2026-12-10 Figma 확인, 12-09 `num/base` 추가): Pyeojin Gothic — `display`, `heading/md·md-medium·sm`, `title/md-strong·sm`(2026-12-10 사용자 확정, 이전 ‘42dot Sans’ 기록 정정), `title/lg·md`, `body/xl·lg·md·md-strong·sm·sm-medium·sm-relaxed·sm-relaxed-strong`, `caption/lg·md·sm`, `nav/active·default·section` / Orbitron — `num/hero·hero-strong·xl·lg·lg-strong·md·sm` / Manrope — `brand/logo`. (12-08 추가: `heading/md-medium`·`body/sm-relaxed`·`body/sm-relaxed-strong`, `nav/*` 펴진 고딕으로 변경) 스타일 연결: 2026-12-08 오후 재점검에서 풀린 텍스트 77곳을 다시 연결 → 원본·최신 화면·검토용 모두 0개(핵심 재배치 시안 2장의 프로필 요약 줄 2곳만 맞는 스타일 없음, 7-4 #9)
-- **Paint 3개**: `card/warm`, `card/cool`, `overlay/modal`(미사용)
+- **Text 30개** (2026-12-13 `brand/logo` 삭제 · 2026-12-10 Figma 확인, 12-09 `num/base` 추가): Pyeojin Gothic — `display`, `heading/md·md-medium·sm`, `title/md-strong·sm`(2026-12-10 사용자 확정, 이전 ‘42dot Sans’ 기록 정정), `title/lg·md`, `body/xl·lg·md·md-strong·sm·sm-medium·sm-relaxed·sm-relaxed-strong`, `caption/lg·md·sm`, `nav/active·default·section` / Orbitron — `num/hero·hero-strong·xl·lg·lg-strong·md·sm` (12-08 추가: `heading/md-medium`·`body/sm-relaxed`·`body/sm-relaxed-strong`, `nav/*` 펴진 고딕으로 변경) 스타일 연결: 2026-12-08 오후 재점검에서 풀린 텍스트 77곳을 다시 연결 → 원본·최신 화면·검토용 모두 0개(핵심 재배치 시안 2장의 프로필 요약 줄 2곳만 맞는 스타일 없음, 7-4 #9)
+- **Paint 4개**: `card/warm`, `card/cool`, `overlay/modal`(미사용), **`banner/insight`**(2026-12-13 — 활동 기록 인사이트 띠 `#FCE3D1 → #DBEBED`, 왼쪽 → 오른쪽. 최종 프레임 4 · 포폴 7 · page 4 11곳 연결, 코드 `var(--gradient-banner-insight)`)
 - **Effect 1개**: `shadow/card`
 
-### Components (섹션 `Components`, 시안 아래)
+### Components (2026-12-13 확인: `최종 프레임` 페이지 섹션 **`SOLE · Main Components`**(663:13437)로 옮겨져 있음 — 53개(+ 12-13 `fit/foot-stage` = 54). 새로 들어간 것: `Logo / Full`·`Logo / Mark`, `calendar/day`(점검 달력 날짜), `fit/ground-strip`, `icon/gait-stand`, `fit/foot-stage`. 이 섹션에는 `Activity Item`(미사용)과 `_archive` 섹션이 없음)
 | 컴포넌트 | 변형 | 속성 |
 |---|---|---|
-| icon/20/* (12) · icon/30/* (12) · icon/12/* (2) · icon/16/* (1: chevron-down 189:3461) — 프레임 `Icons`. 12-08 dashboard 추가 | arrow-right, bell, calendar, chart-line, chevron-down·left·right, foot, home, settings, shoes / radio-on·off | 색은 `icon/neutral/*`·`icon/brand/active` 변수. 옛 `착화감/Icon/*` 13개를 이름 변경(arrow-right는 28 → 30으로 정규화)하고 빠진 크기 11개를 추가 |
+| icon/20/* (15) · icon/30/* (4) · icon/12/* (2) · icon/16/* (1: chevron-down 189:3461) · icon/gait-stand (1) — 2026-12-13 확인. 20 = arrow-right · calendar · chart-line · chevron-down·left·right · foot · home · settings · shoes · dashboard · walk · run · stand · camera / 30 = arrow-right · bell · calendar · shoes (나머지는 12-10에 `_archive`로 이동) | arrow-right, bell, calendar, chart-line, chevron-down·left·right, foot, home, settings, shoes / radio-on·off | 색은 `icon/neutral/*`·`icon/brand/active` 변수. 옛 `착화감/Icon/*` 13개를 이름 변경(arrow-right는 28 → 30으로 정규화)하고 빠진 크기 11개를 추가 |
 | Nav Item | Size(Expanded·Collapsed) × State(Default·Active) | Label, Icon(swap, 추천 목록 `icon/20/*`) |
 | Icon Button | — | Icon(swap, 추천 목록 `icon/20/*`) |
 | **Button** (162:3073) | Style(Primary·Secondary) × Size(Large·Small) × **Tone(Default·Solid, 2026-12-09)** | Label, Show Icon, Icon(swap, `icon/20/*`) |
@@ -362,13 +391,14 @@
 | **Shoe Tab** (388:14096, 2026-12-09) | State(Selected·Default) × Photo(Image·None) — 3 변형 | Label, Info |
 | **Activity Row** (284:5270) | State(Default·Selected) | Date, Time, Shoe, Activity, Duration, Distance, Surface + 노출된 record-status |
 | **ground/*** (6: 250:4569 asphalt · 250:4596 paving · 250:4614 track · 250:4617 grass · 250:4652 dirt · 250:4675 indoor) | — | 72×52, 프레임 `Ground Thumbnails`(250:4687) |
+| **fit/foot-stage** (729:14099, 2026-12-13) | Focus(Heel 729:13593 · Arch 729:13719 · Ball 729:13845 · All 729:13971) | Label, Value, Foot(슬롯) — 인스턴스: 착화감 분석 10개 + 아치 2개(732:15357 · 732:16167) + 포폴 수정본 691:14177 |
 | **Meta Chip** (162:3078) | Kind(Source·Period·Source on Gradient 369:11888) × **Style(Default·Glass)** (Glass 386:13853·13855·13857) | Label |
 | Option (97:1218) | Type(Text·Radio·Thumbnail·**Icon**) × State(Default·Selected) × **Style(Default·Glass)** — 16 변형 | Label, Thumbnail(swap), **Icon(swap, 381:4 — walk 381:12570 · run 381:12577 · stand 381:12563)** |
 | Select | Leading(None·Thumbnail) × Size(Large·Small) — Small은 Leading=None만 (189:3463) | Value |
 | Legend Item | Series(Fatigue·Pressure·Friction) | Label |
 | Stat (262:4799) | Size(Default·Large) × Emphasis(Off·On) — Default×On 없음 | Label, Value |
 | **Card** | Surface(White·Warm·Cool) | Content(Slot) — 텍스트·수치·그래프 등 자유 배치, 인스턴스 크기 조절 가능. 패딩 24·간격 12·radius/lg·shadow/card |
-| **Menubar** | Size(Expanded·Collapsed) × Active(Overview·Fit Analysis·My Shoes·Activity Log·Foot Profile·Settings) | 메뉴 항목 = Nav Item 인스턴스, 열기·닫기 = Icon Button. 높이 조절 가능. 라벨 국문·`nav/*` 스타일 연결, 첫 메뉴 아이콘 dashboard (2026-12-08) |
+| **Menubar** | Size(Expanded·Collapsed) × Active(Overview·Fit Analysis·My Shoes·Activity Log·Foot Profile·Settings) | 메뉴 항목 = Nav Item 인스턴스, 열기·닫기 = Icon Button. **로고 = `Logo / Full`(열림) · `Logo / Mark`(닫힘) 인스턴스(2026-12-13, ‘LOGO’ 글자 · 그룹 교체). 화면마다 따로 얹던 로고는 삭제 — 최종 프레임 41 · 포폴 53.** 높이 조절 가능. 라벨 국문·`nav/*` 스타일 연결, 첫 메뉴 아이콘 dashboard (2026-12-08) |
 
 ### 최종 화면 (2026-12-08 19시 Figma 확인 — 사용자가 Page 4를 다시 정리, 최종 줄 y −1158)
 | 순서 | 프레임 | ID | 위치 (x, y) · 크기 | 사이드바 | 배치 | 카드 Surface |
@@ -463,6 +493,24 @@
 - 상단 바 오른쪽 끝은 1408로 다시 맞췄습니다(메인 2장·나의 신발). 핵심 요소 페이지 2장의 상단 바는 위 33(다른 화면 32), 핵심 (닫힘)의 page-header는 위 101(다른 화면 96)로 남아 있습니다.
 
 ---
+
+### 21 새 화면 (2026-12-13, RESULT-21) — `최종 프레임` 504:39699, 열림 y 1606 · 닫힘 y 5306
+
+| 화면 | 열림 | 닫힘 |
+|---|---|---|
+| 설정 · 데이터 내보내기 | 739:18793 | 739:19030 |
+| 설정 · 저장된 사진 | 739:19267 | 739:19478 |
+| 설정 · 수집 데이터와 권한 | 739:19689 | 739:19908 |
+| 나의 신발 · 오른쪽 신발 | 739:17851 | 739:18324 |
+| 설정 · 기록 삭제 | 739:20127 | 739:20352 |
+| 설정 · 기기 연결 관리 | 739:20577 | 739:20801 |
+| 설정 · 로그아웃 확인 | 739:21025 | 739:21216 |
+| 활동 기록 · 기간 직접 선택 | 739:21407 | 739:21574 |
+| 나의 신발 · 이전 점검 비교 | 739:21741 | 739:21996 |
+| 활동 기록 · 자동 수집 값 수정 | 739:22251 | 739:22572 |
+| 메인 B안 · 압박감 탭 (예시값) | 739:27591 | — |
+| 메인 B안 · 쓸림 탭 (예시값) | 739:27992 | — |
+| 착화감 · 예시값 상태 시트(카드 5장) | 739:28393 | — |
 
 ## 7. 결정 기록과 남은 항목
 

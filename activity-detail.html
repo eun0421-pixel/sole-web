@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sole · 활동별 착화감 상세 분석</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<!-- Figma: 장채은 › 최종 프레임 › 부가 06 활동별 착화감 상세 분석 (504:44261 · 내용 504:44275) — 활동 기록에서 「분석 자세히 보기」로 들어옴 -->
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="app" data-sidebar="expanded">
+    <!-- ============ Sidebar (Menubar) ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+      <div class="sidebar__inner">
+        <div class="sidebar__logo-row">
+          <a class="sidebar__logo" href="index.html" aria-label="sole 대시보드">
+            <img class="logo-full" src="assets/img/logo-full.svg" width="100" height="59" alt="sole.">
+            <img class="logo-mark" src="assets/img/logo-mark.svg" width="23" height="39" alt="sole.">
+          </a>
+          <button class="icon-button sidebar__toggle" type="button" id="sidebarToggle"
+                  aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기">
+            <img class="icon-20" src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+
+        <nav class="nav">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">메뉴</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="index.html" title="대시보드">
+                <span class="nav-item__icon"><img class="icon-dashboard" src="assets/icons/nav-dashboard-group-default.svg" width="16" height="16" alt=""></span>
+                <span class="nav-item__label">대시보드</span></a></li>
+              <li><a class="nav-item" href="fit.html" title="착화감 분석">
+                <span class="nav-item__icon"><img src="assets/icons/nav-chart-line.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">착화감 분석</span></a></li>
+              <li><a class="nav-item" href="shoes.html" title="나의 신발">
+                <span class="nav-item__icon"><img class="icon-shoes" src="assets/icons/nav-shoes-group.svg" width="19" height="12" alt=""></span>
+                <span class="nav-item__label">나의 신발</span></a></li>
+              <li><a class="nav-item is-active" href="activity.html" title="활동 기록">
+                <span class="nav-item__icon"><img src="assets/icons/nav-calendar-active.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">활동 기록</span></a></li>
+            </ul>
+          </div>
+          <hr class="nav__divider">
+          <div class="nav__section">
+            <p class="nav__section-label t-nav-section">개인</p>
+            <ul class="nav__list">
+              <li><a class="nav-item" href="profile.html" title="발 프로필">
+                <span class="nav-item__icon"><img src="assets/icons/nav-foot.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">발 프로필</span></a></li>
+              <li><a class="nav-item" href="settings.html" title="설정">
+                <span class="nav-item__icon"><img src="assets/icons/nav-settings.svg" width="20" height="20" alt=""></span>
+                <span class="nav-item__label">설정</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ============ Top bar (Figma header-actions: 알림·계정) ============ -->
+    <header class="topbar">
+      <button class="icon-button topbar__menu" type="button" id="mobileMenu" aria-controls="sidebar" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <img class="topbar__logo" src="assets/img/logo-full.svg" width="72" height="42" alt="sole.">
+      <div class="topbar__actions">
+        <button class="bare-button" type="button" aria-label="알림">
+          <img src="assets/icons/bell-30.svg" width="30" height="30" alt="">
+        </button>
+        <button class="avatar" type="button" aria-label="내 계정">
+          <img src="assets/img/profile-160.png" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Main ============ -->
+    <main class="main main--detail" id="main">
+      <div class="detail-head">
+        <h1 class="t-display">활동별 착화감 상세 분석</h1>
+        <a class="button-secondary button-secondary--lg" id="backLink" href="activity.html">활동 기록으로 돌아가기</a>
+      </div>
+
+      <div class="detail-content">
+        <!-- ----- 조회 조건 + 요약 ----- -->
+        <section class="card detail-query" aria-labelledby="dqTitle">
+          <div class="detail-query__row">
+            <h2 class="detail-query__title" id="dqTitle">조회 조건</h2>
+            <ul class="detail-query__chips" id="dqChips">
+              <li class="meta-chip">2026.11.10 – 12.08</li>
+              <li class="meta-chip">일상 운동화</li>
+              <li class="meta-chip">걷기 · 서 있기</li>
+              <li class="meta-chip">실외</li>
+            </ul>
+            <p class="detail-query__count" id="dqCount">유효 기록 24회</p>
+          </div>
+          <hr class="detail-divider">
+          <dl class="detail-stats">
+            <div class="stat"><dt>총 활동 (회)</dt><dd class="t-num-md" id="stTotal">24</dd></div>
+            <div class="stat"><dt>불편감 발생 (회)</dt><dd class="t-num-md" id="stDis">9</dd></div>
+            <div class="stat stat--emph"><dt>불편감 발생률</dt><dd class="t-num-md" id="stRate">37.5%</dd></div>
+            <div class="stat"><dt>처음 불편감 평균 (착용 후)</dt><dd class="t-num-md" id="stFirst">42m</dd></div>
+          </dl>
+        </section>
+
+        <div class="detail-row">
+          <!-- ----- 활동 유형별 불편감 발생률 ----- -->
+          <section class="card detail-rate" aria-labelledby="drTitle">
+            <div class="card-header">
+              <h2 class="t-heading-md" id="drTitle">활동 유형별 불편감 발생률</h2>
+              <p class="card-sub">유형별 기록 중 불편감이 있었던 비율이에요</p>
+            </div>
+            <ul class="rate-list" id="rateList">
+              <li class="rate is-top">
+                <span class="rate__name">비포장도로 보행</span>
+                <span class="rate__track" aria-hidden="true"><span class="rate__fill" style="--v: .667"></span></span>
+                <span class="rate__pct">66.7%</span>
+                <span class="rate__count">2/3회</span>
+              </li>
+              <li class="rate">
+                <span class="rate__name">장시간 서 있기</span>
+                <span class="rate__track" aria-hidden="true"><span class="rate__fill" style="--v: .6"></span></span>
+                <span class="rate__pct">60%</span>
+                <span class="rate__count">3/5회</span>
+              </li>
+              <li class="rate">
+                <span class="rate__name">경사로 보행</span>
+                <span class="rate__track" aria-hidden="true"><span class="rate__fill" style="--v: .5"></span></span>
+                <span class="rate__pct">50%</span>
+                <span class="rate__count">2/4회</span>
+              </li>
+              <li class="rate">
+                <span class="rate__name">평지 보행</span>
+                <span class="rate__track" aria-hidden="true"><span class="rate__fill" style="--v: .167"></span></span>
+                <span class="rate__pct">16.7%</span>
+                <span class="rate__count">2/12회</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- ----- 불편해지기까지 걸린 시간 (Cool) ----- -->
+          <section class="card card--cool detail-time" aria-labelledby="dtTitle">
+            <div class="card-header">
+              <h2 class="t-heading-md" id="dtTitle">불편해지기까지 걸린 시간</h2>
+              <p class="card-sub" id="dtSub">보행 기록 5회 · 신고 나서 처음 불편해진 때</p>
+            </div>
+            <p class="detail-time__value"><span class="t-num-md" id="dtValue">35</span><span class="detail-time__unit">분</span><span class="detail-time__note" id="dtNote">처음보다 13분 빨라졌어요</span></p>
+            <figure class="time-chart" id="dtChart">
+              <svg viewBox="0 0 435 176" width="435" height="176" role="img" aria-labelledby="dtChartDesc">
+                <desc id="dtChartDesc">처음 불편해진 시점: 12.02 48분, 12.03 45분, 12.04 43분, 12.06 39분, 12.08 35분. 평균 42분.</desc>
+                <g class="time-chart__grid">
+                  <line x1="40" y1="46" x2="423" y2="46"/><line x1="40" y1="99" x2="423" y2="99"/><line x1="40" y1="152" x2="423" y2="152"/>
+                </g>
+                <g class="time-chart__ylab">
+                  <text x="32" y="49">50분</text><text x="32" y="102">40분</text><text x="32" y="155">30분</text>
+                </g>
+                <line class="time-chart__avg" x1="40" y1="89" x2="423" y2="89"/>
+                <text class="time-chart__avg-label" x="374" y="85">평균 42분</text>
+                <polyline class="time-chart__line" points="56,57.96 114.5,73.8 173,84.36 290,105.48 407,126.6"/>
+                <g class="time-chart__dots">
+                  <circle cx="56" cy="57.96" r="5"/><circle cx="114.5" cy="73.8" r="5"/><circle cx="173" cy="84.36" r="5"/><circle cx="290" cy="105.48" r="5"/><circle cx="407" cy="126.6" r="5"/>
+                </g>
+                <g class="time-chart__val">
+                  <text x="44" y="77">48분</text><text x="102" y="63">45분</text><text x="161" y="73">43분</text><text x="278" y="94">39분</text><text x="395" y="116">35분</text>
+                </g>
+                <g class="time-chart__xlab">
+                  <text x="43" y="170">12.02</text><text x="101" y="170">12.03</text><text x="160" y="170">12.04</text><text x="277" y="170">12.06</text><text x="394" y="170">12.08</text>
+                </g>
+              </svg>
+            </figure>
+          </section>
+        </div>
+
+        <!-- ----- 부위별 불편감 ----- -->
+        <section class="card detail-parts" aria-labelledby="dpTitle">
+          <div class="card-header">
+            <div class="detail-parts__title-row">
+              <h2 class="t-heading-md" id="dpTitle">부위별 불편감</h2>
+              <p class="meta-chip" id="dpSample" hidden>예시 · 기본 조건 기준</p>
+            </div>
+            <p class="card-sub">불편감 기록 9회 중 부위별로 나온 횟수예요 (여러 부위 동시 기록 포함)</p>
+          </div>
+          <ul class="part-list">
+            <li class="part"><p class="part__head"><span class="part__name">발볼</span><span class="part__pct">56%</span></p><span class="part__track" aria-hidden="true"><span style="--v: .56"></span></span><span class="part__count">5회 / 9회</span></li>
+            <li class="part"><p class="part__head"><span class="part__name">뒤꿈치</span><span class="part__pct">33%</span></p><span class="part__track" aria-hidden="true"><span style="--v: .33"></span></span><span class="part__count">3회 / 9회</span></li>
+            <li class="part"><p class="part__head"><span class="part__name">발등</span><span class="part__pct">22%</span></p><span class="part__track" aria-hidden="true"><span style="--v: .22"></span></span><span class="part__count">2회 / 9회</span></li>
+            <li class="part"><p class="part__head"><span class="part__name">아치</span><span class="part__pct">11%</span></p><span class="part__track" aria-hidden="true"><span style="--v: .11"></span></span><span class="part__count">1회 / 9회</span></li>
+            <li class="part"><p class="part__head"><span class="part__name">발가락</span><span class="part__pct">11%</span></p><span class="part__track" aria-hidden="true"><span style="--v: .11"></span></span><span class="part__count">1회 / 9회</span></li>
+          </ul>
+          <hr class="detail-divider">
+          <div class="part-extra">
+            <div class="part-extra__col">
+              <h3 class="part-extra__title">자주 겹친 부위 × 활동</h3>
+              <ul class="pair-list">
+                <li><span>발볼 · 비포장도로 보행</span><strong>2회</strong></li>
+                <li><span>뒤꿈치 · 장시간 서 있기</span><strong>2회</strong></li>
+                <li><span>발볼 · 경사로 보행</span><strong>1회</strong></li>
+              </ul>
+            </div>
+            <div class="part-extra__col">
+              <h3 class="part-extra__title">부위별 평균 감각 강도 <span>0~10</span></h3>
+              <ul class="level-list">
+                <li><span class="level__name">발볼</span><span class="part__track" aria-hidden="true"><span style="--v: .64"></span></span><span class="level__num">6.4</span></li>
+                <li><span class="level__name">뒤꿈치</span><span class="part__track" aria-hidden="true"><span style="--v: .47"></span></span><span class="level__num">4.7</span></li>
+                <li><span class="level__name">발등</span><span class="part__track" aria-hidden="true"><span style="--v: .35"></span></span><span class="level__num">3.5</span></li>
+              </ul>
+            </div>
+            <div class="part-extra__col">
+              <h3 class="part-extra__title">한 줄 요약</h3>
+              <p class="part-extra__summary">불편감 9회 중 5회가 발볼이었고, 대부분 경사·비포장 보행에서 나왔어요. 발볼 공간이 넓은 신발과 비교해 보세요.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/common.js"></script>
+  <script src="js/activity-data.js"></script>
+  <script src="js/activity-detail.js"></script>
+</body>
+</html>

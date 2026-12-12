@@ -9,18 +9,18 @@
    파일이 없으면 local() → 시스템 한글 글꼴로 대체됩니다. (fonts/README.md)
    Orbitron: Google Fonts (index.html <link>) */
 @font-face { font-family: "Pyeojin Gothic"; font-weight: 400; font-display: swap;
-  src: local("Pyeojin Gothic Regular"), local("PyeojinGothic-Regular"), url("../fonts/PyeojinGothic-Regular.woff2") format("woff2"), url("../fonts/PyeojinGothic-Regular.otf") format("opentype"); }
+  src: local("Pyeojin Gothic Regular"), local("PyeojinGothic-Regular"), url("../fonts/PyeojinGothic-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Pyeojin Gothic"; font-weight: 500; font-display: swap;
-  src: local("Pyeojin Gothic Medium"), local("PyeojinGothic-Medium"), url("../fonts/PyeojinGothic-Medium.woff2") format("woff2"), url("../fonts/PyeojinGothic-Medium.otf") format("opentype"); }
+  src: local("Pyeojin Gothic Medium"), local("PyeojinGothic-Medium"), url("../fonts/PyeojinGothic-Medium.woff2") format("woff2"); }
 @font-face { font-family: "Pyeojin Gothic"; font-weight: 600; font-display: swap;
-  src: local("Pyeojin Gothic SemiBold"), local("PyeojinGothic-SemiBold"), url("../fonts/PyeojinGothic-SemiBold.woff2") format("woff2"), url("../fonts/PyeojinGothic-SemiBold.otf") format("opentype"); }
+  src: local("Pyeojin Gothic SemiBold"), local("PyeojinGothic-SemiBold"), url("../fonts/PyeojinGothic-Semibold.woff2") format("woff2"); }
 @font-face { font-family: "Pyeojin Gothic"; font-weight: 700; font-display: swap;
-  src: local("Pyeojin Gothic Bold"), local("PyeojinGothic-Bold"), url("../fonts/PyeojinGothic-Bold.woff2") format("woff2"), url("../fonts/PyeojinGothic-Bold.otf") format("opentype"); }
+  src: local("Pyeojin Gothic Bold"), local("PyeojinGothic-Bold"), url("../fonts/PyeojinGothic-Bold.woff2") format("woff2"); }
 @font-face { font-family: "Pyeojin Gothic"; font-weight: 800; font-display: swap;
-  src: local("Pyeojin Gothic ExtraBold"), local("PyeojinGothic-ExtraBold"), url("../fonts/PyeojinGothic-ExtraBold.woff2") format("woff2"), url("../fonts/PyeojinGothic-ExtraBold.otf") format("opentype"); }
+  src: local("Pyeojin Gothic ExtraBold"), local("PyeojinGothic-ExtraBold"), url("../fonts/PyeojinGothic-Extrabold.woff2") format("woff2"); }
 
 :root {
-  /* ---------- Atomic (38) ---------- */
+  /* ---------- Atomic (39) ---------- */
   --color-neutral-0: #FFFFFF;   --color-neutral-50: #F8FAFA;  --color-neutral-100: #F2F4F5;
   --color-neutral-200: #EEEEEE; --color-neutral-300: #DDDDDD; --color-neutral-400: #B2B2B2;
   --color-neutral-500: #888888; --color-neutral-600: #757A7C; --color-neutral-700: #626D70;
@@ -36,8 +36,9 @@
   --color-brown-900: #4D2020;
   --color-heat-0: #FFFFFF; --color-heat-1: #FCE2A1; --color-heat-2: #FBD2AF;
   --color-heat-3: #F8B997; --color-heat-4: #F37942;
+  --color-alpha-white-35: rgb(255 255 255 / 35%);              /* Alpha/White35 (2026-12-13) */
 
-  /* ---------- Semantic (50) ---------- */
+  /* ---------- Semantic (51) ---------- */
   --color-brand-primary-default: var(--color-orange-500);
   --color-background-page-default: var(--color-neutral-50);
   --color-background-sidebar-default: var(--color-neutral-0);
@@ -50,6 +51,7 @@
   --color-surface-tag-light: var(--color-blue-300);
   --color-surface-tag-dark: var(--color-blue-500);
   --color-surface-overlay-default: var(--color-neutral-900); /* 30% 로 사용 */
+  --color-surface-chip-glass: var(--color-alpha-white-35);    /* 그라디언트 위 Glass 칩 */
   --color-text-primary-default: var(--color-neutral-900);
   --color-text-secondary-default: var(--color-neutral-700);
   --color-text-tertiary-default: var(--color-neutral-500);
@@ -104,6 +106,7 @@
   --shadow-card: 0 4px 20px rgba(24, 42, 48, 0.04);           /* shadow/card #182A30 4% */
   --gradient-card-warm: linear-gradient(127.48deg, #F2F4F5 2.27%, #F7BD90 47.99%, #F37942 87.29%);
   --gradient-card-cool: linear-gradient(143.39deg, #F2F4F5 2.27%, #D5E3E5 39.46%, #8CBAC2 87.29%);
+  --gradient-banner-insight: linear-gradient(to right, #FCE3D1, #DBEBED);   /* banner/insight (2026-12-13) */
 
   /* ---------- Font families ---------- */
   --font-ui: "Pyeojin Gothic", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
@@ -126,6 +129,7 @@
 .t-body-sm        { font: 400 13px/normal var(--font-ui); }
 .t-body-sm-medium { font: 500 13px/normal var(--font-ui); }
 .t-body-sm-relaxed{ font: 400 13px/1.6 var(--font-ui); }
+.t-body-sm-relaxed-strong{ font: 600 13px/1.6 var(--font-ui); }
 .t-caption-lg     { font: 400 12px/normal var(--font-ui); }
 .t-caption-md     { font: 400 11px/normal var(--font-ui); }
 .t-caption-sm     { font: 400 10px/normal var(--font-ui); }
@@ -133,8 +137,10 @@
 .t-nav-default    { font: 400 14px/normal var(--font-ui); }
 .t-nav-section    { font: 400 11px/normal var(--font-ui); }
 .t-num-hero       { font: 400 64px/normal var(--font-numeric); }
+.t-num-hero-strong{ font: 500 64px/normal var(--font-numeric); }
 .t-num-xl         { font: 400 40px/normal var(--font-numeric); }
 .t-num-lg         { font: 400 32px/normal var(--font-numeric); }
+.t-num-lg-strong  { font: 600 32px/normal var(--font-numeric); }
 .t-num-md         { font: 400 24px/normal var(--font-numeric); }
 .t-num-base       { font: 400 16px/normal var(--font-numeric); }
 .t-num-sm         { font: 400 12px/normal var(--font-numeric); }

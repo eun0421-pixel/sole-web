@@ -20,7 +20,10 @@
       photo: "assets/img/shoe-tab-nike.png", since: "2026.03.02",
       cushion: [7.4, 9.0], stats: [128, 486, 612], share: [98, 19],
       next: [12, 14, 14, "11월 30일"],
-      wear: { fore: "보통", heel: "높음", toe: "낮음" }, wearRight: { fore: "낮음", heel: "보통", toe: "낮음" } },
+      wear: { fore: "보통", heel: "높음", toe: "낮음" }, wearRight: { fore: "낮음", heel: "보통", toe: "낮음" },
+      // 부가 03 밑창 점검 기록 (Figma 504:43475) — 이전 점검 값
+      inspect: { prev: "2026.11.30", hours: "18h 40m", km: "42.6 km", cushion: 7.8,
+                 prevWear: { heel: "보통", fore: "보통", toe: "낮음" } } },
     { id: "nb", category: "일상 운동화", brand: "New Balance", model: "574 Core", size: 235,
       photo: "assets/img/shoe-tab-nb.png", since: "2025.11.18",
       cushion: [6.1, 8.6], stats: [96, 301, 388], share: [72, 4],
@@ -56,33 +59,59 @@
   function cushionStatus(v) { return v >= 8 ? "좋음" : v >= 6 ? "보통" : "낮음"; }
   function fmt(n) { return (Math.round(n * 10) / 10).toFixed(1); }
 
+  /* ---------- 부가 02에서 등록한 신발 (이 브라우저에 저장된 것) ---------- */
+  var TODAY = new Date(2026, 11, 8);                          // 기준일 12.08 (활동 기록 · 03 점검 기록 · 달력과 같음)
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fromRecord(r, n) {
+    var since = r.since ? new Date(r.since + "T00:00") : TODAY;
+    var next = new Date(Math.max(since, TODAY) + 14 * 86400000);   // 등록 뒤 첫 점검 = 14일 뒤
+    var c = r.firstCushion !== "" && r.firstCushion != null ? +r.firstCushion : (r.condition === "새 신발" ? 10 : 8);
+    return {
+      id: "user-" + n, user: true, category: r.type || "기타", brand: r.brand, model: r.model, size: r.size,
+      photo: r.photo || null, since: r.since ? r.since.replace(/-/g, ".") : "",
+      cushion: [c, c], stats: [0, 0, 0], share: [0, 0],
+      next: [next.getMonth() + 1, next.getDate(), 14, "기록 없음"],
+      wear: { fore: "낮음", heel: "낮음", toe: "낮음" }
+    };
+  }
+  function savedShoes() { try { return JSON.parse(localStorage.getItem("sole.shoes.added") || "[]"); } catch (e) { return []; } }
+  savedShoes().forEach(function (r, n) { SHOES.push(fromRecord(r, n)); });
+
   var current = SHOES[0];
   var side = "left";
 
   /* ---------- 신발 탭 ---------- */
   var list = $("shoeTabList");
-  list.innerHTML = SHOES.map(function (s, i) {
+  var tabs = [];
+  function tabHTML(s) {
+    var on = s === current;
     var photo = s.photo
-      ? '<span class="shoe-tab__photo"><img src="' + s.photo + '" width="64" height="64" alt=""></span>'
+      ? '<span class="shoe-tab__photo"><img src="' + esc(s.photo) + '" width="64" height="64" alt=""></span>'
       : '<span class="shoe-tab__photo shoe-tab__photo--empty"><img src="assets/icons/shoes-30.svg" width="29" height="19" alt=""></span>';
-    return '<button class="shoe-tab' + (i === 0 ? " is-selected" : "") + '" type="button" role="tab"' +
-      ' aria-selected="' + (i === 0) + '" aria-controls="shoePanel" id="stab-' + s.id + '" data-shoe="' + s.id + '">' +
+    return '<button class="shoe-tab' + (on ? " is-selected" : "") + '" type="button" role="tab"' +
+      ' aria-selected="' + on + '" aria-controls="shoePanel" id="stab-' + s.id + '" data-shoe="' + s.id + '">' +
       photo +
-      '<span class="shoe-tab__text"><span class="shoe-tab__label">' + s.category + " · " + s.brand + "</span>" +
-      '<span class="shoe-tab__info">' + s.model + " · " + s.size + " mm · 쿠션 " + cushionStatus(s.cushion[0]) + "</span></span>" +
+      '<span class="shoe-tab__text"><span class="shoe-tab__label">' + esc(s.category + " · " + s.brand) + "</span>" +
+      '<span class="shoe-tab__info">' + esc(s.model) + " · " + s.size + " mm · 쿠션 " + cushionStatus(s.cushion[0]) + "</span></span>" +
       "</button>";
-  }).join("");
-
-  var tabs = Array.prototype.slice.call(list.querySelectorAll(".shoe-tab"));
-  sole.radioGroup(tabs, "aria-selected", function (el) {
-    var s = SHOES.filter(function (x) { return x.id === el.dataset.shoe; })[0];
-    if (s === current) return;
-    current = s;
-    $("shoePanel").setAttribute("aria-labelledby", el.id);
-    el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-    render();
-    if (!s.figma) sole.toast("Figma 시안에는 Nike 일상 운동화 값만 있어요 · 예시 값으로 보여 줘요");
-  });
+  }
+  function buildTabs() {
+    list.innerHTML = SHOES.map(tabHTML).join("");
+    tabs = Array.prototype.slice.call(list.querySelectorAll(".shoe-tab"));
+    sole.radioGroup(tabs, "aria-selected", function (el) {
+      var s = SHOES.filter(function (x) { return x.id === el.dataset.shoe; })[0];
+      if (s === current) return;
+      current = s;
+      $("shoePanel").setAttribute("aria-labelledby", el.id);
+      el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      render();
+      if (s.user) sole.toast("새로 등록한 신발이라 아직 착용 기록이 없어요");
+      else if (!s.figma) sole.toast("Figma 시안에는 Nike 일상 운동화 값만 있어요 · 예시 값으로 보여 줘요");
+    });
+    var sub = document.querySelector(".shoes-head__sub");
+    if (sub) sub.textContent = "보유 신발 " + SHOES.length + "켤레 · 선택한 신발의 착용 기록과 상태를 확인하세요";
+  }
+  buildTabs();
 
   /* ---------- 탭 가로 스크롤: 양끝 흐림 + 넘기기 ---------- */
   var tabsBox = $("shoeTabs");
@@ -113,12 +142,12 @@
   }, { passive: false });
 
   /* ---------- 왼쪽 · 오른쪽 ---------- */
-  var sideBtns = Array.prototype.slice.call(document.querySelectorAll(".side-option"));
+  var sideBtns = Array.prototype.slice.call(document.querySelectorAll(".wear-controls .side-option"));
   sole.radioGroup(sideBtns, "aria-checked", function (el) {
     if (el.dataset.side === side) return;
     side = el.dataset.side;
     render();
-    if (side === "right") sole.toast("오른쪽 신발은 Figma 시안이 없어 왼쪽을 좌우로 뒤집은 예시예요");
+    // 21: 오른쪽 신발 = Figma ‘나의 신발 · 오른쪽 신발’(밑창 그림 좌우 반전 + wearRight 값)
   });
 
   /* ---------- 눈금 링 (41칸 · 0–10점, 한 칸 0.25점) ---------- */
@@ -140,7 +169,8 @@
     ticks.forEach(function (ln, idx) {
       var v = idx * 0.25;
       // 현재 쿠션까지 진한 갈색 · 줄어든 구간 흰색 · 처음 착용 위 옅은 주황 (Figma 30 · 7 · 4칸)
-      ln.setAttribute("stroke", v <= now ? "#A84923" : v <= first ? "#FFFFFF" : "#F7BD90");
+      // Figma 변수: chart/shoe/daily · surface/card/default · chart/grid/warm
+      ln.style.stroke = v <= now ? "var(--color-chart-shoe-daily)" : v <= first ? "var(--color-surface-card-default)" : "var(--color-chart-grid-warm)";
     });
   }
 
@@ -178,12 +208,12 @@
     setText("statCount", cnt);
     setText("statHours", hrs + "h");
     setText("statKm", km + "km");
-    setText("statPerHour", fmt(hrs / cnt) + "h");
-    setText("statPerKm", fmt(km / cnt) + "km");
+    setText("statPerHour", fmt(cnt ? hrs / cnt : 0) + "h");   // 새로 등록한 신발 = 기록 0회
+    setText("statPerKm", fmt(cnt ? km / cnt : 0) + "km");
 
     // 활동 비중
     var walk = s.share[0], run = s.share[1], total = walk + run;
-    var wp = Math.round(walk / total * 100), rp = 100 - wp;
+    var wp = total ? Math.round(walk / total * 100) : 0, rp = total ? 100 - wp : 0;
     setText("shareSub", s.category + " · 이동 시간 기준 · 총 " + total + "h");
     $("ratioWalk").style.flexGrow = wp;
     $("ratioRun").style.flexGrow = rp;
@@ -209,7 +239,7 @@
   function setBlob(spot, lv) {
     var op = Math.min(1, LEVEL[lv] / FIGMA_LEVEL[spot]);
     var sel = spot === "heel" ? ".wear-heat__blob--glow, .wear-heat__blob--core" : ".wear-heat__blob--" + spot;
-    document.querySelectorAll(sel).forEach(function (b) { b.style.opacity = op; });
+    $("wearStage").querySelectorAll(sel).forEach(function (b) { b.style.opacity = op; });
   }
   function worst(w) {
     var best = "heel";                                        // 같으면 뒤꿈치 우선
@@ -222,10 +252,67 @@
   }
 
   /* ---------- 아직 연결 전인 버튼 ---------- */
-  $("addShoe").addEventListener("click", function () { sole.toast("‘신발 추가하기’ 화면은 아직 구현 전이에요"); });
-  $("compareBtn").addEventListener("click", function () { sole.toast("‘이전 점검 비교’는 Figma 시안이 없어 아직 연결 전이에요"); });
-  $("calendarBtn").addEventListener("click", function () { sole.toast("점검 달력은 Figma에서 ‘나중에’로 표시돼 아직 연결 전이에요"); });
+  /* ---------- 21: 이전 점검 비교 (모달 M 945) ---------- */
+  var cmpModal = sole.modal($("compareModal"));
+  var NAMES = ["낮음", "보통", "높음"];
+  function prevWearOf(s, w) {                                 // Figma 값(Nike 왼쪽)은 03 점검 기록의 이전 값, 나머지는 한 단계 낮게(예시)
+    if (s.inspect && side === "left") return s.inspect.prevWear;
+    var p = {}; Object.keys(w).forEach(function (k) { p[k] = k === worst(w) ? NAMES[Math.max(0, LEVEL[w[k]] - 2)] : w[k]; }); return p;
+  }
+  function artFor(box, w) {
+    var art = document.querySelector("#wearStage .wear-art").cloneNode(true);
+    box.innerHTML = ""; box.appendChild(art);
+    box.dataset.side = side;
+    [["fore", ".wear-heat__blob--fore"], ["toe", ".wear-heat__blob--toe"], ["heel", ".wear-heat__blob--glow, .wear-heat__blob--core"]].forEach(function (p) {
+      art.querySelectorAll(p[1]).forEach(function (b) { b.style.opacity = Math.min(1, LEVEL[w[p[0]]] / FIGMA_LEVEL[p[0]]); });
+    });
+    art.querySelectorAll(".wear-leader").forEach(function (l) { l.remove(); });
+  }
+  function change(a, b, higherIsWorse) {
+    if (a === b) return '<span class="is-same">그대로</span>';
+    var worse = higherIsWorse ? b > a : b < a;
+    return '<span class="' + (worse ? "is-up" : "") + '">' + (b > a ? "▲" : "▼") + " " + (typeof a === "number" ? fmt(Math.abs(b - a)) + "점" : "한 단계") + "</span>";
+  }
+  $("compareBtn").addEventListener("click", function (e) {
+    var s = current, w = side === "right" ? (s.wearRight || shiftDown(s.wear)) : s.wear, pw = prevWearOf(s, w);
+    var prevDate = s.inspect ? s.inspect.prev : "2026.11.24";
+    var pc = s.inspect ? s.inspect.cushion : Math.min(10, s.cushion[0] + 0.4);
+    setText("compareSub", s.brand + " " + s.model + " · " + (side === "left" ? "왼쪽" : "오른쪽") + " 신발");
+    setText("cmpPrevDate", prevDate);
+    artFor($("cmpPrevArt"), pw); artFor($("cmpNowArt"), w);
+    var rows = [["체감 쿠션", fmt(pc) + "점", fmt(s.cushion[0]) + "점", change(pc, s.cushion[0], false)]];
+    [["heel", "뒤꿈치 바깥쪽"], ["fore", "앞꿈치 안쪽"], ["toe", "엄지 끝"]].forEach(function (r) {
+      rows.push([r[1] + " 마모", pw[r[0]], w[r[0]], change(LEVEL[pw[r[0]]], LEVEL[w[r[0]]], true).replace(/[0-9.]+점/, "한 단계")]);
+    });
+    rows.push(["점검 사이 착용", "", s.inspect ? s.inspect.hours + " · " + s.inspect.km : "—", ""]);
+    $("compareRows").innerHTML = rows.map(function (r) {
+      return "<tr><th scope=\"row\">" + r[0] + "</th><td>" + r[1] + "</td><td><strong>" + r[2] + "</strong></td><td>" + r[3] + "</td></tr>";
+    }).join("");
+    cmpModal.open(e.currentTarget);
+  });
+  // 점검 달력: js/shoe-calendar.js
 
   render();
   updateEdges();
+
+  // 부가 02 · 03 (js/shoe-forms.js)에서 지금 고른 신발 · 좌우를 읽음
+  window.soleShoes = {
+    current: function () { return current; },
+    side: function () { return side; },
+    render: render, shiftDown: shiftDown, list: SHOES, TODAY: TODAY,
+    // 부가 02 신발 등록 → 탭 끝에 붙이고 그 신발을 고름
+    addShoe: function (r) {
+      var s = fromRecord(r, savedShoes().length - 1);
+      SHOES.push(s);
+      current = s;
+      buildTabs();
+      $("shoePanel").setAttribute("aria-labelledby", "stab-" + s.id);
+      render();
+      updateEdges();
+      var el = $("stab-" + s.id);
+      el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      el.focus();
+    }, cushionStatus: cushionStatus,
+    LEVEL: LEVEL, FIGMA_LEVEL: FIGMA_LEVEL, AREA: AREA
+  };
 })();

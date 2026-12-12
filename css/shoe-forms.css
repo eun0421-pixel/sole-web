@@ -1,0 +1,114 @@
+/* =========================================================
+   sole — 나의 신발 부가 모달
+   02 신발 추가하기 (M 945: 왼쪽 300 + 32 + 오른쪽 549) — Figma 504:42135 / 504:42805
+   03 밑창 점검 기록 (L 1136: 280 + 32 + 296 + 32 + 432) — Figma 504:43475
+   ========================================================= */
+
+/* ---------- 다음 점검 카드: ‘마모 확인’ 문구가 03을 엶 ---------- */
+.next-hint { text-align: left; border-radius: var(--radius-sm); transition: color .2s ease-out; }
+.next-hint:hover { color: var(--color-text-primary-default); text-decoration: underline; text-underline-offset: 4px; }  /* hover: 제안값 */
+
+.add-shoe, .inspect { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+
+/* 파일 고르기 버튼 (label 안 input) */
+/* .file-button 은 overlay.css 공통 (02 · 03 · 05 같이 씀) */
+
+/* =========================================================
+   02 신발 추가하기
+   ========================================================= */
+.add-shoe__left  { display: flex; flex-direction: column; gap: var(--space-6); width: 300px; flex: none; }
+.add-shoe__right { display: flex; flex-direction: column; gap: var(--space-6); flex: 1 1 0; min-width: 0; }
+
+.photo-preview {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  width: 100%; height: 200px; border-radius: var(--radius-md);
+  background: var(--color-background-page-default);
+}
+.photo-preview > img { width: 200px; height: 200px; object-fit: cover; transform: scale(1.4065); }   /* Figma 140.65% 확대 */
+.photo-preview > img.is-upload { width: 100%; height: 100%; object-fit: contain; transform: none; }
+.photo-preview__empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default); }
+.photo-actions { display: flex; gap: var(--space-2); }
+
+.sole-uploads { display: flex; gap: var(--space-3); }
+.upload--sole { width: 144px; height: 104px; }
+
+.traits { display: flex; flex-direction: column; gap: var(--space-4); }
+.trait { display: flex; align-items: center; gap: var(--space-3); }
+.trait__name { flex: none; width: 72px; font: 600 14px/17px var(--font-ui); }
+.traits.is-empty .side-option:not(.is-selected) { background: var(--color-background-page-default); }
+
+/* =========================================================
+   03 밑창 점검 기록
+   ========================================================= */
+.inspect__info-wrap { flex: none; padding: 0 var(--space-8) var(--space-6); }
+.inspect__info {
+  display: flex; align-items: center; gap: 51px;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-background-page-default);
+}
+.inspect__shoe { display: flex; align-items: center; gap: var(--space-3); flex: 1 1 auto; min-width: 0; }
+.inspect__photo { position: relative; flex: none; width: 56px; height: 56px; overflow: hidden; }
+.inspect__photo img { position: absolute; max-width: none; left: -39.77%; top: -21.92%; width: 187.85%; height: 150.28%; }  /* 신발 탭 사진과 같은 자르기 */
+.inspect__photo--empty { display: grid; place-items: center; border-radius: 12px; background: var(--color-surface-control-subtle); }
+.inspect__photo--empty img { position: static; width: 29px; height: 19px; }
+.inspect__name { display: flex; flex-direction: column; gap: var(--space-1); white-space: nowrap; }
+.inspect__name strong { font: 700 16px/19px var(--font-ui); }
+.inspect__name span { font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default); }
+.inspect__stats { display: flex; gap: 51px; }
+.stat-d { display: flex; flex-direction: column; gap: var(--space-1); white-space: nowrap; }       /* Stat · Default */
+.stat-d dt { font: 400 13px/16px var(--font-ui); color: var(--color-text-tertiary-default); }
+.stat-d dd { font: 400 24px/30px var(--font-numeric); }
+
+.inspect__photos { display: flex; flex-direction: column; gap: var(--space-4); width: 280px; flex: none; }
+.inspect__side-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-1); }
+.inspect__side-row .options { flex-wrap: nowrap; }
+.inspect__shots { display: flex; gap: var(--space-2); height: 300px; }
+.inspect__shot { display: flex; flex-direction: column; gap: var(--space-2); flex: 1 1 0; min-width: 0; margin: 0; }
+.inspect__shot-img {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  height: 269px; border-radius: var(--radius-md); background: var(--color-background-page-default);
+}
+.inspect__shot-img img.inspect__sole-prev { width: 105.935px; height: 261px; object-fit: cover; object-position: 50% 50%; }
+.inspect__shot-img img.is-upload { width: 100%; height: 100%; object-fit: cover; }
+.inspect__shot figcaption { font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
+.inspect__shot.is-now figcaption { color: var(--color-text-primary-default); }
+[data-side="right"] .inspect__sole-prev { transform: scaleX(-1); }
+
+/* 마모 지도 296 × 456 = 나의 신발 손상 상태 그림(324 × 499) × 0.9136 */
+.inspect__map { width: 296px; flex: none; }
+.wear-map { position: relative; width: 296px; height: 456px; }
+.wear-map .wear-stage { position: absolute; left: 0; top: 0; transform: scale(.9136); transform-origin: 0 0; }
+.wear-map .wear-label__area { font-size: 15.3px; }            /* × 0.9136 = Figma 14 */
+.wear-map .wear-label__now  { font-size: 17.5px; }            /* × 0.9136 = Figma 16 */
+
+.inspect__record { display: flex; flex-direction: column; gap: var(--space-6); flex: 1 1 0; min-width: 0; }
+.wear-rows { display: flex; flex-direction: column; gap: var(--space-4); }
+.wear-row { display: flex; align-items: center; gap: var(--space-3); }
+.wear-row__name { display: flex; flex-direction: column; gap: var(--space-1); flex: 1 1 auto; min-width: 0; white-space: nowrap; }
+.wear-row__name strong { font: 600 14px/17px var(--font-ui); }
+.wear-row__name span { font: 400 12px/14px var(--font-ui); color: var(--color-text-tertiary-default); }
+.wear-row__name span.is-worse { color: var(--color-text-accent-default); }
+.wear-row .options { flex-wrap: nowrap; }
+
+/* ---------- 좁은 화면 (시안 없음 — 제안안) ---------- */
+@media (max-width: 1180px) {
+  .modal--lg .modal__body { flex-wrap: wrap; }
+  .inspect__record { flex-basis: 100%; }
+  .inspect__info, .inspect__stats { gap: var(--space-6); }
+}
+@media (max-width: 1000px) {
+  .modal--lg .modal__body { flex-wrap: nowrap; }             /* 한 줄로 쌓을 때 wrap 이면 옆 열로 넘어감 */
+  .inspect__info { flex-wrap: wrap; }
+  .inspect__photos, .inspect__map, .add-shoe__left { width: auto; }
+  .wear-map { margin: 0 auto; }
+}
+@media (max-width: 767px) {
+  .inspect__info-wrap { padding: 0 var(--space-4) var(--space-4); }
+  .inspect__info { padding: var(--space-3) var(--space-4); }
+  .inspect__stats { width: 100%; justify-content: space-between; gap: var(--space-3); }
+  .inspect__stats .stat-d dd { font-size: 16px; line-height: 20px; }
+  .trait { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .sole-uploads .upload--sole { flex: 1 1 0; width: auto; }
+  .wear-row { flex-wrap: wrap; }
+}

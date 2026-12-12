@@ -100,22 +100,7 @@
 .side-option:disabled, .segmented:has(:disabled) { opacity: .4; cursor: default; }
 .segmented .side-option:disabled { opacity: 1; }
 
-/* ---------- Toggle 40 × 24 (안쪽 4, 손잡이 16) — On 주황 / Off border/control/strong ---------- */
-.toggle {
-  position: relative; flex: none;
-  width: 40px; height: 24px; border-radius: var(--radius-full);
-  background: var(--color-border-control-strong);
-  transition: background-color .2s ease-out;
-}
-.toggle::after {
-  content: ""; position: absolute; left: var(--space-1); top: var(--space-1);
-  width: 16px; height: 16px; border-radius: 50%;
-  background: var(--color-control-radio-outline);
-  transition: transform .2s ease-out;
-}
-.toggle[aria-checked="true"] { background: var(--color-control-radio-selected); }
-.toggle[aria-checked="true"]::after { transform: translateX(16px); }
-@media (prefers-reduced-motion: reduce) { .toggle, .toggle::after { transition: none; } }
+/* Toggle 은 main.css 공통으로 이동 (부가 01 착화감 기록 드로어와 같이 씀) */
 
 /* ---------- 값 + chevron 링크 ---------- */
 .value-link {

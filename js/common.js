@@ -96,5 +96,70 @@
     });
   });
 
-  window.sole = { toast: toast, arrowNav: arrowNav, radioGroup: radioGroup };
+  /* ---------- 모달 · 드로어 (<dialog>) — 부가 01 · 02 · 03 · 05 ----------
+     열기: showModal (포커스 가두기 · Esc 기본). [data-close] 버튼 · 바깥(오버레이) 클릭 = 닫기.
+     닫히면 연 버튼으로 포커스 복귀. opts.onClose(reason) */
+  function modal(dialog, opts) {
+    opts = opts || {};
+    var opener = null;
+    function close(reason) {
+      if (!dialog.open) return;
+      dialog.close(reason || "cancel");
+    }
+    dialog.addEventListener("click", function (e) {
+      if (e.target.closest("[data-close]")) { close("cancel"); return; }
+      if (e.target === dialog) {                                // ::backdrop 클릭
+        var r = dialog.getBoundingClientRect();
+        var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) close("cancel");
+      }
+    });
+    dialog.addEventListener("close", function () {
+      document.documentElement.style.overflow = "";
+      if (opts.onClose) opts.onClose(dialog.returnValue);
+      if (opener && document.contains(opener)) opener.focus();
+    });
+    return {
+      open: function (from) {
+        opener = from || document.activeElement;
+        dialog.returnValue = "";
+        document.documentElement.style.overflow = "hidden";     // 뒤 페이지 스크롤 막기
+        dialog.showModal();
+        var first = dialog.querySelector("[autofocus]") || dialog.querySelector(".modal__titles h2");
+        if (first) { if (!first.hasAttribute("tabindex") && !/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(first.tagName)) first.tabIndex = -1; first.focus(); }
+        var body = dialog.querySelector(".modal__body, .drawer__body");
+        if (body) body.scrollTop = 0;
+      },
+      close: close,
+      el: dialog
+    };
+  }
+
+  /* 슬라이더 0~10: 채움 폭(--pct)과 ‘n / 10’ 글자를 같이 바꿈 */
+  function slider(input, out) {
+    function paint() {
+      var min = +input.min || 0, max = +input.max || 10;
+      input.style.setProperty("--p", (input.value - min) / (max - min));
+      if (out) out.textContent = input.value + " / " + max;
+      input.setAttribute("aria-valuetext", input.value + "점 (10점 중)");
+    }
+    input.addEventListener("input", paint);
+    paint();
+    return paint;
+  }
+
+  /* 여러 개 고르는 Option (aria-pressed) */
+  function toggleOptions(items, onChange) {
+    items.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.classList.contains("is-selected")));
+      b.addEventListener("click", function () {
+        var on = !b.classList.contains("is-selected");
+        b.classList.toggle("is-selected", on);
+        b.setAttribute("aria-pressed", String(on));
+        if (onChange) onChange(b, on);
+      });
+    });
+  }
+
+  window.sole = { toast: toast, arrowNav: arrowNav, radioGroup: radioGroup, modal: modal, slider: slider, toggleOptions: toggleOptions };
 })();

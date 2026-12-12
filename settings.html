@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/detail-modals.css">
 </head>
 <!-- Figma: 장채은 › 최종 프레임 › 설정 (Settings) · 제목 옆 채움 시안 — 연결된 기기a (열림 504:41549 / 닫힘 504:41734)
      초기화 확인 · 변경 실패 모양은 상태 예시 300:6626 -->
@@ -221,13 +223,13 @@
             <h2 class="t-heading-md" id="dataTitle">데이터 관리</h2>
             <ul class="setting-list">
               <li class="setting"><div class="setting__label"><span class="setting__name">데이터 내보내기</span></div>
-                <div class="setting__control"><button class="value-link" type="button" data-detail="데이터 내보내기">형식 확정 전<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
+                <div class="setting__control"><button class="value-link" type="button" data-detail="export">CSV · JSON<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
               <li class="setting"><div class="setting__label"><span class="setting__name">저장된 사진</span></div>
-                <div class="setting__control"><button class="value-link" type="button" data-detail="저장된 사진">발 측정 · 신발 · 밑창 점검<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
+                <div class="setting__control"><button class="value-link" type="button" data-detail="photos">발 측정 · 신발 · 밑창 점검<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
               <li class="setting"><div class="setting__label"><span class="setting__name">수집 데이터와 권한</span></div>
-                <div class="setting__control"><button class="value-link" type="button" data-detail="수집 데이터와 권한">확인<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
+                <div class="setting__control"><button class="value-link" type="button" data-detail="permissions">확인<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
               <li class="setting"><div class="setting__label"><span class="setting__name">기록 삭제</span></div>
-                <div class="setting__control"><button class="value-link" type="button" data-detail="기록 삭제">골라서 삭제<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
+                <div class="setting__control"><button class="value-link" type="button" data-detail="delete">골라서 삭제<img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt=""></button></div></li>
               <li class="setting setting--last"><div class="setting__label"><span class="setting__name" id="lblReset">전체 기록 초기화</span></div>
                 <div class="setting__control"><button class="button-secondary" type="button" id="resetBtn" aria-describedby="lblReset" aria-haspopup="dialog">초기화</button></div></li>
             </ul>
@@ -264,8 +266,127 @@
     </form>
   </dialog>
 
+  <!-- ============ 21: 데이터 관리 상세 (Figma 부가 08 · 설정 상세) ============ -->
+  <!-- 데이터 내보내기 · 모달 S 560 -->
+  <dialog class="modal modal--sm" id="exportModal" aria-labelledby="exportTitle">
+    <form method="dialog" class="modal-form" id="exportForm">
+      <header class="modal__header"><div class="modal__title-row"><div class="modal__titles">
+        <h2 id="exportTitle">데이터 내보내기</h2><p>기록을 파일로 받아 다른 앱에서 볼 수 있어요</p>
+      </div></div></header>
+      <div class="modal__body modal__body--col">
+        <fieldset class="field"><legend class="field__label">파일 형식</legend>
+          <div class="options" role="radiogroup" aria-label="파일 형식" id="exportFormat">
+            <button class="side-option is-selected" type="button" role="radio" aria-checked="true" data-value="csv">CSV · 표 계산</button>
+            <button class="side-option" type="button" role="radio" aria-checked="false" data-value="json">JSON · 개발용</button>
+          </div></fieldset>
+        <div class="field"><label class="field__label" for="exportPeriod">기간</label>
+          <div class="select"><select id="exportPeriod"><option value="all">전체 기간 (2026.03.02 – 12.08)</option><option value="90">최근 3개월</option><option value="30">최근 30일</option></select></div></div>
+        <fieldset class="field"><legend class="field__label">포함할 기록</legend>
+          <ul class="d-list" id="exportItems">
+            <li class="d-row"><label class="d-check"><input type="checkbox" value="activity" checked><span></span></label><span class="d-row__text"><span class="d-row__name">활동 기록</span><span class="d-row__sub">날짜 · 활동 · 시간 · 거리 · 지면</span></span><span class="d-row__count" data-n="24">24건</span></li>
+            <li class="d-row"><label class="d-check"><input type="checkbox" value="comfort" checked><span></span></label><span class="d-row__text"><span class="d-row__name">착화감 기록</span><span class="d-row__sub">피로감 · 압박감 · 쓸림 · 체감 쿠션 · 불편 부위</span></span><span class="d-row__count" data-n="24">24건</span></li>
+            <li class="d-row"><label class="d-check"><input type="checkbox" value="shoes" checked><span></span></label><span class="d-row__text"><span class="d-row__name">신발 · 밑창 점검</span><span class="d-row__sub">보유 신발 7켤레 · 점검 기록</span></span><span class="d-row__count" data-n="19">19건</span></li>
+            <li class="d-row"><label class="d-check"><input type="checkbox" value="profile"><span></span></label><span class="d-row__text"><span class="d-row__name">발 프로필</span><span class="d-row__sub">발 길이 · 발볼 · 아치 · 체중</span></span><span class="d-row__count" data-n="1">1건</span></li>
+          </ul></fieldset>
+      </div>
+      <footer class="modal__footer">
+        <p class="modal__note" id="exportNote">사진은 포함하지 않아요 · 67건</p>
+        <button class="button-cancel" type="button" data-close>취소</button>
+        <button class="button-solid" type="submit" value="export" id="exportGo">내보내기</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 저장된 사진 · 모달 M 945 -->
+  <dialog class="modal" id="photosModal" aria-labelledby="photosTitle">
+    <header class="modal__header"><div class="modal__title-row"><div class="modal__titles">
+      <h2 id="photosTitle">저장된 사진</h2><p>이 기기에만 저장돼요 · 분석에 쓴 사진을 골라 지울 수 있어요</p>
+    </div><button class="button-secondary" type="button" data-close>닫기</button></div>
+      <div class="photo-tabs" role="tablist" aria-label="사진 종류" id="photoTabs">
+        <button class="side-option is-selected" type="button" role="tab" aria-selected="true" data-kind="foot">발 측정 · 2</button>
+        <button class="side-option" type="button" role="tab" aria-selected="false" data-kind="shoe">신발 · 4</button>
+        <button class="side-option" type="button" role="tab" aria-selected="false" data-kind="sole">밑창 점검 · 3</button>
+      </div>
+    </header>
+    <div class="modal__body modal__body--col">
+      <ul class="photo-grid" id="photoGrid" role="tabpanel" aria-labelledby="photosTitle"></ul>
+    </div>
+    <footer class="modal__footer">
+      <p class="modal__note" id="photoNote">지울 사진을 골라 주세요</p>
+      <button class="button-cancel" type="button" id="photoDelete" disabled>골라서 삭제</button>
+    </footer>
+  </dialog>
+
+  <!-- 수집 데이터와 권한 · 모달 S 560 -->
+  <dialog class="modal modal--sm" id="permModal" aria-labelledby="permTitle">
+    <header class="modal__header"><div class="modal__title-row"><div class="modal__titles">
+      <h2 id="permTitle">수집 데이터와 권한</h2><p>권한을 끄면 그 데이터는 직접 기록해야 해요</p>
+    </div><button class="button-secondary" type="button" data-close>닫기</button></div></header>
+    <div class="modal__body modal__body--col">
+      <ul class="d-list" id="permList">
+        <li class="d-row"><span class="d-row__text"><span class="d-row__name" id="pHealth">건강 앱 · 동작 및 피트니스</span><span class="d-row__sub">걸음 수 · 보행 거리 · 활동 시간 · 활동 유형</span></span><button class="toggle" type="button" role="switch" aria-checked="true" aria-labelledby="pHealth" data-perm="health"></button></li>
+        <li class="d-row"><span class="d-row__text"><span class="d-row__name" id="pLoc">위치 (활동 중에만)</span><span class="d-row__sub">경로로 지면 · 실내 · 실외 추정 — 끄면 지면을 직접 골라요</span></span><button class="toggle" type="button" role="switch" aria-checked="true" aria-labelledby="pLoc" data-perm="location"></button></li>
+        <li class="d-row"><span class="d-row__text"><span class="d-row__name" id="pCam">카메라 · 사진</span><span class="d-row__sub">발 측정 · 밑창 점검 사진 — 고를 때만 접근</span></span><button class="toggle" type="button" role="switch" aria-checked="true" aria-labelledby="pCam" data-perm="camera"></button></li>
+        <li class="d-row"><span class="d-row__text"><span class="d-row__name" id="pNoti">알림</span><span class="d-row__sub">활동 후 착화감 기록 · 점검 날짜</span></span><button class="toggle" type="button" role="switch" aria-checked="true" aria-labelledby="pNoti" data-perm="notify"></button></li>
+      </ul>
+      <section class="panel"><p class="panel__title">수집하지 않는 것</p><p>위치 기록 원본 · 사진 속 얼굴 · 다른 앱 사용 기록은 모으지 않아요. 분석은 이 기기 안에서 해요.</p></section>
+    </div>
+    <footer class="modal__footer"><p class="modal__note">휴대폰 설정에서도 바꿀 수 있어요</p></footer>
+  </dialog>
+
+  <!-- 기록 삭제 · 모달 S 560 -->
+  <dialog class="modal modal--sm" id="deleteModal" aria-labelledby="deleteTitle">
+    <form method="dialog" id="deleteForm">
+      <header class="modal__header"><div class="modal__title-row"><div class="modal__titles">
+        <h2 id="deleteTitle">기록 골라서 삭제</h2><p>지운 기록은 되돌릴 수 없어요</p>
+      </div></div></header>
+      <div class="modal__body modal__body--col">
+        <div class="field"><label class="field__label" for="deletePeriod">기간</label>
+          <div class="select"><select id="deletePeriod"><option value="7">최근 7일</option><option value="30" selected>최근 30일</option><option value="all">전체 기간</option></select></div></div>
+        <fieldset class="field"><legend class="field__label">지울 기록</legend>
+          <ul class="d-list" id="deleteItems">
+            <li class="d-row"><label class="d-check"><input type="checkbox" value="activity"><span></span></label><span class="d-row__text"><span class="d-row__name">활동 기록</span><span class="d-row__sub">지우면 그 활동의 착화감 기록도 함께 지워져요</span></span><span class="d-row__count" data-k="activity"></span></li>
+            <li class="d-row"><label class="d-check"><input type="checkbox" value="comfort" checked><span></span></label><span class="d-row__text"><span class="d-row__name">착화감 기록만</span><span class="d-row__sub">활동은 남기고 체감 값 · 불편 부위만</span></span><span class="d-row__count" data-k="comfort"></span></li>
+            <li class="d-row"><label class="d-check"><input type="checkbox" value="inspect"><span></span></label><span class="d-row__text"><span class="d-row__name">밑창 점검 기록</span><span class="d-row__sub">사진과 마모 단계</span></span><span class="d-row__count" data-k="inspect"></span></li>
+          </ul></fieldset>
+        <p class="d-summary d-summary--alert" id="deleteSummary"><span>지울 기록</span><strong>24건</strong></p>
+      </div>
+      <footer class="modal__footer">
+        <p class="modal__note">보유 신발 · 발 프로필 · 계정은 남아요</p>
+        <button class="button-cancel" type="button" data-close>취소</button>
+        <button class="button-solid" type="submit" value="delete" id="deleteGo">삭제</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 기기 연결 관리 · 모달 S 560 -->
+  <dialog class="modal modal--sm" id="deviceModal" aria-labelledby="deviceTitle">
+    <header class="modal__header"><div class="modal__title-row"><div class="modal__titles">
+      <h2 id="deviceTitle">기기 연결 관리</h2><p id="deviceSub">2개 연결됨 · 09:30 동기화</p>
+    </div><button class="button-secondary" type="button" data-close>닫기</button></div></header>
+    <div class="modal__body modal__body--col">
+      <ul class="d-list" id="deviceList">
+        <li class="d-row" data-device="watch"><span class="device-icon" aria-hidden="true">W</span><span class="d-row__text"><span class="d-row__name">Apple Watch</span><span class="d-row__sub"><span class="collection-status"><span class="collection-status__dot" aria-hidden="true"></span>자동 수집</span> 걸음 · 심박 · 활동 유형</span></span><button class="button-secondary button-secondary--sm" type="button" data-toggle-device>연결 해제</button></li>
+        <li class="d-row" data-device="phone"><span class="device-icon" aria-hidden="true">P</span><span class="d-row__text"><span class="d-row__name">iPhone</span><span class="d-row__sub"><span class="collection-status"><span class="collection-status__dot" aria-hidden="true"></span>자동 수집</span> 걸음 · 경로 · 사진</span></span><button class="button-secondary button-secondary--sm" type="button" data-toggle-device>연결 해제</button></li>
+        <li class="d-row is-off" data-device="garmin"><span class="device-icon" aria-hidden="true">G</span><span class="d-row__text"><span class="d-row__name">Garmin</span><span class="d-row__sub"><span class="collection-status collection-status--off"><span class="collection-status__dot" aria-hidden="true"></span>연동되지 않음</span> 러닝 기록</span></span><button class="button-secondary button-secondary--sm" type="button" data-toggle-device>연결하기</button></li>
+      </ul>
+    </div>
+    <footer class="modal__footer"><p class="modal__note">새 기기는 휴대폰 블루투스로 먼저 연결해 주세요</p><button class="button-solid" type="button" id="syncNow">지금 동기화</button></footer>
+  </dialog>
+
+  <!-- 로그아웃 확인 (전체 기록 초기화 확인과 같은 모양) -->
+  <dialog class="confirm" id="logoutDialog" aria-labelledby="logoutTitle" aria-describedby="logoutDesc">
+    <h2 class="t-heading-md" id="logoutTitle">로그아웃할까요?</h2>
+    <p id="logoutDesc">이 기기에 저장된 기록은 남아요. 다시 로그인하면 이어서 볼 수 있어요.</p>
+    <form method="dialog" class="confirm__actions">
+      <button class="button-secondary" value="cancel" autofocus>취소</button>
+      <button class="button-primary" value="confirm">로그아웃</button>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="js/common.js"></script>
   <script src="js/settings.js"></script>
+  <script src="js/settings-detail.js"></script>
 </body>
 </html>

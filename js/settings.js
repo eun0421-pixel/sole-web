@@ -168,16 +168,7 @@
   }
   apply(state);
 
-  /* ---------- 상세 화면 링크 · 기기 · 로그아웃 (시안 없음) ---------- */
-  document.querySelectorAll("[data-detail]").forEach(function (b) {
-    b.addEventListener("click", function () { sole.toast("‘" + b.dataset.detail + "’ 상세 화면은 아직 시안이 없어요"); });
-  });
-  document.getElementById("deviceManage").addEventListener("click", function () {
-    sole.toast("기기 연결 관리 화면은 아직 시안이 없어요");
-  });
-  document.getElementById("logoutBtn").addEventListener("click", function () {
-    sole.toast("로그아웃은 계정 기능이 연결되면 동작해요");
-  });
+  /* 상세 화면 링크 · 기기 · 로그아웃 → js/settings-detail.js (21단계) */
 
   /* ---------- 전체 기록 초기화 (위험 동작 → 확인) ---------- */
   var dialog = document.getElementById("resetDialog");

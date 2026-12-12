@@ -102,13 +102,21 @@
           </div>
 
           <figure class="fit-stage" aria-label="신발 착용 단면: 뒤꿈치 피로감 6.8">
-            <img class="fit-stage__shoe" src="assets/img/fit-shoe.png" width="949" height="887" alt="발 모양 라스트가 깔창 위에 놓인 모습, 뒤꿈치 부분이 주황색으로 표시됨">
-            <img class="fit-stage__glow" src="assets/img/fit-heel-glow.svg" alt="">
+            <!-- 보기 창(Figma fit/foot-stage › view): 관찰 방향에 따라 발 그림(track)을 옆으로 옮김. 발 전체 = 가로 스크롤 -->
+            <div class="fit-stage__view" id="stageView" tabindex="-1">
+              <div class="fit-stage__track" id="stageTrack">
+                <img class="fit-stage__shoe" src="assets/img/fit-foot-full.png" width="1774" height="887" alt="발 모양 라스트가 깔창 위에 놓인 모습, 고른 부위가 색으로 표시됨">
+                <img class="fit-stage__glow" src="assets/img/fit-heel-glow.svg" alt="">
+                <span class="fit-stage__dot" aria-hidden="true"></span>
+                <div class="fit-stage__sole" id="stageSole">
+                  <img class="fit-stage__ground" id="stageGround" src="assets/img/fit-ground-asphalt.svg" alt="">
+                  <img class="fit-stage__cushion" src="assets/img/fit-sole.svg" alt="">
+                </div>
+              </div>
+            </div>
             <span class="fit-stage__label">뒤꿈치 피로감</span>
             <span class="fit-stage__value" id="stageValue">6.8</span>
             <img class="fit-stage__leader" src="assets/img/fit-leader.svg" alt="">
-            <span class="fit-stage__dot" aria-hidden="true"></span>
-            <div class="fit-stage__sole"><img src="assets/img/fit-sole.svg" alt=""></div>
           </figure>
         </section>
 
@@ -120,8 +128,9 @@
             <label class="field__label t-body-sm" for="fView">관찰 방향</label>
             <div class="select">
               <select id="fView" data-default="problem">
-                <option value="problem" selected>문제 지점: 발볼 · 뒤꿈치</option>
+                <option value="problem" selected>문제 지점: 뒤꿈치</option>
                 <option value="ball">발볼</option>
+                <option value="arch">아치</option>
                 <option value="heel">뒤꿈치</option>
                 <option value="all">발 전체</option>
               </select>
@@ -261,10 +270,10 @@
         <section class="gait" aria-labelledby="gaitTitle">
           <div class="gait__header">
             <h2 class="t-heading-sm" id="gaitTitle">보행 중 발에 가해지는 힘</h2>
-            <p class="gait__load"><span class="t-body-lg text-secondary">현재 하중 강도 | </span><strong class="gait__load-value">보통</strong></p>
+            <p class="gait__load"><span class="t-body-lg text-secondary">현재 하중 강도 | </span><strong class="gait__load-value" id="gaitLoad">보통</strong></p>
           </div>
           <div class="gait-scroll">
-            <div class="gait-chart" role="img" aria-label="한 걸음 동안의 하중: 초기 접촉 뒤 커져 발바닥 접촉에서 두 번 정점을 찍고 발끝 밀기 뒤 줄어듦. 지금은 발바닥 접촉 단계">
+            <div class="gait-chart" id="gaitChart" role="slider" tabindex="0" aria-label="한 걸음 동안의 하중 — 좌우로 움직여 순간 고르기" aria-valuemin="1" aria-valuemax="15" aria-valuenow="8" aria-valuetext="발바닥 접촉 · 하중 보통">
               <span class="gait-bar gait-bar--cool"   style="left:29.022%;height:4.77px"></span>
               <span class="gait-bar gait-bar--cool"   style="left:32.580%;height:28.62px"></span>
               <span class="gait-bar gait-bar--cool"   style="left:36.138%;height:62px"></span>
@@ -272,7 +281,7 @@
               <span class="gait-bar gait-bar--warm"   style="left:43.254%;height:104.92px"></span>
               <span class="gait-bar gait-bar--warm"   style="left:46.812%;height:93.48px"></span>
               <span class="gait-bar gait-bar--near"   style="left:50.370%;height:79.17px"></span>
-              <span class="gait-bar gait-bar--current" style="left:53.928%;height:76.31px"></span>
+              <span class="gait-bar gait-bar--warm is-active" style="left:53.928%;height:76.31px"></span>
               <span class="gait-bar gait-bar--warm"   style="left:57.486%;height:82.98px"></span>
               <span class="gait-bar gait-bar--warm"   style="left:61.044%;height:98.25px"></span>
               <span class="gait-bar gait-bar--warm"   style="left:64.602%;height:106.83px"></span>
@@ -280,7 +289,7 @@
               <span class="gait-bar gait-bar--cool"   style="left:71.717%;height:74.4px"></span>
               <span class="gait-bar gait-bar--cool"   style="left:75.275%;height:45.78px"></span>
               <span class="gait-bar gait-bar--cool"   style="left:78.833%;height:14.31px"></span>
-              <img class="gait-marker" src="assets/icons/gait-run.svg" width="24" height="24" alt="" style="left:55.357%">
+              <img class="gait-marker" id="gaitMarker" src="assets/icons/gait-run.svg" width="24" height="24" alt="" style="left:55.357%">
               <span class="gait-line"></span>
               <span class="gait-node gait-node--start"></span>
               <span class="gait-node" style="left:29.166%"></span>

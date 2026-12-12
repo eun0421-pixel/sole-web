@@ -10,6 +10,10 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/shoes.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/shoe-forms.css">
+  <link rel="stylesheet" href="css/shoe-calendar.css">
+  <link rel="stylesheet" href="css/detail-modals.css">
 </head>
 <!-- Figma: 장채은 › 최종 프레임 › 나의 신발 · 제목 옆 채움 시안 (A안 · 신발 탭 선택) (열림 504:40679 / 닫힘 504:40874) -->
 <body>
@@ -89,7 +93,7 @@
           <h1 class="t-display">나의 신발</h1>
           <p class="shoes-head__sub">보유 신발 3켤레 · 선택한 신발의 착용 기록과 상태를 확인하세요</p>
         </div>
-        <button class="button-secondary button-secondary--lg" type="button" id="addShoe">＋ 신발 추가하기</button>
+        <button class="button-secondary button-secondary--lg" type="button" id="addShoe" aria-haspopup="dialog">＋ 신발 추가하기</button>
       </div>
 
       <!-- ----- 신발 탭 (가로 스크롤 · 양끝 흐림 + 넘기기 버튼) ----- -->
@@ -227,7 +231,7 @@
             <article class="card card--pad-16 card-next">
               <header class="card-title-row">
                 <h2 class="t-heading-md">다음 점검</h2>
-                <button class="bare-button" type="button" id="calendarBtn" aria-label="점검 일정 달력 열기">
+                <button class="bare-button" type="button" id="calendarBtn" aria-label="점검 일정 달력 열기" aria-haspopup="dialog">
                   <img src="assets/icons/calendar-30.svg" width="30" height="30" alt="">
                 </button>
               </header>
@@ -235,7 +239,7 @@
                 <p class="next-date__date"><span class="num-lg" id="nextMonth">12</span><span class="unit">월</span><span class="num-lg" id="nextDay">14</span><span class="unit">일</span></p>
                 <p class="next-date__cycle" id="nextCycle">14일마다 점검 · 지난 점검 11월 30일</p>
               </div>
-              <p class="next-hint"><span class="text-accent" id="nextArea">뒤꿈치 바깥쪽</span> 마모 확인</p>
+              <button class="next-hint" type="button" id="inspectBtn" aria-haspopup="dialog" title="밑창 점검 기록 열기"><span class="text-accent" id="nextArea">뒤꿈치 바깥쪽</span> 마모 확인</button>
             </article>
           </div>
         </div>
@@ -243,8 +247,401 @@
     </main>
   </div>
 
+  <!-- ============ 부가 02 · 신발 추가하기 (모달 M 945) — Figma AI 자동 입력 504:41919 / 정보 못 찾음 504:42589 ============ -->
+  <dialog class="modal" id="addShoeModal" aria-labelledby="addShoeTitle">
+    <form class="add-shoe" id="addShoeForm" method="dialog" novalidate>
+      <header class="modal__header">
+        <div class="modal__title-row">
+          <div class="modal__titles">
+            <h2 id="addShoeTitle">신발 추가하기</h2>
+            <p>신발별 착화감을 비교하려면 기본 정보가 필요해요</p>
+          </div>
+          <button class="button-secondary" type="button" data-close>닫기</button>
+        </div>
+      </header>
+
+      <div class="modal__body">
+        <!-- 왼쪽 300: 신발 이미지 · 초기 상태 -->
+        <div class="add-shoe__left">
+          <section class="form-section">
+            <h3 class="form-section__title">신발 이미지</h3>
+            <div class="photo-preview" id="shoePhotoBox">
+              <img id="shoePhoto" src="assets/img/add-shoe-photo.png" width="200" height="200" alt="추가할 신발 사진">
+              <span class="photo-preview__empty" id="shoePhotoEmpty" hidden>
+                <img src="assets/icons/shoes-30.svg" width="29" height="19" alt="">사진을 올려 주세요
+              </span>
+            </div>
+            <div class="photo-actions">
+              <label class="button-secondary file-button">사진 변경<input type="file" accept="image/*" id="shoePhotoInput"></label>
+              <button class="button-secondary" type="button" id="shoePhotoDelete">삭제</button>
+            </div>
+          </section>
+
+          <hr class="form-divider">
+
+          <section class="form-section">
+            <div class="form-section__head">
+              <h3 class="form-section__title">초기 상태</h3>
+              <p class="form-section__desc">선택 항목이에요. 비워 두면 등록한 날의 상태를 기준으로 삼아요</p>
+            </div>
+            <div class="field">
+              <p class="field__label">밑창 사진 <span class="optional">(선택)</span></p>
+              <div class="sole-uploads">
+                <label class="upload upload--sole">
+                  <input type="file" accept="image/*" data-upload>
+                  <img src="assets/icons/shoes-30.svg" width="29" height="19" alt="">
+                  <span>왼쪽 밑창 사진</span>
+                </label>
+                <label class="upload upload--sole">
+                  <input type="file" accept="image/*" data-upload>
+                  <img src="assets/icons/shoes-30.svg" width="29" height="19" alt="">
+                  <span>오른쪽 밑창 사진</span>
+                </label>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend class="field__label">신발 상태</legend>
+              <div class="options" role="radiogroup" aria-label="신발 상태" data-radio="condition">
+                <button class="side-option" type="button" role="radio" aria-checked="false" data-value="new">새 신발</button>
+                <button class="side-option is-selected" type="button" role="radio" aria-checked="true" data-value="used">사용 중인 신발</button>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="firstCushion">최초 체감 쿠션 (0~10) <span class="optional">(선택)</span></label>
+              <div class="select">
+                <select id="firstCushion">
+                  <option value="">선택 안 함</option>
+                  <option>10</option><option>9</option><option>8</option><option>7</option><option>6</option>
+                  <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option><option>0</option>
+                </select>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 오른쪽: 기본 정보 · 신발 특성 -->
+        <div class="add-shoe__right">
+          <section class="form-section">
+            <h3 class="form-section__title">기본 정보</h3>
+            <div class="field-row">
+              <div class="field">
+                <label class="field__label" for="shoeBrand">브랜드</label>
+                <div class="select">
+                  <select id="shoeBrand" required>
+                    <option value="">브랜드 선택</option>
+                    <option selected>Calvin Klein Jeans</option>
+                    <option>Nike</option><option>New Balance</option><option>ASICS</option><option>UGG</option>
+                    <option>Salomon</option><option>Teva</option><option>Clarks</option><option>기타</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="shoeModel">모델명</label>
+                <input class="input" id="shoeModel" type="text" list="modelList" value="Chunky Runner Sneaker" autocomplete="off" required>
+                <datalist id="modelList"></datalist>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field__label" for="shoeCode">제품 코드 <span class="optional">(선택)</span></label>
+                <input class="input" id="shoeCode" type="text" placeholder="예: DH1018-100" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="field__label" for="shoeSize">신발 사이즈</label>
+                <div class="select">
+                  <select id="shoeSize" required></select>
+                </div>
+              </div>
+            </div>
+            <div class="field-row">
+              <fieldset class="field">
+                <legend class="field__label">신발 유형</legend>
+                <div class="options" role="radiogroup" aria-label="신발 유형" data-radio="type">
+                  <button class="side-option is-selected" type="button" role="radio" aria-checked="true">일상 운동화</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">러닝화</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">슬립온</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">기타</button>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label class="field__label" for="shoeSince">사용 시작일</label>
+                <input class="input" id="shoeSince" type="date" value="2026-12-08" max="2026-12-08" required>
+              </div>
+            </div>
+          </section>
+
+          <hr class="form-divider">
+
+          <section class="form-section" aria-describedby="traitDesc">
+            <div class="form-section__head">
+              <div class="form-section__title-row">
+                <h3 class="form-section__title">신발 특성</h3>
+                <p class="meta-chip" id="traitSource">AI 자동 입력</p>
+              </div>
+              <p class="form-section__desc" id="traitDesc">모델명으로 제품 정보를 찾아 채웠어요. 실제와 다르면 눌러서 바꿀 수 있어요</p>
+            </div>
+            <div class="traits" id="traits">
+              <div class="trait" role="radiogroup" aria-labelledby="tCushion" data-trait="cushion">
+                <p class="trait__name" id="tCushion">쿠션</p>
+                <div class="options">
+                  <button class="side-option" type="button" role="radio" aria-checked="false">단단함</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">보통</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">부드러움</button>
+                </div>
+              </div>
+              <div class="trait" role="radiogroup" aria-labelledby="tWidth" data-trait="width">
+                <p class="trait__name" id="tWidth">발볼 공간</p>
+                <div class="options">
+                  <button class="side-option" type="button" role="radio" aria-checked="false">좁음</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">보통</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">넓음</button>
+                </div>
+              </div>
+              <div class="trait" role="radiogroup" aria-labelledby="tInstep" data-trait="instep">
+                <p class="trait__name" id="tInstep">발등 공간</p>
+                <div class="options">
+                  <button class="side-option" type="button" role="radio" aria-checked="false">낮음</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">보통</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">높음</button>
+                </div>
+              </div>
+              <div class="trait" role="radiogroup" aria-labelledby="tFasten" data-trait="fasten">
+                <p class="trait__name" id="tFasten">착용 방식</p>
+                <div class="options">
+                  <button class="side-option" type="button" role="radio" aria-checked="false">끈</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">슬립온</button>
+                  <button class="side-option" type="button" role="radio" aria-checked="false">기타</button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="shoeMaterial">안감 및 소재 특성 <span class="optional">(선택)</span></label>
+              <input class="input" id="shoeMaterial" type="text" placeholder="예: 메쉬 갑피, 양털 안감" autocomplete="off">
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <p class="modal__note" id="addShoeNote">밑창 사진과 최초 체감 쿠션은 나중에 점검 기록에서 추가할 수 있어요</p>
+        <button class="button-cancel" type="button" data-close>취소</button>
+        <button class="button-solid" type="submit">신발 등록하기</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ============ 부가 03 · 밑창 점검 기록 (모달 L 1136) — Figma 시안 A 504:43259 ============ -->
+  <dialog class="modal modal--lg" id="inspectModal" aria-labelledby="inspectTitle">
+    <form class="inspect" id="inspectForm" method="dialog" novalidate>
+      <header class="modal__header">
+        <div class="modal__title-row">
+          <div class="modal__titles">
+            <h2 id="inspectTitle">밑창 점검 기록</h2>
+            <p>지금 밑창 상태를 남기면 이전 점검과 비교할 수 있어요</p>
+          </div>
+          <button class="button-secondary" type="button" data-close>닫기</button>
+        </div>
+      </header>
+
+      <div class="inspect__info-wrap">
+        <div class="inspect__info">
+          <div class="inspect__shoe">
+            <span class="inspect__photo" id="inspPhoto"><img src="assets/img/shoe-tab-nike.png" width="56" height="56" alt=""></span>
+            <span class="inspect__name">
+              <strong id="inspName">일상 운동화 · Nike</strong>
+              <span id="inspModel">Air Max 1 Ultra Moire · 235 mm</span>
+            </span>
+          </div>
+          <dl class="inspect__stats">
+            <div class="stat-d"><dt>이전 점검</dt><dd id="inspPrev">2026.11.30</dd></div>
+            <div class="stat-d"><dt>누적 착용</dt><dd id="inspHours">18h 40m</dd></div>
+            <div class="stat-d"><dt>누적 이동</dt><dd id="inspKm">42.6 km</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="modal__body">
+        <!-- 1열 280: 밑창 사진 등록 -->
+        <div class="inspect__photos">
+          <section class="form-section">
+            <h3 class="form-section__title">밑창 사진 등록</h3>
+            <div class="inspect__side-row">
+              <div class="options" role="radiogroup" aria-label="점검할 신발">
+                <button class="side-option is-selected" type="button" role="radio" aria-checked="true" data-side="left">왼쪽 신발</button>
+                <button class="side-option" type="button" role="radio" aria-checked="false" data-side="right">오른쪽 신발</button>
+              </div>
+              <label class="icon-button file-button" title="새 사진 추가">
+                <img src="assets/icons/camera-20.svg" width="20" height="20" alt="">
+                <span class="visually-hidden">새 밑창 사진 추가</span>
+                <input type="file" accept="image/*" id="inspPhotoInput">
+              </label>
+            </div>
+            <div class="inspect__shots" id="inspShots">
+              <figure class="inspect__shot">
+                <div class="inspect__shot-img"><img class="inspect__sole-prev" src="assets/img/shoes-sole-nike.png" width="106" height="261" alt="이전 점검 때 찍은 밑창 사진"></div>
+                <figcaption id="inspPrevCap">이전 · 11.30</figcaption>
+              </figure>
+            </div>
+          </section>
+          <div class="panel">
+            <p class="panel__title">촬영 가이드</p>
+            <p>· 밑창 전체가 보이게 위에서 수직으로 찍어요</p>
+            <p>· 뒤꿈치가 화면 아래쪽에 오게 놓아요</p>
+            <p>· 그림자 없이 밝은 곳에서 찍어요</p>
+          </div>
+        </div>
+
+        <!-- 2열 296: 마모 상태 (나의 신발 손상 상태와 같은 그림 · 91.36%) -->
+        <section class="form-section inspect__map">
+          <div class="form-section__head">
+            <h3 class="form-section__title">마모 상태</h3>
+            <p class="form-section__desc">사진 기반 추정 · 확인하고 고쳐 주세요</p>
+          </div>
+          <div class="wear-map">
+            <figure class="wear-stage" id="inspStage" data-side="left">
+              <div class="wear-art">
+                <img class="wear-sole" src="assets/img/shoes-sole-nike.png" width="365" height="903" alt="">
+                <div class="wear-heat" aria-hidden="true">
+                  <img class="wear-heat__blob wear-heat__blob--glow" src="assets/img/wear-heat-glow.svg" alt="">
+                  <img class="wear-heat__blob wear-heat__blob--core" src="assets/img/wear-heat-core.svg" alt="">
+                  <img class="wear-heat__blob wear-heat__blob--fore" src="assets/img/wear-heat-mid.svg" alt="">
+                  <img class="wear-heat__blob wear-heat__blob--toe"  src="assets/img/wear-heat-low.svg" alt="">
+                </div>
+                <img class="wear-leader wear-leader--fore-line" src="assets/img/wear-leader-fore.svg" alt="">
+                <img class="wear-leader wear-leader--fore-dot"  src="assets/img/wear-leader-dot.svg" alt="">
+                <img class="wear-leader wear-leader--heel-line" src="assets/img/wear-leader-heel.svg" alt="">
+                <img class="wear-leader wear-leader--heel-dot"  src="assets/img/wear-leader-dot.svg" alt="">
+              </div>
+              <p class="wear-label wear-label--fore"><span class="wear-label__area">앞꿈치 안쪽</span><strong class="wear-label__now" id="inspLabelFore">마모 보통</strong></p>
+              <p class="wear-label wear-label--heel"><span class="wear-label__area">뒤꿈치 바깥쪽</span><strong class="wear-label__now text-accent" id="inspLabelHeel">마모 높음</strong></p>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 3열: 마모 부위 · 정도 / 추가 상태 -->
+        <div class="inspect__record">
+          <section class="form-section">
+            <div class="form-section__head">
+              <h3 class="form-section__title">마모 부위 · 정도</h3>
+              <p class="form-section__desc">부위를 누르면 정도를 바꿀 수 있어요</p>
+            </div>
+            <div class="wear-rows" id="wearRows"><!-- js: 뒤꿈치 바깥쪽 · 앞꿈치 안쪽 · 엄지 끝 --></div>
+          </section>
+
+          <hr class="form-divider">
+
+          <section class="form-section">
+            <h3 class="form-section__title">추가 상태</h3>
+            <div class="field">
+              <label class="field__label" for="inspCushion" id="inspCushionLabel">현재 체감 쿠션 · 이전 7.8 (눈금 표시)</label>
+              <div class="slider-row">
+                <div class="slider">
+                  <input type="range" id="inspCushion" min="0" max="10" step="1" value="7" aria-labelledby="inspCushionLabel">
+                  <span class="slider__marker" id="inspCushionPrev" aria-hidden="true"></span>
+                </div>
+                <output class="slider-row__value" id="inspCushionOut" for="inspCushion">7 / 10</output>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend class="field__label">사용 중 발견한 특이사항 <span class="optional">(선택)</span></legend>
+              <div class="options" id="inspIssues">
+                <button class="side-option is-selected" type="button">뒤꿈치 쏠림</button>
+                <button class="side-option" type="button">밑창 들뜸</button>
+                <button class="side-option" type="button">걸을 때 소리</button>
+                <button class="side-option" type="button">미끄러움</button>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="inspMemo">메모 <span class="optional">(선택)</span></label>
+              <input class="input" id="inspMemo" type="text" placeholder="예: 오른쪽보다 왼쪽 뒤꿈치가 더 닳았어요" autocomplete="off">
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <p class="modal__note">사진으로 분석한 마모 부위와 정도는 추정값이에요</p>
+        <button class="button-cancel" type="button" data-close>취소</button>
+        <button class="button-solid" type="submit">점검 기록 저장</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ============ 점검 달력 (Figma 시안 없음 — 제안안 · 모달 S 560) ============ -->
+  <dialog class="modal modal--sm" id="calModal" aria-labelledby="calTitle">
+    <div class="cal">
+      <header class="modal__header">
+        <div class="modal__title-row">
+          <div class="modal__titles">
+            <h2 id="calTitle">점검 달력</h2>
+            <p id="calSub">Nike Air Max 1 Ultra Moire · 14일마다 점검</p>
+          </div>
+          <button class="button-secondary" type="button" data-close>닫기</button>
+        </div>
+      </header>
+
+      <div class="modal__body cal__body">
+        <div class="cal__nav">
+          <button class="icon-button" type="button" id="calPrev" aria-label="이전 달">
+            <img src="assets/icons/chevron-left-20.svg" width="20" height="20" alt="">
+          </button>
+          <h3 class="cal__month" id="calMonth" aria-live="polite">2026년 12월</h3>
+          <button class="icon-button" type="button" id="calNext" aria-label="다음 달">
+            <img src="assets/icons/chevron-right-20.svg" width="20" height="20" alt="">
+          </button>
+          <button class="button-secondary cal__today" type="button" id="calToday">오늘</button>
+        </div>
+
+        <div class="cal__grid" role="grid" aria-labelledby="calMonth" id="calGrid">
+          <div class="cal__week" role="row">
+            <span class="cal__wd" role="columnheader">일</span><span class="cal__wd" role="columnheader">월</span><span class="cal__wd" role="columnheader">화</span><span class="cal__wd" role="columnheader">수</span><span class="cal__wd" role="columnheader">목</span><span class="cal__wd" role="columnheader">금</span><span class="cal__wd" role="columnheader">토</span>
+          </div>
+          <!-- js: 6주 × 7일 -->
+        </div>
+
+        <ul class="cal__legend" aria-label="표시 설명">
+          <li><span class="cal__key cal__key--done" aria-hidden="true"></span>점검 완료</li>
+          <li><span class="cal__key cal__key--next" aria-hidden="true"></span>다음 점검</li>
+          <li><span class="cal__key cal__key--plan" aria-hidden="true"></span>주기 예정</li>
+          <li><span class="cal__key cal__key--today" aria-hidden="true"></span>오늘</li>
+        </ul>
+
+        <section class="panel cal__detail" aria-live="polite">
+          <p class="panel__title" id="calDayTitle">12월 14일 (월)</p>
+          <p id="calDayText">다음 점검일이에요</p>
+          <div class="cal__actions" id="calActions"></div>
+        </section>
+      </div>
+
+      <footer class="modal__footer">
+        <p class="modal__note">점검 주기 알림은 <a class="cal__link" href="settings.html">설정 › 알림 및 점검</a>에서 바꿀 수 있어요</p>
+        <button class="button-cancel" type="button" data-close>닫기</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- ============ 21: 이전 점검 비교 (Figma 나의 신발 · 이전 점검 비교) · 모달 M 945 ============ -->
+  <dialog class="modal" id="compareModal" aria-labelledby="compareTitle">
+    <header class="modal__header"><div class="modal__title-row"><div class="modal__titles">
+      <h2 id="compareTitle">이전 점검 비교</h2><p id="compareSub">Nike Air Max 1 Ultra Moire · 왼쪽 신발</p>
+    </div><button class="button-secondary" type="button" data-close>닫기</button></div></header>
+    <div class="modal__body">
+      <div class="cmp" id="compareCols">
+        <section class="cmp__col" aria-label="이전 점검"><p class="cmp__date">이전 점검 <span id="cmpPrevDate">2026.11.30</span></p><div class="cmp__stage" id="cmpPrevArt"></div></section>
+        <section class="cmp__col cmp__col--now" aria-label="이번 점검"><p class="cmp__date">이번 점검 <span>2026.12.08</span></p><div class="cmp__stage" id="cmpNowArt"></div></section>
+      </div>
+      <table class="cmp-table" aria-label="점검 값 비교">
+        <thead class="visually-hidden"><tr><th>항목</th><td>이전</td><td>이번</td><td>변화</td></tr></thead>
+        <tbody id="compareRows"></tbody>
+      </table>
+    </div>
+    <footer class="modal__footer"><p class="modal__note">사진으로 분석한 마모 단계는 추정값이에요</p><button class="button-cancel" type="button" data-close>닫기</button></footer>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="js/common.js"></script>
   <script src="js/shoes.js"></script>
+  <script src="js/shoe-forms.js"></script>
+  <script src="js/shoe-calendar.js"></script>
 </body>
 </html>

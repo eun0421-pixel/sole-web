@@ -8,7 +8,7 @@
   /* ---------- 예시 데이터 ----------
      fatigue: Figma 메인 B안 값 그대로
      pressure · friction: score는 Figma ‘최근 7일’ 그래프의 12.05 값(약 4.2 · 2.1)
-                          부위 값(parts)은 Figma에 없어 임시로 넣은 예시값 — 확정 필요 */
+                          부위 값(parts)은 예시값 — Figma ‘메인 B안 · 압박감/쓸림 탭 (예시값)’ 프레임과 같음 (21) */
   var METRICS = {
     fatigue:  { label: "평균 피로감", score: "5.8", parts: { ball: "7.0", arch: "3.0", heel: "6.0" } },
     pressure: { label: "평균 압박감", score: "4.2", parts: { ball: "5.0", arch: "2.0", heel: "4.0" }, example: true },
@@ -32,7 +32,6 @@
     document.getElementById("scoreLabel").textContent = m.label;
     document.getElementById("scoreValue").textContent = m.score;
     document.querySelectorAll(".foot-stage__value").forEach(function (el) { el.textContent = m.parts[el.dataset.part]; });
-    if (m.example) toast("압박감·쓸림 부위 수치는 예시값이에요 (Figma 시안 없음)");
   });
 
   /* ---------- 활동 타임라인 칩 ---------- */

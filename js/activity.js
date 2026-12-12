@@ -8,55 +8,15 @@
   var sole = window.sole;
   var $ = function (id) { return document.getElementById(id); };
 
-  var SHOE = { d: "일상 운동화", r: "러닝화", s: "슬립온" };
-  var TYPE = { flat: "평지 보행", slope: "경사로 보행", stand: "장시간 서 있기", trail: "비포장도로 보행" };
-  var INDOOR = { "매장 바닥": true, "사무실 바닥": true };
-
-  // [월.일, 시작, 신발, 유형, 분, km, 노면, 불편감(true/false), 처음 기록 분(null = 기록 없음, "?" = 시점 미기록)]
-  var RAW = [
-    ["12.08", "08:10", "d", "slope", 72, 4.1, "아스팔트", true, 35],
-    ["12.07", "13:20", "s", "stand", 210, 0.9, "매장 바닥", true, null],
-    ["12.06", "18:40", "d", "flat", 64, 3.9, "보도블록", true, 39],
-    ["12.05", "07:00", "r", "flat", 48, 5.6, "트랙", false, null],
-    ["12.04", "16:30", "d", "trail", 70, 3.4, "흙길", true, 43],
-    ["12.03", "08:15", "d", "slope", 66, 3.8, "보도블록", true, 45],
-    ["12.02", "19:00", "d", "flat", 75, 4.5, "보도블록", true, 48],
-    ["12.01", "12:30", "s", "stand", 220, 0.7, "매장 바닥", false, null],
-    ["11.29", "10:00", "r", "flat", 52, 6.1, "트랙", false, null],
-    ["11.28", "18:30", "d", "flat", 78, 4.7, "보도블록", false, null],
-    ["11.27", "15:00", "d", "trail", 68, 3.2, "흙길", true, "?"],
-    ["11.26", "08:20", "d", "flat", 55, 3.7, "아스팔트", false, null],
-    ["11.24", "13:00", "s", "stand", 240, 0.8, "매장 바닥", true, null],
-    ["11.23", "09:30", "r", "flat", 45, 5.3, "트랙", false, null],
-    ["11.21", "18:00", "d", "slope", 60, 3.4, "아스팔트", false, null],
-    ["11.20", "12:00", "d", "stand", 230, 0.8, "사무실 바닥", true, null],
-    ["11.19", "08:10", "d", "flat", 50, 4.0, "보도블록", false, null],
-    ["11.17", "19:10", "r", "slope", 55, 3.9, "아스팔트", false, null],
-    ["11.16", "10:30", "r", "trail", 62, 4.2, "잔디", false, null],
-    ["11.15", "14:00", "d", "flat", 80, 4.8, "보도블록", false, null],
-    ["11.13", "12:00", "s", "stand", 210, 0.6, "매장 바닥", false, null],
-    ["11.12", "08:15", "d", "flat", 52, 3.1, "아스팔트", false, null],
-    ["11.11", "07:10", "r", "flat", 46, 5.3, "트랙", false, null],
-    ["11.10", "18:20", "d", "flat", 92, 5.6, "보도블록", false, null]
-  ];
+  var D = window.soleActivity;                                 // js/activity-data.js (06 상세 분석과 같은 데이터)
+  var ACTIVITIES = D.ACTIVITIES, TYPE = D.TYPE, TODAY = D.TODAY, PART = D.PART;
   // Figma 선택 항목(12.08)의 메모 줄
   var NOTES = { "12.08": "착용 후 35분에 첫 불편감 · 앞꿈치 바깥쪽 (발볼) · 강도 3 → 5" };
 
-  var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
-  var ACTIVITIES = RAW.map(function (r) {
-    var md = r[0].split(".");
-    var d = new Date(2026, +md[0] - 1, +md[1]);
-    return {
-      id: r[0], date: d, label: r[0] + " " + DAYS[d.getDay()], time: r[1],
-      shoe: SHOE[r[2]], type: TYPE[r[3]], min: r[4], km: r[5], surface: r[6],
-      env: INDOOR[r[6]] ? "실내" : "실외", discomfort: r[7], first: r[8]
-    };
-  });
-  var TODAY = new Date(2026, 11, 8);                          // 시안 기준일 12.08
-  var DAY = 86400000;
-
   var state = { period: "30", shoe: "", activity: "", env: "", sort: "desc", shown: 5, selected: "12.08", collapsed: false };
   var PERIOD_LABEL = { "7": "최근 7일", "30": "최근 30일", "all": "전체 기간" };
+  function md(d) { return (d.getMonth() + 1) + "." + (d.getDate() < 10 ? "0" : "") + d.getDate(); }
+  function periodLabel() { return state.period === "custom" ? md(state.from) + " – " + md(state.to) : PERIOD_LABEL[state.period]; }
 
   /* ---------- 형식 ---------- */
   function dur(m) { var h = Math.floor(m / 60), mm = m % 60; return h ? h + "h " + (mm < 10 ? "0" : "") + mm + "m" : mm + "m"; }
@@ -64,18 +24,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* ---------- 거르기 ---------- */
-  function filtered() {
-    return ACTIVITIES.filter(function (a) {
-      if (state.period !== "all") {
-        var days = +state.period;
-        if (TODAY - a.date >= days * DAY) return false;
-      }
-      if (state.shoe && a.shoe !== state.shoe) return false;
-      if (state.activity && a.type !== state.activity) return false;
-      if (state.env && a.env !== state.env && a.surface !== state.env) return false;
-      return true;
-    });
-  }
+  function filtered() { return D.filter(state); }
 
   /* ---------- 요약 · 인사이트 ---------- */
   function renderSummary(list) {
@@ -84,7 +33,7 @@
     var km = list.reduce(function (s, a) { return s + a.km; }, 0);
     var dis = list.filter(function (a) { return a.discomfort; }).length;
 
-    $("summarySub").textContent = PERIOD_LABEL[state.period] + " · 필터 적용";
+    $("summarySub").textContent = periodLabel() + " · 필터 적용";
     $("sumCount").textContent = n;
     $("sumTime").textContent = n ? dur(min) : "0m";
     $("sumKm").textContent = (Math.round(km * 10) / 10).toFixed(1) + "km";
@@ -126,7 +75,8 @@
   function itemHTML(a) {
     var sel = a.id === state.selected;
     var note, noteCls = "tl-note";
-    if (NOTES[a.id]) note = NOTES[a.id];
+    if (a.note) note = a.note;                                // 착화감 기록 드로어에서 저장한 값
+    else if (NOTES[a.id] && !a.saved && a.discomfort) note = NOTES[a.id];
     else if (!a.discomfort) { note = "불편감 기록 없음"; noteCls += " tl-note--none"; }
     else if (typeof a.first === "number") note = "착용 후 " + a.first + "분에 첫 불편감";
     else note = "불편감 있음 · 처음 기록 시점 미기록";
@@ -148,9 +98,19 @@
       "</div></li>";
   }
 
+  // 지금 조회 조건 → 주소 뒤 ?period=…&shoe=… (06 상세 분석으로 넘기고, 돌아올 때 다시 읽음)
+  function query() {
+    var q = new URLSearchParams();
+    ["period", "shoe", "activity", "env"].forEach(function (k) { if (state[k] && !(k === "period" && state[k] === "30")) q.set(k, state[k]); });
+    if (state.period === "custom") { q.set("from", D.ymd(state.from)); q.set("to", D.ymd(state.to)); }
+    var t = q.toString();
+    return t ? "?" + t : "";
+  }
+
   function render() {
     var list = filtered();
     renderSummary(list);
+    $("detailLink").href = "activity-detail.html" + query();
 
     list.sort(function (x, y) { return state.sort === "desc" ? y.date - x.date : x.date - y.date; });
     var shown = list.slice(0, state.shown);
@@ -167,7 +127,7 @@
 
   tl.addEventListener("click", function (e) {
     var detail = e.target.closest("[data-detail]");
-    if (detail) { sole.toast("기록 상세(착화감 기록 드로어)는 아직 구현 전이에요"); return; }
+    if (detail) { openRecord(detail.dataset.detail, detail); return; }
     var line = e.target.closest(".tl-line");
     if (!line) return;
     var id = line.closest(".tl-item").dataset.id;
@@ -193,13 +153,9 @@
   var periodBtns = Array.prototype.slice.call(document.querySelectorAll(".period-options .side-option"));
   var selectPeriod = sole.radioGroup(periodBtns, "aria-checked", function (el) {
     var p = el.dataset.period;
-    if (p === "custom") {
-      sole.toast("‘직접 선택’ 달력은 Figma 시안이 없어 아직 연결 전이에요");
-      var prev = periodBtns.filter(function (b) { return b.dataset.period === state.period; })[0];
-      setTimeout(function () { selectPeriod(prev); prev.focus(); }, 0);
-      return;
-    }
+    if (p === "custom") { if (!applyingRange) openRange(el); return; }
     if (p === state.period) return;
+    customBtn.textContent = "직접 선택";
     state.period = p; state.shown = 5; render();
   });
 
@@ -212,9 +168,264 @@
     state.shoe = state.activity = state.env = "";
     state.shown = 5;
     state.period = "30";
+    customBtn.textContent = "직접 선택";
     selectPeriod(periodBtns[1]);
     render();
   });
+
+  /* ---------- 부가 01 착화감 기록 드로어 (Figma 504:44016) ---------- */
+  var BRAND = { "일상 운동화": "Nike", "러닝화": "ASICS", "슬립온": "UGG" };   // 나의 신발 화면의 대표 신발
+  var FEEL = [["fatigue", "피로감"], ["pressure", "압박감"], ["rub", "쓸림"], ["cushion", "체감 쿠션"]];
+  // Figma 시안 기록(12.08)의 값. 나머지 기록은 불편감 여부로 예시 값
+  var FIGMA_RECORD = { feel: { fatigue: 6, pressure: 4, rub: 2, cushion: 7 }, discomfort: true,
+                       parts: { ball: 7, heel: 4 }, ground: "포장도로 80% · 비포장 20%" };
+  var drawer = sole.modal($("recordDrawer"));
+  var rec = null, recActivity = null;
+
+  function hm(t, add) {
+    var p = t.split(":"), m = +p[0] * 60 + +p[1] + add;
+    var h = Math.floor(m / 60) % 24, mm = m % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+  function longDur(m) { var h = Math.floor(m / 60), mm = m % 60; return (h ? h + "시간 " : "") + (mm || !h ? mm + "분" : ""); }
+  var savedRecords = D.savedRecords;
+
+  function sliderRow(key, label, value, group) {
+    var id = group + "-" + key;
+    return '<div class="slider-row">' +
+      '<label class="slider-row__label" for="' + id + '">' + label + '</label>' +
+      '<div class="slider"><input type="range" id="' + id + '" data-key="' + key + '" min="0" max="10" step="1" value="' + value + '"></div>' +
+      '<output class="slider-row__value" for="' + id + '"></output></div>';
+  }
+  function wire(box) {
+    box.querySelectorAll('input[type="range"]').forEach(function (input) {
+      sole.slider(input, input.closest(".slider-row").querySelector("output"));
+      input.addEventListener("input", function () {
+        var bag = box.id === "partSliders" ? rec.parts : rec.feel;
+        bag[input.dataset.key] = +input.value;
+      });
+    });
+  }
+  function drawParts() {
+    var box = $("partSliders");
+    box.innerHTML = Object.keys(PART).filter(function (k) { return rec.parts[k] != null; })
+      .map(function (k) { return sliderRow(k, PART[k], rec.parts[k], "part"); }).join("");
+    wire(box);
+  }
+  function setDiscomfort(on) {
+    rec.discomfort = on;
+    $("discomfortToggle").setAttribute("aria-checked", String(on));
+    $("discomfortBox").hidden = !on;
+  }
+
+  var partBtns = Array.prototype.slice.call($("partOptions").querySelectorAll(".side-option"));
+  sole.toggleOptions(partBtns, function (b, on) {
+    if (on) rec.parts[b.dataset.part] = rec.parts[b.dataset.part] != null ? rec.parts[b.dataset.part] : 5;
+    else delete rec.parts[b.dataset.part];
+    drawParts();
+  });
+  $("discomfortToggle").addEventListener("click", function () { setDiscomfort(!rec.discomfort); });
+  sole.toggleOptions(Array.prototype.slice.call($("recFoot").querySelectorAll(".side-option")));
+  /* ---------- 21: 자동 수집 값 수정 ---------- */
+  var editEnvBtns = Array.prototype.slice.call($("editEnv").querySelectorAll(".side-option"));
+  var editEnv = "실외";
+  var pickEnv = sole.radioGroup(editEnvBtns, "aria-checked", function (el) { editEnv = el.dataset.value; });
+  function toMin(t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; }
+  function showEdit(on) {
+    $("recordEditBox").hidden = !on;
+    ["recordWhen", "recordWhat"].forEach(function (id) { $(id).hidden = on; });
+    $("recordEdit").hidden = on;
+    $("editError").hidden = true;
+  }
+  $("recordEdit").addEventListener("click", function () {
+    var a = recActivity;
+    $("editStart").value = a.time; $("editEnd").value = hm(a.time, a.min);
+    $("editType").value = a.type; $("editKm").value = a.km.toFixed(1);
+    pickEnv(editEnvBtns.filter(function (b) { return b.dataset.value === a.env; })[0] || editEnvBtns[0]);
+    showEdit(true);
+    $("editStart").focus();
+  });
+  $("editCancel").addEventListener("click", function () { showEdit(false); $("recordEdit").focus(); });
+  $("editApply").addEventListener("click", function () {
+    var s = $("editStart").value, e = $("editEnd").value, km = parseFloat($("editKm").value);
+    var min = s && e ? toMin(e) - toMin(s) : NaN;
+    var err = !s || !e ? "시작과 끝 시간을 넣어 주세요" : min <= 0 ? "끝 시간이 시작보다 늦어야 해요" : isNaN(km) || km < 0 ? "거리를 숫자로 넣어 주세요" : "";
+    if (err) { $("editError").textContent = err; $("editError").hidden = false; return; }
+    D.saveEdit(recActivity, { time: s, min: min, km: Math.round(km * 10) / 10, type: $("editType").value, env: editEnv });
+    showEdit(false);
+    openRecordText(recActivity);
+    render();
+    sole.toast("자동 수집 값을 고쳤어요 · 직접 고친 값으로 표시돼요");
+    $("recordEdit").focus();
+  });
+
+  function openRecordText(a) {
+    var kind = a.type === TYPE.stand ? "서 있기" : "걷기";
+    $("recordWhen").textContent = a.label.replace(/ (.)$/, " ($1)") + " " + a.time + " – " + hm(a.time, a.min) + " · " + kind + " · " + a.env;
+    $("recordWhat").textContent = a.shoe + " · " + BRAND[a.shoe] + " · " + longDur(a.min) + " · " + a.km.toFixed(1) + " km";
+    var edited = false;
+    try { edited = !!JSON.parse(localStorage.getItem("sole.activityEdits") || "{}")[a.id]; } catch (e) { /* 없음 */ }
+    $("recordEdit").previousElementSibling.textContent = edited ? "직접 수정" : "자동 수집";
+  }
+  function openRecord(id, from) {
+    var a = ACTIVITIES.filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    recActivity = a;
+    var saved = savedRecords()[id];
+    var base = id === "12.08" ? FIGMA_RECORD
+      : a.discomfort ? { feel: { fatigue: 5, pressure: 4, rub: 2, cushion: 7 }, discomfort: true, parts: { ball: 5 } }
+      : { feel: { fatigue: 3, pressure: 2, rub: 1, cushion: 8 }, discomfort: false, parts: {} };
+    var src = saved || base;
+    rec = { feel: Object.assign({}, src.feel), discomfort: src.discomfort, parts: Object.assign({}, src.parts) };
+
+    var hour = +a.time.split(":")[0];
+    $("recordSub").textContent = (hour < 11 ? "아침" : hour < 17 ? "낮" : "저녁") + " 활동 기록을 마무리해 주세요";
+    showEdit(false);
+    openRecordText(a);
+    $("recordGround").textContent = "지면 · " + (id === "12.08" ? FIGMA_RECORD.ground : a.surface);
+    $("recordGroundChip").textContent = a.env === "실외" ? "경로 기반 추정" : "장소 기반 추정";
+
+    $("feelSliders").innerHTML = FEEL.map(function (f) { return sliderRow(f[0], f[1], rec.feel[f[0]], "feel"); }).join("");
+    wire($("feelSliders"));
+    partBtns.forEach(function (b) {
+      var on = rec.parts[b.dataset.part] != null;
+      b.classList.toggle("is-selected", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    drawParts();
+    setDiscomfort(rec.discomfort);
+
+    var more = saved && saved.more || {};
+    $("recordForm").querySelector(".record-more").open = false;
+    $("recFirst").value = more.first != null ? more.first : (typeof a.first === "number" ? a.first : "");
+    $("recComfort").value = more.comfort || "";
+    $("recMemo").value = more.memo || "";
+    $("recFoot").querySelectorAll(".side-option").forEach(function (b) {
+      var on = (more.foot || []).indexOf(b.textContent) > -1;
+      b.classList.toggle("is-selected", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    drawer.open(from);
+  }
+
+  $("recordForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (rec.discomfort && !Object.keys(rec.parts).length) {
+      partBtns[0].focus();
+      sole.toast("불편했던 부위를 하나 이상 골라 주세요");
+      return;
+    }
+    var all = savedRecords();
+    all[recActivity.id] = {
+      feel: rec.feel, discomfort: rec.discomfort, parts: rec.discomfort ? rec.parts : {},
+      more: {
+        first: $("recFirst").value === "" ? null : +$("recFirst").value,
+        foot: Array.prototype.slice.call($("recFoot").querySelectorAll(".is-selected")).map(function (b) { return b.textContent; }),
+        comfort: $("recComfort").value.trim(), memo: $("recMemo").value.trim()
+      }
+    };
+    try { localStorage.setItem("sole.fitRecords", JSON.stringify(all)); } catch (err) { /* 저장 못 해도 흐름 유지 */ }
+    D.applySaved(recActivity, all[recActivity.id]);
+    render();                                                  // 타임라인 배지 · 메모 · 요약 · 인사이트 다시 계산
+    drawer.close("save");
+    sole.toast(recActivity.label.replace(/ (.)$/, " ($1)") + " 착화감 기록을 저장했어요");
+  });
+
+
+  /* ---------- 21: 기간 직접 선택 (범위 달력) ---------- */
+  var customBtn = periodBtns.filter(function (b) { return b.dataset.period === "custom"; })[0];
+  var applyingRange = false;
+  var rangeModal = sole.modal($("rangeModal"), { onClose: function (r) {
+    if (r !== "apply") {                                       // 취소 → 원래 기간 버튼으로
+      var prev = periodBtns.filter(function (b) { return b.dataset.period === state.period; })[0];
+      applyingRange = true; selectPeriod(prev); applyingRange = false;
+    }
+  } });
+  var FIRST = new Date(2026, 10, 1), LAST = TODAY;            // 11월 · 12월 (기록 11.10 – 12.08)
+  var rg = { month: new Date(2026, 11, 1), from: null, to: null };
+  var hasRecord = {};
+  ACTIVITIES.forEach(function (a) { hasRecord[D.ymd(a.date)] = true; });
+  function longMd(d) { return d ? (d.getMonth() + 1) + "월 " + d.getDate() + "일" : "—"; }
+  function drawRange() {
+    var y = rg.month.getFullYear(), m = rg.month.getMonth();
+    $("rangeMonth").textContent = y + "년 " + (m + 1) + "월";
+    $("rangePrev").disabled = rg.month <= FIRST;
+    $("rangeNext").disabled = m === LAST.getMonth() && y === LAST.getFullYear();
+    var grid = $("rangeGrid");
+    Array.prototype.slice.call(grid.querySelectorAll(".cal__week:not(:first-child)")).forEach(function (w) { w.remove(); });
+    var start = new Date(y, m, 1 - new Date(y, m, 1).getDay());
+    for (var w = 0; w < 6; w++) {
+      var row = document.createElement("div"); row.className = "cal__week"; row.setAttribute("role", "row");
+      for (var i = 0; i < 7; i++) {
+        var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + i), k = D.ymd(d);
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "cal__day"; b.setAttribute("role", "gridcell"); b.dataset.date = k;
+        if (d.getMonth() !== m) b.classList.add("is-out");
+        if (d > LAST) b.disabled = true;
+        if (+d === +TODAY) b.classList.add("is-today");
+        if (hasRecord[k]) b.classList.add("is-done");
+        var a = rg.from && +d === +rg.from, z = rg.to && +d === +rg.to;
+        if (a) b.classList.add("is-start");
+        if (z || (a && !rg.to)) b.classList.add("is-end");
+        if (rg.from && rg.to && d > rg.from && d < rg.to) b.classList.add("is-range");
+        b.setAttribute("aria-selected", String(!!(a || z)));
+        b.setAttribute("aria-label", (d.getMonth() + 1) + "월 " + d.getDate() + "일" + (hasRecord[k] ? " · 활동 기록 있음" : ""));
+        b.innerHTML = '<span class="cal__num">' + d.getDate() + '</span><span class="cal__mark" aria-hidden="true"></span>';
+        row.appendChild(b);
+      }
+      grid.appendChild(row);
+    }
+    $("rangeFrom").textContent = longMd(rg.from); $("rangeTo").textContent = longMd(rg.to);
+    $("rangeFromBox").classList.toggle("is-active", !rg.from || !!rg.to);
+    $("rangeToBox").classList.toggle("is-active", !!rg.from && !rg.to);
+    var n = rg.from && rg.to ? D.filter({ period: "custom", from: rg.from, to: rg.to }).length : 0;
+    $("rangeNote").textContent = rg.from && rg.to ? "이 기간 활동 " + n + "건" : "기록은 2026.11.10부터 있어요";
+    $("rangeApply").disabled = !(rg.from && rg.to);
+  }
+  $("rangeGrid").addEventListener("click", function (e) {
+    var b = e.target.closest(".cal__day"); if (!b || b.disabled) return;
+    var d = D.parseYmd(b.dataset.date);
+    if (!rg.from || rg.to) { rg.from = d; rg.to = null; }
+    else if (d < rg.from) { rg.to = rg.from; rg.from = d; }
+    else rg.to = d;
+    drawRange();
+    var again = $("rangeGrid").querySelector('[data-date="' + b.dataset.date + '"]'); if (again) again.focus();
+  });
+  $("rangePrev").addEventListener("click", function () { rg.month = new Date(rg.month.getFullYear(), rg.month.getMonth() - 1, 1); drawRange(); });
+  $("rangeNext").addEventListener("click", function () { rg.month = new Date(rg.month.getFullYear(), rg.month.getMonth() + 1, 1); drawRange(); });
+  $("rangeApply").addEventListener("click", function () {
+    state.period = "custom"; state.from = rg.from; state.to = rg.to; state.shown = 5;
+    customBtn.textContent = md(rg.from) + " – " + md(rg.to);
+    rangeModal.close("apply");
+    render();
+  });
+  function openRange(from) {
+    rg.from = state.period === "custom" ? state.from : null;
+    rg.to = state.period === "custom" ? state.to : null;
+    rg.month = new Date((rg.to || TODAY).getFullYear(), (rg.to || TODAY).getMonth(), 1);
+    drawRange();
+    rangeModal.open(from);
+  }
+
+  // 06에서 ‘활동 기록으로 돌아가기’로 오면 그 조건 그대로
+  (function fromQuery() {
+    var q = new URLSearchParams(location.search);
+    var period = q.get("period");
+    if (period && ["7", "30", "all"].indexOf(period) > -1) {
+      state.period = period;
+      selectPeriod(periodBtns.filter(function (b) { return b.dataset.period === period; })[0]);
+    }
+    var f = D.parseYmd(q.get("from")), t = D.parseYmd(q.get("to"));
+    if (period === "custom" && f && t) {
+      state.period = "custom"; state.from = f; state.to = t;
+      applyingRange = true; selectPeriod(customBtn); applyingRange = false;
+      customBtn.textContent = md(f) + " – " + md(t);
+    }
+    [["fShoe", "shoe"], ["fActivity", "activity"], ["fEnv", "env"]].forEach(function (f) {
+      var v = q.get(f[1]), sel = $(f[0]);
+      if (v && Array.prototype.some.call(sel.options, function (o) { return o.value === v; })) { sel.value = v; state[f[1]] = v; }
+    });
+  })();
 
   render();
 })();

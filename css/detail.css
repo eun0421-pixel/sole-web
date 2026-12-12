@@ -1,0 +1,109 @@
+/* =========================================================
+   sole — 부가 06 활동별 착화감 상세 분석
+   기준: Figma 최종 프레임 504:44261 (1440 × 1024, 사이드바 열림) · 내용 504:44275
+   ≥1280: Figma 배치 그대로 (가로는 비율로 늘어남) / 그 아래는 제안 배치
+   ========================================================= */
+
+.detail-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.detail-head h1 { white-space: nowrap; }
+.detail-head .button-secondary { flex: none; display: inline-flex; align-items: center; }
+.detail-content { margin-top: var(--space-8); display: flex; flex-direction: column; gap: var(--layout-gutter); }   /* y 182 */
+.detail-divider { width: 100%; height: 1px; margin: 0; border: 0; background: var(--color-chart-grid-default); flex: none; }
+
+/* ---------- 조회 조건 (흰 카드 · 20/24 · gap 16) ---------- */
+.detail-query { gap: var(--space-4); padding: var(--space-5) var(--space-6); }
+.detail-query__row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.detail-query__title { font: 600 14px/17px var(--font-ui); white-space: nowrap; }
+.detail-query__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.detail-query__count { margin-left: auto; flex: none; font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
+
+.detail-stats { display: flex; gap: var(--space-10); margin: 0; }            /* Stat Large · gap 40 */
+.detail-stats dt { font: 400 14px/17px var(--font-ui); color: var(--color-text-tertiary-default); }
+.detail-stats dd { margin: 0; }
+.detail-stats .stat--emph dt { font-weight: 600; color: var(--color-text-primary-default); }
+.detail-stats .stat--emph dd { color: var(--color-text-accent-default); }
+
+/* ---------- 두 번째 줄: 발생률 659 | 걸린 시간 467 (높이 328) ---------- */
+.detail-row { display: grid; grid-template-columns: 659fr 467fr; gap: var(--layout-gutter); }
+.detail-rate, .detail-time { padding: var(--space-4); min-height: 328px; justify-content: space-between; }
+.detail-rate .card-header p, .detail-time .card-header p { white-space: normal; }
+
+.rate-list { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.rate { display: flex; align-items: center; gap: var(--space-4); }
+.rate__name  { flex: 0 0 168px; font: 600 16px/19px var(--font-ui); white-space: nowrap; }
+.rate__track { flex: 1 1 264px; min-width: 80px; height: 8px; border-radius: var(--radius-full); background: var(--color-chart-grid-default); overflow: hidden; }
+.rate__fill  { display: block; height: 100%; width: calc(var(--v) * 100%); border-radius: inherit; background: var(--color-chart-line-strong); }
+.rate.is-top .rate__fill { background: var(--color-chart-highlight-default); }
+.rate__pct   { flex: 0 0 88px; text-align: right; font: 400 24px/30px var(--font-numeric); white-space: nowrap; }
+.rate.is-top .rate__pct { color: var(--color-text-accent-default); }
+.rate__count { flex: 0 0 58.667px; text-align: right; font: 400 16px/20px var(--font-numeric); color: var(--color-text-tertiary-default); white-space: nowrap; }
+
+.detail-time__value { display: flex; align-items: baseline; gap: var(--space-1); }
+.detail-time__unit  { font: 600 16px/19px var(--font-ui); }
+.detail-time__note  { margin-left: var(--space-3); font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); }
+.time-chart { margin: auto 0 0; }
+.time-chart svg { display: block; width: 100%; max-width: 435px; height: auto; overflow: visible; }
+.time-chart__grid line { stroke: var(--color-chart-grid-default); stroke-width: 1; }
+.time-chart__ylab text { font: 400 10px var(--font-ui); fill: var(--color-text-tertiary-default); text-anchor: end; }
+.time-chart__xlab text { font: 400 10px var(--font-ui); fill: var(--color-text-tertiary-default); }
+.time-chart__avg { stroke: var(--color-chart-line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.time-chart__avg-label { font: 400 12px var(--font-ui); fill: var(--color-text-secondary-default); }
+.time-chart__line { fill: none; stroke: var(--color-chart-line-strong); stroke-width: 2; stroke-linejoin: round; }
+.time-chart__dots circle { fill: var(--color-chart-line-strong); stroke: var(--color-chart-point-outline); stroke-width: 2; }
+.time-chart__val text { font: 400 12px var(--font-ui); fill: var(--color-brown-900); }
+
+/* ---------- 부위별 불편감 (흰 카드 · 20/24 · gap 16) ---------- */
+.detail-parts { gap: var(--space-4); padding: var(--space-5) var(--space-6); }
+.detail-parts .card-header p { white-space: normal; }
+.part-list { display: flex; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.part { display: flex; flex-direction: column; gap: var(--space-2); flex: 1 1 0; min-width: 0; }
+.part__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.part__name { font: 600 14px/17px var(--font-ui); white-space: nowrap; }
+.part__pct  { font: 400 12px/15px var(--font-numeric); }
+.part__track { display: block; height: 8px; border-radius: 4px; background: var(--color-chart-grid-default); overflow: hidden; }
+.part__track > span { display: block; height: 100%; width: calc(var(--v) * 100%); border-radius: inherit; background: var(--color-chart-highlight-default); }
+.part__count { font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
+
+.part-extra { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-10); }
+.part-extra__col { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.part-extra__title { display: flex; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-1); font: 600 14px/17px var(--font-ui); white-space: nowrap; }
+.part-extra__title span { font: 400 12px/15px var(--font-ui); color: var(--color-text-tertiary-default); }
+.pair-list, .level-list { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.pair-list li { display: flex; justify-content: space-between; gap: var(--space-2); font: 400 14px/17px var(--font-ui); }
+.pair-list strong { font-weight: 600; color: var(--color-text-secondary-default); white-space: nowrap; }
+.level-list li { display: flex; align-items: center; gap: var(--space-3); }
+.level__name { flex: 0 0 56px; font: 400 14px/17px var(--font-ui); }
+.level-list .part__track { flex: 1 1 auto; }
+.level__num { flex: 0 0 24px; text-align: right; font: 400 12px/17px var(--font-numeric); }
+.part-extra__summary { font: 400 14px/20px var(--font-ui); color: var(--color-text-secondary-default); }
+
+/* ---------- 반응형 (Figma 시안 없음 → 제안) ---------- */
+@media (max-width: 1279px) {
+  .detail-row { grid-template-columns: 1fr; }
+  .detail-rate, .detail-time { min-height: 0; gap: var(--space-6); }
+}
+@media (max-width: 1023px) {
+  .detail-head { flex-wrap: wrap; }
+  .part-list { flex-wrap: wrap; row-gap: var(--space-4); }
+  .part { flex: 1 1 140px; }
+  .part-extra { grid-template-columns: 1fr; gap: var(--space-6); }
+  .detail-stats { flex-wrap: wrap; row-gap: var(--space-4); }
+}
+@media (max-width: 767px) {
+  .detail-head h1 { white-space: normal; font-size: 34px; line-height: 42px; }
+  .detail-content { margin-top: var(--space-6); }
+  .detail-query { padding: var(--space-4); }
+  .detail-query__row { flex-wrap: wrap; }
+  .detail-query__count { margin-left: 0; flex-basis: 100%; }
+  .detail-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .detail-stats .stat { white-space: normal; }
+  .rate { flex-wrap: wrap; row-gap: var(--space-2); }
+  .rate__name { flex: 1 1 100%; }
+  .rate__pct { flex-basis: auto; font-size: 20px; }
+  .detail-parts { padding: var(--space-4); }
+}
+
+/* ---------- 조건에 맞는 기록 없음 · 부위 카드 예시 표시 ---------- */
+.detail-empty { padding: var(--space-6) 0; font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); text-align: center; }
+.detail-parts__title-row { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.detail-parts__title-row .meta-chip[hidden] { display: none; }

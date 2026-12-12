@@ -1,0 +1,62 @@
+/* =========================================================
+   나의 신발 — 점검 달력 (Figma 시안 없음 → 제안안)
+   틀은 overlay.css 모달. 크기 · 색은 토큰만, 점 표시는 Option 알약의 주황 점 · 차트 진한 청록을 씀
+   ========================================================= */
+.modal--sm { width: min(560px, calc(100vw - 32px)); }
+.cal { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.cal__body { flex-direction: column; align-items: stretch; gap: var(--space-4); }
+
+/* ---------- 달 넘기기 ---------- */
+.cal__nav { display: flex; align-items: center; gap: var(--space-3); }
+.cal__month { min-width: 120px; text-align: center; font: 700 16px/19px var(--font-ui); white-space: nowrap; }
+.cal__today { margin-left: auto; }
+
+/* ---------- 날짜 칸 (7 × 6) ---------- */
+.cal__grid { display: flex; flex-direction: column; gap: var(--space-1); }
+.cal__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); }
+.cal__wd { padding: var(--space-1) 0; text-align: center; font: 400 12px/14px var(--font-ui); color: var(--color-text-tertiary-default); }
+
+.cal__day {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  height: 48px; border-radius: var(--radius-md);
+  font: 400 14px/17px var(--font-numeric); color: var(--color-text-primary-default);
+  transition: background-color .2s ease-out;
+}
+.cal__day:hover { background: var(--color-background-page-default); }             /* hover: 제안값 */
+.cal__day.is-out { color: var(--color-text-tertiary-default); }
+.cal__day[aria-selected="true"] { background: var(--color-surface-control-subtle); }
+.cal__day:focus-visible { outline: 2px solid var(--color-border-control-selected); outline-offset: -2px; }
+
+.cal__num {                                                    /* 숫자 동그라미 28 */
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid transparent;
+}
+.cal__day.is-today .cal__num { border-color: var(--color-text-primary-default); }
+.cal__day.is-plan  .cal__num { border: 1px dashed var(--color-text-accent-default); }
+.cal__day.is-next  .cal__num { border-color: var(--color-text-accent-default); background: var(--color-text-accent-default); color: var(--color-surface-card-default); }
+.cal__mark { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+.cal__day.is-done .cal__mark { background: var(--color-chart-line-strong); }
+
+/* ---------- 설명 ---------- */
+.cal__legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
+.cal__legend li { display: flex; align-items: center; gap: var(--space-2); font: 400 12px/14px var(--font-ui); color: var(--color-text-secondary-default); }
+.cal__key { width: 12px; height: 12px; border-radius: 50%; border: 1px solid transparent; }
+.cal__key--done  { width: 8px; height: 8px; background: var(--color-chart-line-strong); }
+.cal__key--next  { background: var(--color-text-accent-default); }
+.cal__key--plan  { border: 1px dashed var(--color-text-accent-default); }
+.cal__key--today { border-color: var(--color-text-primary-default); }
+
+/* ---------- 고른 날 ---------- */
+.cal__detail { gap: var(--space-2); }
+.cal__detail p:not(.panel__title) { font-size: 14px; line-height: 20px; }
+.cal__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cal__actions:empty { display: none; }
+.cal__link { color: var(--color-text-secondary-default); text-decoration: underline; text-underline-offset: 2px; }
+.cal__link:hover { color: var(--color-text-primary-default); }
+
+@media (max-width: 767px) {
+  .cal__day { height: 40px; }
+  .cal__month { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cal__day { transition: none; } }

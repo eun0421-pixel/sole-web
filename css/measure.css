@@ -1,0 +1,72 @@
+/* 발 프로필 — 부가 05 발 다시 측정하기 (Figma 05-1 504:44798 · 05-2 504:45244) — 틀은 overlay.css .modal */
+.measure__step[hidden] { display: none; }
+
+/* ---------- 1단계: 발 사진 등록 ---------- */
+.measure__photos { display: flex; flex-direction: column; gap: var(--space-4); flex: none; }
+.measure__cards { display: flex; gap: var(--space-4); }
+.measure-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.measure-card__title { display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+.measure-card__title strong { font: 600 14px/17px var(--font-ui); }
+.measure-card__title span { font: 400 12px/14px var(--font-ui); color: var(--color-text-tertiary-default); }
+
+.measure-photo {                                               /* 사진 칸: r10 · 넘치는 부분 자름 */
+  position: relative; overflow: hidden; flex: none;
+  border-radius: var(--radius-md); background: var(--color-background-page-default);
+}
+.measure-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.measure-photo--top  { width: 252px; aspect-ratio: 252 / 280; }
+/* 윗면 사진: Figma 는 cover 가 아니라 가로 104.4% · 세로 100% 로 늘림 (05-1 left −2.22% · 05-2 left −2.15%) */
+.measure-photo--top > img, .measure-photo--top2 > img { position: absolute; top: 0; height: 100%; max-width: none; object-fit: fill; }
+.measure-photo--top  > img { left: -2.22%; width: 104.44%; }
+.measure-photo--side { width: 330px; aspect-ratio: 330 / 280; }
+
+.measure__guide {                                              /* 촬영 가이드: padding 20 · 묶음 사이 40 */
+  flex: 1 1 0; min-width: 0; align-self: flex-start; min-height: 371px;
+  gap: var(--space-10); padding: var(--space-5);
+}
+.measure__guide-group { display: flex; flex-direction: column; gap: 6px; }
+.measure__guide-group .panel__title { margin-bottom: var(--space-1); }
+
+/* ---------- 2단계: 측정 위치 확인 ---------- */
+.measure__lines { display: flex; gap: var(--space-4); flex: none; align-self: flex-start; }
+.measure-photo--top2  { width: 228px; aspect-ratio: 228 / 253; }
+.measure-photo--top2 > img { left: -2.15%; width: 104.31%; }
+.measure-photo--side2 { width: 377px; aspect-ratio: 377 / 253; }
+
+.measure-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.measure-lines line { stroke: var(--color-text-accent-default); stroke-width: 2; }
+.measure-lines .handle { pointer-events: none; }
+.measure-lines .handle-hit { fill: transparent; cursor: grab; touch-action: none; }
+.measure-lines .handle-hit:active { cursor: grabbing; }
+.measure-lines .handle-hit:focus { outline: none; }
+.measure-lines .handle-hit:focus-visible,
+.measure-lines .handle-hit.is-dragging { fill: color-mix(in srgb, var(--color-text-accent-default) 20%, transparent); }   /* 포커스 · 끄는 중: 주황 20% 원 (제안값) */
+.measure-label {                                               /* 흰 알약 · r10 · 4/8 · 12 주황 */
+  position: absolute; padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md); background: var(--color-surface-card-default);
+  font: 400 12px/14px var(--font-ui); color: var(--color-text-accent-default); white-space: nowrap;
+  pointer-events: none;
+}
+
+.measure__values { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); flex: 1 1 0; min-width: 0; }
+.measure__values-title { font: 700 16px/19px var(--font-ui); }
+.measure__rows { display: flex; flex-direction: column; gap: var(--space-4); align-self: stretch; margin: 0; }
+.measure__row { display: flex; align-items: center; gap: var(--space-2); }
+.measure__row dt { flex: 1 1 auto; font: 400 14px/17px var(--font-ui); color: var(--color-text-secondary-default); white-space: nowrap; }
+.measure__row dd { margin: 0; }
+.measure__value { width: 56px; text-align: right; font: 600 14px/17px var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.measure__delta { width: 48px; text-align: right; font: 400 12px/14px var(--font-ui); color: var(--color-text-tertiary-default); white-space: nowrap; }
+.measure__values .panel { align-self: stretch; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1000px) {
+  .measure__guide { align-self: stretch; min-height: 0; }
+}
+@media (max-width: 767px) {
+  .measure__cards, .measure__lines { flex-direction: column; align-self: stretch; }
+  .measure-photo--top, .measure-photo--side, .measure-photo--top2, .measure-photo--side2 { width: 100%; max-width: 377px; }
+}
+
+/* 새로 올린 사진인데 측정선을 아직 안 맞춤 (제안: 주황 테두리 · 안내 글자 주황) */
+.measure-photo.is-unchecked { outline: 2px solid var(--color-text-accent-default); outline-offset: -2px; }
+.measure__values .panel.is-warning p { color: var(--color-text-accent-default); }
