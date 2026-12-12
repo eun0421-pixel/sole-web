@@ -358,7 +358,8 @@ strong { font-weight: 600; }
              padding: var(--space-1) var(--space-2); border-radius: var(--radius-full); white-space: nowrap; pointer-events: none;
              background: var(--color-surface-card-default); color: var(--color-text-primary-default); box-shadow: 0 1px 2px rgb(48 51 54 / 10%);
              transition: left .25s ease-out, top .25s ease-out; }
-.chart-hourly { cursor: pointer; touch-action: pan-y; border-radius: var(--radius-sm); }
+.chart-hourly { cursor: pointer; touch-action: pan-y; border-radius: var(--radius-sm); user-select: none; -webkit-user-select: none; }
+.chart-hourly > * { pointer-events: none; -webkit-user-drag: none; }   /* 그림 끌기 · 선택이 누르기를 가로채지 않게 (21-4) */
 .chart-hourly:focus-visible { outline: 2px solid var(--color-border-control-selected); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .ch-marker, .ch-point, .ch-band, .ch-tip { transition: none; } }
 .ch-x { position: absolute; top: 92.67%; transform: translateX(-50%); white-space: nowrap; color: var(--color-text-primary-default); }

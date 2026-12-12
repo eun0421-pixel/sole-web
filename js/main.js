@@ -96,9 +96,15 @@
     return best;
   }
   var dragging = false;
-  hourChart.addEventListener("pointerdown", function (e) { dragging = true; setHour(hourFromPointer(e)); });
+  hourChart.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    try { hourChart.setPointerCapture(e.pointerId); } catch (err) {}   // 그래프 밖으로 끌어도 계속 따라감
+    setHour(hourFromPointer(e));
+  });
+  hourChart.addEventListener("click", function (e) { var h = hourFromPointer(e); if (h !== hourNow) setHour(h); });   // 포인터 이벤트가 없는 환경 대비
   hourChart.addEventListener("pointermove", function (e) { if (dragging || e.pointerType === "mouse") { var h = hourFromPointer(e); if (h !== hourNow) setHour(h); } });
   window.addEventListener("pointerup", function () { dragging = false; });
+  window.addEventListener("pointercancel", function () { dragging = false; });
   hourChart.addEventListener("keydown", function (e) {
     var k = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
     if (k) { e.preventDefault(); setHour(hourNow + k); }
