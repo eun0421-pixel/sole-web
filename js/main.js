@@ -37,8 +37,73 @@
   /* ---------- 활동 타임라인 칩 ---------- */
   var chips = Array.prototype.slice.call(document.querySelectorAll(".activity-timeline .chip"));
   var desc = document.getElementById("activityDesc");
-  window.sole.radioGroup(chips, "aria-checked", function (chip) {
+  var selectChip = window.sole.radioGroup(chips, "aria-checked", function (chip) {
     desc.innerHTML = ACTIVITIES[chip.dataset.activity];
+    if (!syncing) setHour(ACT_HOUR[chip.dataset.activity], true);   // 칩을 고르면 그 활동 시간으로 표시 지점 이동
+  });
+
+  /* ---------- 시간대별 착화감 변화 · 시간 고르기 (21-3) ----------
+     그래프를 누르거나(끌기 가능) 좌우 화살표 → 가장 가까운 정시로 표시 지점 이동,
+     그 시간의 피로감 · 활동을 보여 주고 활동 칩도 함께 바뀜.
+     값: Figma 선(2시간 간격)에서 읽은 값 — 14시 5.8은 Figma 그대로, 홀수 시는 앞뒤 사이 값.
+     활동 시간대: Figma에 없어 넣은 예시(제안) — 칩 문구 순서(출근 이동 → 실내 → 오래 서 있기 → 퇴근 걷기)에 맞춤 */
+  var HOUR_VALS = { 8: 1.4, 10: 2.2, 12: 3.1, 14: 5.8, 16: 7.5, 18: 6.5 };
+  var HOUR_Y = { 8: 111.6, 10: 97.6, 12: 79.6, 14: 31.6, 16: 1.6, 18: 19.6 };   // Figma 선 좌표 (위 28.4 더함)
+  var SCHEDULE = [
+    { from: 8,  to: 9,  act: "move",   name: "이동" },
+    { from: 9,  to: 12, act: "indoor", name: "실내 활동" },
+    { from: 12, to: 16, act: "stand",  name: "오래 서있기" },
+    { from: 16, to: 18, act: "walk",   name: "걷기" }
+  ];
+  var ACT_HOUR = { move: 8, indoor: 10, stand: 14, walk: 17 };
+  var hourChart = document.getElementById("hourChart");
+  var syncing = false, hourNow = 14;
+  function lerpHour(table, h) {
+    if (table[h] != null) return table[h];
+    return (table[h - 1] + table[h + 1]) / 2;
+  }
+  function hx(h) { return 3.81 + ((h - 8) / 2 * 63.8 + 0.32) / 319.714 * 92.4; }   // % (Figma 선 x)
+  function slotOf(h) {
+    for (var i = 0; i < SCHEDULE.length; i++) if (h > SCHEDULE[i].from && h <= SCHEDULE[i].to) return SCHEDULE[i];
+    return SCHEDULE[0];   // 8시 = 이동 시작 (정시 값은 그 앞 시간대 활동의 결과로 봄 — 16시 = 오래 서있기 끝)
+  }
+  function setHour(h, fromChip) {
+    h = Math.max(8, Math.min(18, h));
+    hourNow = h;
+    var v = lerpHour(HOUR_VALS, h), x = hx(h), y = (28.4 + lerpHour(HOUR_Y, h)) / 191 * 100;
+    var slot = slotOf(h), hh = (h < 10 ? "0" : "") + h;
+    document.getElementById("hourMarker").style.left = "calc(" + x.toFixed(2) + "% - .75px)";
+    ["hourPoint", "hourTip"].forEach(function (id) {
+      var el = document.getElementById(id); el.style.left = x.toFixed(2) + "%"; el.style.top = y.toFixed(2) + "%";
+    });
+    var band = document.getElementById("hourBand");
+    band.style.left = hx(slot.from).toFixed(2) + "%";
+    band.style.width = (hx(slot.to) - hx(slot.from)).toFixed(2) + "%";
+    document.getElementById("hourTip").textContent = h + "시 · " + slot.name;
+    document.getElementById("hourLabel").textContent = hh + ":00 체감 피로감";
+    document.getElementById("hourScore").textContent = v.toFixed(1);
+    hourChart.setAttribute("aria-valuenow", h);
+    hourChart.setAttribute("aria-valuetext", h + "시 · " + slot.name + " · 피로감 " + v.toFixed(1));
+    if (!fromChip) {
+      var chip = chips.filter(function (c) { return c.dataset.activity === slot.act; })[0];
+      if (chip && chip.getAttribute("aria-checked") !== "true") { syncing = true; selectChip(chip); syncing = false; }
+    }
+  }
+  function hourFromPointer(e) {
+    var r = hourChart.getBoundingClientRect(), pct = (e.clientX - r.left) / r.width * 100;
+    var best = 8, d = 1e9;
+    for (var h = 8; h <= 18; h++) { var dd = Math.abs(hx(h) - pct); if (dd < d) { d = dd; best = h; } }
+    return best;
+  }
+  var dragging = false;
+  hourChart.addEventListener("pointerdown", function (e) { dragging = true; setHour(hourFromPointer(e)); });
+  hourChart.addEventListener("pointermove", function (e) { if (dragging || e.pointerType === "mouse") { var h = hourFromPointer(e); if (h !== hourNow) setHour(h); } });
+  window.addEventListener("pointerup", function () { dragging = false; });
+  hourChart.addEventListener("keydown", function (e) {
+    var k = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+    if (k) { e.preventDefault(); setHour(hourNow + k); }
+    else if (e.key === "Home") { e.preventDefault(); setHour(8); }
+    else if (e.key === "End") { e.preventDefault(); setHour(18); }
   });
 
   /* ---------- 최근 7일 착화감 변화 · 기간 드롭다운 ----------
@@ -100,4 +165,5 @@
   document.getElementById("dateNext").addEventListener("click", function () { moveDate(1); });
   renderDate();
   renderWeek(0);
+  setHour(14, true);
 })();

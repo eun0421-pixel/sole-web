@@ -347,8 +347,20 @@ strong { font-weight: 600; }
 .ch-grid   { left: 3.9%; width: 92.2%; height: 1px; margin-top: -.5px; opacity: .24; }   /* chart/guide α0.24 */
 .ch-area   { left: 3.9%; top: 15.71%; width: 92.2%; height: 70.68%; }
 .ch-line   { left: 3.81%; top: 14.87%; width: 92.4%; height: 59.19%; }
-.ch-marker { left: 58.74%; top: 0; width: 1.5px; height: 86.39%; }
-.ch-point  { left: 56.94%; top: 28.27%; width: 4.18%; height: 7.33%; }
+/* 표시 지점 — 처음 14시. js/main.js가 시간에 따라 left · top을 바꿈 (21-3)
+   점은 그래프 폭이 늘어도 찌그러지지 않게 14 × 14 고정 + 가운데 맞춤 */
+.ch-marker { left: calc(59.22% - .75px); top: 0; width: 1.5px; height: 86.39%; transition: left .25s ease-out; }
+.ch-point  { left: 59.22%; top: 31.41%; width: 14px; height: 14px; transform: translate(-50%, -50%); transition: left .25s ease-out, top .25s ease-out; }
+.ch-band   { position: absolute; top: 0; height: 86.39%; left: 40.89%; width: 36.62%;      /* 지금 활동 시간대 */
+             background: var(--color-surface-chip-glass); opacity: .5; border-radius: var(--radius-sm);
+             transition: left .25s ease-out, width .25s ease-out; pointer-events: none; }
+.ch-tip    { position: absolute; left: 59.22%; top: 31.41%; transform: translate(-50%, calc(-100% - 12px));
+             padding: var(--space-1) var(--space-2); border-radius: var(--radius-full); white-space: nowrap; pointer-events: none;
+             background: var(--color-surface-card-default); color: var(--color-text-primary-default); box-shadow: 0 1px 2px rgb(48 51 54 / 10%);
+             transition: left .25s ease-out, top .25s ease-out; }
+.chart-hourly { cursor: pointer; touch-action: pan-y; border-radius: var(--radius-sm); }
+.chart-hourly:focus-visible { outline: 2px solid var(--color-border-control-selected); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .ch-marker, .ch-point, .ch-band, .ch-tip { transition: none; } }
 .ch-x { position: absolute; top: 92.67%; transform: translateX(-50%); white-space: nowrap; color: var(--color-text-primary-default); }
 
 .activity-timeline { display: flex; flex-direction: column; gap: var(--space-4); }

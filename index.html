@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/tokens.css?v=21-3">
+  <link rel="stylesheet" href="css/main.css?v=21-3">
 </head>
 <!-- Figma: 장채은 › 최종 프레임 › 메인 · 오늘의 활동 B안 (열림 504:39701 / 닫힘 504:39890) -->
 <body>
@@ -139,18 +139,20 @@
               <div class="card-hourly__main">
                 <header class="card-header">
                   <h2 class="t-heading-md">시간대별 착화감 변화</h2>
-                  <p class="t-body-md">14:00 체감 피로감</p>
+                  <p class="t-body-md" id="hourLabel">14:00 체감 피로감</p>
                 </header>
-                <p class="score-row"><span class="t-num-hero">5.8</span><span class="t-num-md">/ 10</span></p>
-                <div class="chart chart-hourly" role="img" aria-label="08시부터 18시까지 피로감이 오르며 14시 5.8, 16시에 가장 높음">
+                <p class="score-row"><span class="t-num-hero" id="hourScore">5.8</span><span class="t-num-md">/ 10</span></p>
+                <div class="chart chart-hourly" id="hourChart" tabindex="0" role="slider" aria-label="시간대별 피로감 — 좌우 화살표로 시간 이동" aria-valuemin="8" aria-valuemax="18" aria-valuenow="14" aria-valuetext="14시 · 오래 서있기 · 피로감 5.8">
+                  <span class="ch-band" id="hourBand" aria-hidden="true"></span>
                   <img class="ch-grid" style="top:5.24%" src="assets/chart/hourly-grid.svg" alt="">
                   <img class="ch-grid" style="top:32.46%" src="assets/chart/hourly-grid.svg" alt="">
                   <img class="ch-grid" style="top:59.16%" src="assets/chart/hourly-grid.svg" alt="">
                   <img class="ch-grid" style="top:86.39%" src="assets/chart/hourly-grid.svg" alt="">
                   <img class="ch-area" src="assets/chart/hourly-area.svg" alt="">
                   <img class="ch-line" src="assets/chart/hourly-line.svg" alt="">
-                  <img class="ch-marker" src="assets/chart/hourly-marker-line.svg" alt="">
-                  <img class="ch-point" src="assets/chart/hourly-point.svg" alt="">
+                  <img class="ch-marker" id="hourMarker" src="assets/chart/hourly-marker-line.svg" alt="">
+                  <img class="ch-point" id="hourPoint" src="assets/chart/hourly-point.svg" alt="">
+                  <span class="ch-tip t-caption-lg" id="hourTip" aria-hidden="true">14시 · 오래 서있기</span>
                   <span class="ch-x t-caption-lg" style="left:3.62%">08시</span>
                   <span class="ch-x t-caption-lg" style="left:22.23%">10시</span>
                   <span class="ch-x t-caption-lg" style="left:40.85%">12시</span>
@@ -257,7 +259,7 @@
                 <span class="c7-y t-caption-md" style="top:41.14%">5</span>
                 <span class="c7-y t-caption-md" style="top:61.71%">2.5</span>
                 <span class="c7-y t-caption-md" style="top:82.29%">0</span>
-                <svg class="c7-lines" id="weekLines" viewBox="0 0 623 175" aria-hidden="true"></svg>
+                <svg class="c7-lines" id="weekLines" viewBox="0 0 623 175" aria-hidden="true"><polyline fill="none" stroke="var(--color-chart-metric-friction)" stroke-width="2.3" points="38.5,135.6 133.2,124.1 227.8,128.4 322.5,116.9 417.2,124.1 511.8,121.2 606.5,119.8"/><circle cx="38.5" cy="135.6" r="4" fill="var(--color-chart-metric-friction)" stroke="var(--color-neutral-200)"/><circle cx="133.2" cy="124.1" r="4" fill="var(--color-chart-metric-friction)" stroke="var(--color-neutral-200)"/><circle cx="227.8" cy="128.4" r="4" fill="var(--color-chart-metric-friction)" stroke="var(--color-neutral-200)"/><circle cx="322.5" cy="116.9" r="4" fill="var(--color-chart-metric-friction)" stroke="var(--color-neutral-200)"/><circle cx="417.2" cy="124.1" r="4" fill="var(--color-chart-metric-friction)" stroke="var(--color-neutral-200)"/><circle cx="511.8" cy="121.2" r="4" fill="var(--color-chart-metric-friction)" stroke="var(--color-neutral-200)"/><circle cx="606.5" cy="119.8" r="4" fill="var(--color-chart-metric-friction)" stroke="var(--color-neutral-200)"/><polyline fill="none" stroke="var(--color-chart-metric-pressure)" stroke-width="2.3" points="38.5,116.9 133.2,103.9 227.8,112.6 322.5,95.3 417.2,105.4 511.8,96.7 606.5,89.5"/><circle cx="38.5" cy="116.9" r="4" fill="var(--color-chart-metric-pressure)" stroke="var(--color-neutral-200)"/><circle cx="133.2" cy="103.9" r="4" fill="var(--color-chart-metric-pressure)" stroke="var(--color-neutral-200)"/><circle cx="227.8" cy="112.6" r="4" fill="var(--color-chart-metric-pressure)" stroke="var(--color-neutral-200)"/><circle cx="322.5" cy="95.3" r="4" fill="var(--color-chart-metric-pressure)" stroke="var(--color-neutral-200)"/><circle cx="417.2" cy="105.4" r="4" fill="var(--color-chart-metric-pressure)" stroke="var(--color-neutral-200)"/><circle cx="511.8" cy="96.7" r="4" fill="var(--color-chart-metric-pressure)" stroke="var(--color-neutral-200)"/><circle cx="606.5" cy="89.5" r="4" fill="var(--color-chart-metric-pressure)" stroke="var(--color-neutral-200)"/><polyline fill="none" stroke="var(--color-chart-metric-fatigue)" stroke-width="2.3" points="38.5,103.9 133.2,91.0 227.8,109.7 322.5,76.6 417.2,80.9 511.8,83.8 606.5,66.5"/><circle cx="38.5" cy="103.9" r="4" fill="var(--color-chart-metric-fatigue)" stroke="var(--color-neutral-200)"/><circle cx="133.2" cy="91.0" r="4" fill="var(--color-chart-metric-fatigue)" stroke="var(--color-neutral-200)"/><circle cx="227.8" cy="109.7" r="4" fill="var(--color-chart-metric-fatigue)" stroke="var(--color-neutral-200)"/><circle cx="322.5" cy="76.6" r="4" fill="var(--color-chart-metric-fatigue)" stroke="var(--color-neutral-200)"/><circle cx="417.2" cy="80.9" r="4" fill="var(--color-chart-metric-fatigue)" stroke="var(--color-neutral-200)"/><circle cx="511.8" cy="83.8" r="4" fill="var(--color-chart-metric-fatigue)" stroke="var(--color-neutral-200)"/><circle cx="606.5" cy="66.5" r="4" fill="var(--color-chart-metric-fatigue)" stroke="var(--color-neutral-200)"/></svg>
                 <span class="c7-x t-caption-lg" style="left:6.18%">11.29</span>
                 <span class="c7-x t-caption-lg" style="left:21.27%">11.30</span>
                 <span class="c7-x t-caption-lg" style="left:36.52%">12.01</span>
@@ -274,7 +276,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="js/common.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/common.js?v=21-3"></script>
+  <script src="js/main.js?v=21-3"></script>
 </body>
 </html>
