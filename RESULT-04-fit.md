@@ -108,3 +108,4 @@
 | 20 (`RESULT-20-foot-stage-focus.md`) | 발 그림을 전체(`fit-foot-full.png` 1774 × 887)로 바꾸고 보기 창 안에서 옮김 — 아치(새 관찰 방향) 가운데 · 발볼 발끝 · 발 전체 가로 스크롤. Figma 컴포넌트 `fit/foot-stage`. `fit-shoe.png`(잘라 쓴 그림)는 지움 |
 | 21 (`RESULT-21-missing-screens.md`) | 관찰 방향 첫 항목 = `문제 지점: 부위`, 아치 기운 · 점 30 왼쪽(Arch 이동 130), 지면 전환 0.3초 겹침, 모바일 걸음 그래프 오른쪽 흐림. 예시값 알림 2개 지움 — Figma 시트 739:28393 |
 - 21-8: 발 단면 보기 창 왼쪽 56 흐림(Figma `fit/foot-stage` view 마스크 · 웹 mask-image). `RESULT-21` §10.
+- 21-9: 발 단면 왼쪽 흐림 120 · 부드러운 곡선(배경이 그대로 비침).

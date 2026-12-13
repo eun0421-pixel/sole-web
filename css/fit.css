@@ -43,10 +43,17 @@
 .fit-stage__view {
   left: calc(67.2 * var(--u)); top: 0; bottom: 0; right: calc(-1 * var(--stage-ext, 0px));
   overflow: hidden;
-  /* 왼쪽 끝이 칼로 자른 듯 끊기지 않게 서서히 흐려짐 (21-8, Figma fit/foot-stage › view 의 fade) */
-  --stage-fade: calc(56 * var(--u));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--stage-fade));
-          mask-image: linear-gradient(to right, transparent, #000 var(--stage-fade));
+  /* 왼쪽 끝이 칼로 자른 듯 끊기지 않게, 배경(body)으로 서서히 녹아듦 — 120 폭 · 부드러운 곡선(smoothstep) (21-8 → 21-9) */
+  --stage-fade: calc(120 * var(--u));
+  --stage-fade-mask: linear-gradient(to right,
+    rgb(0 0 0 / 0) 0,
+    rgb(0 0 0 / .1) calc(var(--stage-fade) * .2),
+    rgb(0 0 0 / .35) calc(var(--stage-fade) * .4),
+    rgb(0 0 0 / .65) calc(var(--stage-fade) * .6),
+    rgb(0 0 0 / .9) calc(var(--stage-fade) * .8),
+    #000 var(--stage-fade));
+  -webkit-mask-image: var(--stage-fade-mask);
+          mask-image: var(--stage-fade-mask);
 }
 .fit-stage__view.is-scroll {                                 /* 발 전체: 가로 스크롤 (Figma Focus=All · scroll-hint) */
   overflow-x: auto; overscroll-behavior-x: contain;
