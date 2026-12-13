@@ -274,7 +274,16 @@
     /* ---------- 계수 (제안값 · RESULT-15 §4 · §5, RESULT-17) ---------- */
     var ACTIVITY = { walk: 1, run: 1.7, stand: 0.5 };          // 쿠션이 받는 힘
     var GROUND = { asphalt: 1, brick: 0.97, indoor: 0.92, track: 0.8, dirt: 0.74, grass: 0.66 };
-    var SHOE = { daily: { t: 1, s: 1 }, running: { t: 1.08, s: 1.2 }, slipon: { t: 0.72, s: 0.8 } };
+    var SHOE = { daily: { t: 1, s: 1 }, running: { t: 1, s: 1.2 }, slipon: { t: 1, s: 0.8 } };   // t(두께)는 21-12부터 밑창 사진이 담음 → 1, s = 눌리는 정도
+    /* 신발별 밑창 사진 (21-12, Figma fit/shoe-sole 763:23620 · Foot 슬롯 인스턴스 x 71.2 · y −41.36 기준, 단면 트랙 좌표)
+       sole = [x, y, 폭, 높이], lift = 발이 예전보다 위로 올라간 거리 (지면 아래 끝은 그대로) */
+    var SOLES = {
+      daily:   { src: "assets/img/fit-sole-daily.png",   sole: [129.2, 339.65, 741, 102],     lift: 16.35 },
+      running: { src: "assets/img/fit-sole-running.png", sole: [130.2, 317.65, 753.41, 129],  lift: 41.35 },
+      slipon:  { src: "assets/img/fit-sole-slipon.png",  sole: [130.2, 331.65, 746, 114],     lift: 31.35 }
+    };
+    Object.keys(SOLES).forEach(function (k) { var im = new Image(); im.src = SOLES[k].src; });   // 미리 받아 두어 바꿀 때 깜빡임 없게
+    var shoeLift = SOLES.daily.lift;
     var HEEL_LAND = { heel: 1, mid: 0.78, fore: 0.55 }, HEEL_ACT = { walk: 1, run: 1.25, stand: 0.9 };
     var BALL_LAND = { heel: 0.8, mid: 1, fore: 1.35 },  BALL_ACT = { walk: 1, run: 1.3, stand: 1.05 };
     // 아치(낮은 아치): 발 중앙 착지 · 오래 서 있기에서 더 지침 — 기본 3.0 = 대시보드 발 그림 ‘아치 3.0’ (제안값, RESULT-20)
@@ -361,7 +370,7 @@
     function drawLeader() {                                   // 점이 옮겨 가도 숫자에서 점까지 이어지게 (단면 좌표)
       var p = POINTS[focusKey], u = unit() || 1;
       var shift = (panPx + view.scrollLeft) / u;
-      var x = p.dot[0] - shift, y = p.dot[1];
+      var x = p.dot[0] - shift, y = p.dot[1] - shoeLift;   // 밑창이 두꺼우면 점이 올라간 만큼
       var inView = x > VIEW_X + 6 && x < (view.clientWidth / u) + VIEW_X - 6;
       leaderPath.setAttribute("d", "M127.98 247.48H" + Math.max(128, x - 64.8).toFixed(2) + "L" + x.toFixed(2) + " " + y.toFixed(2));
       leaderPath.style.opacity = inView ? 1 : 0;
@@ -409,20 +418,30 @@
       document.dispatchEvent(new CustomEvent("fit:fatigue", { detail: Math.round(heel * 10) / 10 }));   // 시간별 감각 변화
     }
 
-    /* ---------- 쿠션: 세로 띠 20장으로 나눠 하중 중심 쪽이 더 눌리게 ---------- */
-    var SLICES = 36;                                          // 쿠션 848 폭(발 전체)을 약 24px씩
+    /* ---------- 쿠션: 밑창 사진을 세로 띠 36장으로 나눠 하중 중심 쪽이 더 눌리게 (21-12: 신발별 사진) ---------- */
+    var SLICES = 36;                                          // 밑창 약 750 폭을 약 21px씩
     var cushion0 = stage.querySelector(".fit-stage__cushion");
-    var slices = [], sliceU = [];
+    var slices = [], sliceU = [], soleKey = "";
     for (var i = 0; i < SLICES; i++) {
       var sl = i === 0 ? cushion0 : cushion0.cloneNode(false);
-      var p0 = i / SLICES, p1 = (i + 1) / SLICES;            // 쿠션 상자(fit-stage__sole) 안 위치
-      var img0 = (p0 * 100 - 0.448) / 96.55 * 100, img1 = i === SLICES - 1 ? 100 : (p1 * 100 - 0.448) / 96.55 * 100;
-      sl.style.clipPath = "inset(0 " + Math.max(0, 100 - img1 - 0.05).toFixed(3) + "% 39.33% " + Math.max(0, img0 - 0.05).toFixed(3) + "%)";
+      var l = i / SLICES * 100, r = 100 - (i + 1) / SLICES * 100;
+      sl.style.clipPath = "inset(0 " + Math.max(0, r - 0.05).toFixed(3) + "% 0 " + Math.max(0, l - 0.05).toFixed(3) + "%)";
       if (i) cushion0.parentNode.appendChild(sl);
       slices.push(sl);
-      // 발 길이 위치 u (0 뒤꿈치 끝 · 1 발끝): 단면 x = 82.13 + p·848 px, 뒤꿈치 끝 149 · 발끝 852 (발 전체 그림에서 잰 값)
-      sliceU.push((82.13 + (p0 + p1) / 2 * 848 - 149) / 703);
     }
+    function setSole(key) {                                   // 신발을 바꾸면 밑창 사진 · 자리 · 발 높이를 바꿈
+      var so = SOLES[key] || SOLES.daily;
+      if (key === soleKey) return;
+      soleKey = key;
+      stage.style.setProperty("--sole-x", so.sole[0]); stage.style.setProperty("--sole-y", so.sole[1]);
+      stage.style.setProperty("--sole-w", so.sole[2]); stage.style.setProperty("--sole-h", so.sole[3]);
+      stage.style.setProperty("--shoe-lift", "calc(" + so.lift + " * var(--u))");
+      shoeLift = so.lift;
+      slices.forEach(function (sl) { sl.src = so.src; });
+      // 발 길이 위치 u (0 뒤꿈치 끝 · 1 발끝): 띠 가운데 x, 뒤꿈치 끝 149 · 발끝 852 (발 전체 그림에서 잰 값)
+      sliceU = slices.map(function (sl, k) { return (so.sole[0] + (k + 0.5) / SLICES * so.sole[2] - 149) / 703; });
+    }
+    setSole(val("fShoe", "daily"));
     // 하중 중심: 뒤꿈치 착지는 뒤 → 앞으로, 발 중앙은 가운데부터, 앞꿈치는 앞에서 시작해 잠깐 뒤로, 서 있기는 뒤쪽 60%
     function centerOfPressure(i) {
       var t = i / (bars.length - 1), land = picked("landing", "heel");
@@ -439,7 +458,7 @@
       var mean = w.reduce(function (a, b) { return a + b; }, 0) / w.length;
       var ks = w.map(function (wi) {
         var k = comp > 0 ? 1 - comp * wi / mean : kk;          // 눌릴 때만 부위별 차이, 부풀 때는 고르게
-        return Math.max(0.45, Math.min(1.16, sh.t * k));       // 1.16 넘으면 쿠션 위가 잘림
+        return Math.max(0.78, Math.min(1.06, 1 - (1 - sh.t * k) * 0.5));   // 21-12: 밑창 사진 전체(겉창 포함)가 줄어드니 예전 쿠션 부분(60%)만큼만
       });
       slices.forEach(function (sl, k) { sl.style.transform = "scaleY(" + ks[k].toFixed(3) + ")"; });
       // 발 모형은 단단한 덩어리라 가장 덜 눌린 곳에 얹힘 → 하중이 몰린 곳은 쿠션이 꺼진 자리가 보임
@@ -447,7 +466,7 @@
       ks.forEach(function (k, j) { if (sliceU[j] > 0.05 && sliceU[j] < 0.78) kFoot = Math.max(kFoot, k); });
       var h = cushion0.offsetHeight;
       stage.style.setProperty("--cushion-scale", kFoot.toFixed(3));
-      stage.style.setProperty("--press-px", (h * 0.6067 * (1 - kFoot)).toFixed(2) + "px");
+      stage.style.setProperty("--press-px", (h * (1 - kFoot)).toFixed(2) + "px");   // 밑창 위 끝이 내려간 만큼 발도
     }
 
     /* ---------- 그래프 모드 (걷기 · 달리기 ↔ 서 있기) ---------- */
@@ -503,6 +522,7 @@
       e.preventDefault();
     });
     function refresh() {
+      setSole(val("fShoe", "daily"));
       setMode(picked("activity", "walk") === "stand" ? STAND : WALK);
       updateStage();
       select(current);
