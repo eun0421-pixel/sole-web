@@ -79,8 +79,8 @@
 .fit-stage__dot   { left: calc(235.8 * var(--u)); top: calc(317.65 * var(--u)); width: calc(8 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: var(--color-text-primary-default); }
 /* 신발별 밑창 (21-12, Figma fit/shoe-sole 763:23620) — 좌표는 단면 트랙 기준, 신발이 바뀌면 js가 --sole-* · --shoe-lift 를 바꿈
    지면 아래 끝은 세 신발 모두 같은 기준선(예전 자리). 밑창이 두꺼우면 발 · 기운 · 점이 그만큼 위로 (아래로 내려가지 않음) */
-.fit-stage { --cushion-scale: 1; --press-px: 0px; --shoe-lift: calc(16.35 * var(--u));
-  --sole-x: 129.2; --sole-y: 339.65; --sole-w: 741; --sole-h: 102; }
+.fit-stage { --cushion-scale: 1; --press-px: 0px; --shoe-lift: calc(12.08 * var(--u));
+  --sole-x: 129.2; --sole-y: 343.92; --sole-w: 741; --sole-h: 102; }
 .fit-stage__sole  { inset: 0; pointer-events: none; }
 .fit-stage__sole img { position: absolute; max-width: none; }
 .fit-stage__ground  { left: calc(73.1 * var(--u)); top: calc(380.35 * var(--u)); width: calc(818.78 * var(--u)); height: calc(92.79 * var(--u)); clip-path: inset(60.67% 0 0 0); }   /* 지면 띠(아래 39.33%)만 보임 */

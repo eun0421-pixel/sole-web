@@ -276,11 +276,12 @@
     var GROUND = { asphalt: 1, brick: 0.97, indoor: 0.92, track: 0.8, dirt: 0.74, grass: 0.66 };
     var SHOE = { daily: { t: 1, s: 1 }, running: { t: 1, s: 1.2 }, slipon: { t: 1, s: 0.8 } };   // t(두께)는 21-12부터 밑창 사진이 담음 → 1, s = 눌리는 정도
     /* 신발별 밑창 사진 (21-12, Figma fit/shoe-sole 763:23620 · Foot 슬롯 인스턴스 x 71.2 · y −41.36 기준, 단면 트랙 좌표)
+       21-13: 누끼(투명 배경) 사진, 밑창 바닥이 지면에 닿게 일상 4.27 · 슬립온 1.43 내림
        sole = [x, y, 폭, 높이], lift = 발이 예전보다 위로 올라간 거리 (지면 아래 끝은 그대로) */
     var SOLES = {
-      daily:   { src: "assets/img/fit-sole-daily.png",   sole: [129.2, 339.65, 741, 102],     lift: 16.35 },
-      running: { src: "assets/img/fit-sole-running.png", sole: [130.2, 317.65, 753.41, 129],  lift: 41.35 },
-      slipon:  { src: "assets/img/fit-sole-slipon.png",  sole: [130.2, 331.65, 746, 114],     lift: 31.35 }
+      daily:   { src: "assets/img/fit-sole-daily.webp",   sole: [129.2, 343.92, 741, 102],     lift: 12.08 },
+      running: { src: "assets/img/fit-sole-running.webp", sole: [130.2, 317.65, 753.41, 129],  lift: 41.35 },
+      slipon:  { src: "assets/img/fit-sole-slipon.webp",  sole: [130.2, 333.08, 746, 114],     lift: 29.92 }
     };
     Object.keys(SOLES).forEach(function (k) { var im = new Image(); im.src = SOLES[k].src; });   // 미리 받아 두어 바꿀 때 깜빡임 없게
     var shoeLift = SOLES.daily.lift;
