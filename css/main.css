@@ -236,6 +236,9 @@ strong { font-weight: 600; }
 /* ---------- Page Header ---------- */
 .page-header { display: flex; flex-direction: column; gap: var(--space-6); }
 .metric-tabs { display: flex; gap: var(--space-5); }
+/* 왼발 · 오른발 | 지표 한 줄 (나의 신발 ‘신발 손상 상태’와 같은 배치 — 21-10) */
+.hero-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: min(437px, 100%); }
+.hero-controls .side-options { display: flex; gap: var(--space-1); }
 .tab-underline {
   height: 30px; padding-bottom: var(--space-1);
   border-bottom: 2px solid transparent;
@@ -262,7 +265,13 @@ strong { font-weight: 600; }
   container-type: inline-size;
   margin: var(--space-2) auto 0;
 }
-.foot-stage > * { position: absolute; }
+.foot-stage > *, .foot-stage__art > * { position: absolute; }
+.foot-stage__art { inset: 0; transition: transform .25s ease-out; }
+/* 오른발: 발 그림 · 지시선을 무대 가운데 기준으로 뒤집고, 라벨 · 수치는 반대편으로 (Figma ‘메인 · 왼발 · 오른발 선택’ 오른발) */
+.foot-stage[data-side="right"] .foot-stage__art { transform: scaleX(-1); }
+.foot-stage[data-side="right"] .label--ball, .foot-stage[data-side="right"] .value--ball { left: auto; right: .72%; text-align: right; }
+.foot-stage[data-side="right"] .label--arch, .foot-stage[data-side="right"] .value--arch { right: auto; left: 0; }
+.foot-stage[data-side="right"] .label--heel, .foot-stage[data-side="right"] .value--heel { left: auto; right: 0; text-align: right; }
 .foot-stage__heatmap { left: 15.9%; top: 0; width: 60.12%; height: 100%; }
 .lead--ball { left: 15.9%;  top: 24.36%; width: 37.87%; height: 3.98%; }
 .lead--arch { left: 56.92%; top: 50.4%;  width: 26.69%; height: 3.35%; }

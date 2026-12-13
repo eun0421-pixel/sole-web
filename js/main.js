@@ -9,11 +9,20 @@
      fatigue: Figma 메인 B안 값 그대로
      pressure · friction: score는 Figma ‘최근 7일’ 그래프의 12.05 값(약 4.2 · 2.1)
                           부위 값(parts)은 예시값 — Figma ‘메인 B안 · 압박감/쓸림 탭 (예시값)’ 프레임과 같음 (21) */
-  var METRICS = {
-    fatigue:  { label: "평균 피로감", score: "5.8", parts: { ball: "7.0", arch: "3.0", heel: "6.0" } },
-    pressure: { label: "평균 압박감", score: "4.2", parts: { ball: "5.0", arch: "2.0", heel: "4.0" }, example: true },
-    friction: { label: "평균 쓸림",   score: "2.1", parts: { ball: "3.0", arch: "1.0", heel: "2.0" }, example: true }
+  /* 오른발(21-10): 왼발보다 낮은 예시값 — Figma ‘메인 · 왼발 · 오른발 선택 (시안) · 오른발’ 피로감 값과 같음 */
+  var METRICS_BY_SIDE = {
+    left: {
+      fatigue:  { label: "평균 피로감", score: "5.8", parts: { ball: "7.0", arch: "3.0", heel: "6.0" } },
+      pressure: { label: "평균 압박감", score: "4.2", parts: { ball: "5.0", arch: "2.0", heel: "4.0" }, example: true },
+      friction: { label: "평균 쓸림",   score: "2.1", parts: { ball: "3.0", arch: "1.0", heel: "2.0" }, example: true }
+    },
+    right: {
+      fatigue:  { label: "평균 피로감", score: "4.9", parts: { ball: "5.8", arch: "2.4", heel: "5.0" }, example: true },
+      pressure: { label: "평균 압박감", score: "3.6", parts: { ball: "4.2", arch: "1.6", heel: "3.3" }, example: true },
+      friction: { label: "평균 쓸림",   score: "1.7", parts: { ball: "2.4", arch: "0.8", heel: "1.6" }, example: true }
+    }
   };
+  var side = "left", metric = "fatigue";
 
   /* stand: Figma 문구 그대로 / 나머지: Figma에 없어 넣은 예시 문구 */
   var ACTIVITIES = {
@@ -26,12 +35,30 @@
   /* ---------- 지표 탭 ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".metric-tabs .tab-underline"));
   var panel = document.getElementById("todayScore");
-  window.sole.radioGroup(tabs, "aria-selected", function (tab) {
-    var m = METRICS[tab.dataset.metric];
-    panel.setAttribute("aria-labelledby", tab.id);
+  var footStage = document.getElementById("footStage");
+  var footHeatmap = document.getElementById("footHeatmap");
+  function renderScore() {
+    var m = METRICS_BY_SIDE[side][metric];
     document.getElementById("scoreLabel").textContent = m.label;
     document.getElementById("scoreValue").textContent = m.score;
     document.querySelectorAll(".foot-stage__value").forEach(function (el) { el.textContent = m.parts[el.dataset.part]; });
+  }
+  window.sole.radioGroup(tabs, "aria-selected", function (tab) {
+    metric = tab.dataset.metric;
+    panel.setAttribute("aria-labelledby", tab.id);
+    renderScore();
+  });
+
+  /* ---------- 왼발 · 오른발 ---------- */
+  var sideBtns = Array.prototype.slice.call(document.querySelectorAll(".hero-controls .side-option"));
+  window.sole.radioGroup(sideBtns, "aria-checked", function (btn) {
+    side = btn.dataset.side;
+    var right = side === "right";
+    footStage.dataset.side = side;
+    footStage.setAttribute("aria-label", (right ? "오른발" : "왼발") + " 부위별 수치");
+    footHeatmap.src = right ? "assets/img/foot-heatmap-soft.svg?v=21-10" : "assets/img/foot-heatmap.svg?v=21-10";
+    footHeatmap.alt = (right ? "오른발" : "왼발") + " 발바닥 히트맵: 발볼과 뒤꿈치가 " + (right ? "왼발보다 옅게" : "진하게") + " 표시됨";
+    renderScore();
   });
 
   /* ---------- 활동 타임라인 칩 ---------- */
