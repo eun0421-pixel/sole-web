@@ -236,7 +236,7 @@ strong { font-weight: 600; }
 /* ---------- Page Header ---------- */
 .page-header { display: flex; flex-direction: column; gap: var(--space-6); }
 .metric-tabs { display: flex; gap: var(--space-5); }
-/* 왼발 · 오른발 | 지표 한 줄 (나의 신발 ‘신발 손상 상태’와 같은 배치 — 21-10) */
+/* 지표 탭(왼쪽, 원래 자리) | 왼발 · 오른발 칩(오른쪽 끝) 한 줄 — 21-10 · 21-11 */
 .hero-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: min(437px, 100%); }
 .hero-controls .side-options { display: flex; gap: var(--space-1); }
 .tab-underline {
