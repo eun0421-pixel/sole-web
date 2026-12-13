@@ -50,4 +50,5 @@
 | 21-13 | 2026-12-13 | (요청: 누끼 딴 밑창 원본 3장으로 교체) | `RESULT-21-missing-screens.md` §13 | 회색 배경이 남은 밑창 사진을 사용자가 준 투명 배경 원본으로 교체(Figma 760:64679 · 64867 · 64773 이미지 채움, 웹 `fit-sole-*.webp`). 밑창 바닥이 지면에 닿게 일상 4.27 · 슬립온 1.43 내림(발 · 기운 · 점 · 지시선 같이), 주소 `?v=21-13` |
 | 21-14 | 2026-12-13 | (요청: 신발별 기본 쿠션값을 다르게, 지면 유형별로도 다 다르게) | `RESULT-21-missing-screens.md` §14 | `js/fit.js` 기본 쿠션감 표 `CUSHION`(신발 3 × 지면 6, 아스팔트 열 = Figma 비교 값). 밑창 눌림 · 뒤꿈치 · 발볼 · 아치 값 · 비교 카드 쿠션감 줄이 표를 따름. 기본(일상 · 아스팔트)은 그대로 6.8, 주소 `?v=21-14` |
 | 22 | 2026-12-13 | `PROMPT-22-ground-images.md` | `RESULT-22-ground-images.md` | 지면 유형 이미지를 새 밑창 톤(3D 소재)으로 교체 — 시안 비교 후 B 확정: Figma `ground/*` 6 · `fit/ground-strip` 6(높이 35.29 같게) · Option Thumbnail Glass 선택 = 테두리만, 포폴 착화감 장표 화면 · 지면 확대 교체. 웹 `ground-*.webp` · `fit-ground-*.webp`, 선택 테두리, 주소 `?v=22` |
+| 23 | 2026-12-13 | `PROMPT-23-glow-opacity.md` | `RESULT-23-glow-opacity.md` | 착화감 발 단면 통증 기운이 너무 진해 투명도 낮춤: 부위 55% · 발 전체 45% (Figma `fit/foot-stage` glow 12변형 → 화면 13개 · 포폴 착화감 장표 화면 이미지, 웹 `.fit-stage__glow` · `alpha`), 주소 `?v=23` |
 규칙: 새 단계마다 `PROMPT-NN-*.md`(원문 + 빈칸 처리 + 제약)와 `RESULT-NN-*.md`를 만들고 이 표에 한 줄 추가합니다. GitHub 연결 · 업로드는 지시가 있을 때만.

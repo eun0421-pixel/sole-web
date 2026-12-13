@@ -325,7 +325,7 @@
       heel: { label: "뒤꿈치 피로감", box: [124.88, 222.78, 286.95, 175.25], dot: [239.8, 321.7] },
       arch: { label: "아치 피로감",   box: [350, 255, 200, 140],             dot: [450, 334] },   // 21-1: 발 안쪽 오목한 곳 쪽으로 30 왼쪽
       ball: { label: "발볼 압박감",   box: [567, 265, 210, 135],             dot: [672, 338] },
-      all:  { label: "발 전체 피로도", box: [120, 199, 740, 224],            dot: [430, 322], alpha: 0.6 }   // 점 = 기운 색 안쪽, 넓게 퍼지니 옅게
+      all:  { label: "발 전체 피로도", box: [120, 199, 740, 224],            dot: [430, 322], alpha: 0.45 }   // 점 = 기운 색 안쪽, 넓게 퍼지니 옅게
     };
     var VIEW_X = 67.2, TRACK_W = 930, ARCH_X = 450, TOE_X = 852;
     // 기운 색 = 대시보드 발 그림 아래 범례(통증 없음 → 매우 강함) 5단계. 값 0–10을 2씩 나눔
@@ -409,7 +409,7 @@
       var p = POINTS[key], c = function (n) { return "calc(" + n + " * var(--u))"; };
       glow.style.left = c(p.box[0]); glow.style.top = c(p.box[1]);
       glow.style.width = c(p.box[2]); glow.style.height = c(p.box[3]);
-      glow.style.opacity = p.alpha || "";                    // 발 전체만 기운을 더 투명하게 (Figma Focus=All glow 60%)
+      glow.style.opacity = p.alpha || "";                    // 23: 기운 투명도 = Figma fit/foot-stage glow (부위 55% · 발 전체 45%, 기본값은 css)
       dot.style.left = c(p.dot[0] - 4); dot.style.top = c(p.dot[1] - 4);
       labelEl.textContent = p.label;
       applyFocus(key);

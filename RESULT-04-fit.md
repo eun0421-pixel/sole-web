@@ -105,6 +105,7 @@
 | 16 (`RESULT-16-fit-states-review.md`) | ‘시간별 감각 변화’ 피로감 점수 · 선이 뒤꿈치 피로감을 따라감. Figma 조건 적용 시안 4개 |
 | 17 (`RESULT-17-fit-remaining.md`) | 관찰 방향이 동작(발볼 파랑 · 발 전체, 더는 알림 없음). 착지 · 순간에 따라 쿠션 부분 눌림(20조각), 서 있기 그래프, 비교 카드 강조, ‘매우 높음’ orange-800, 발 상태 태그 연동. F8 잘림은 Figma 새 닫힘 프레임에서만 고침 |
 | 22 (`RESULT-22-ground-images.md`) | 지면 그림 새 톤: 썸네일 `ground-*.webp` · 지면 띠 `fit-ground-*.webp`(6종 높이 35.29 같음). 지면 썸네일 선택 = 테두리만(채움 · 그림자 없음) |
+| 23 (`RESULT-23-glow-opacity.md`) | 통증 기운 투명도: 부위 55% · 발 전체 45% (예전 100% · 60%) |
 | 18 (`RESULT-18-date-heat-glow.md`) | 신발 단면 기운 색 = 값에 따른 대시보드 통증 범례 5단계 색(발볼 파랑 없앰) |
 | 20 (`RESULT-20-foot-stage-focus.md`) | 발 그림을 전체(`fit-foot-full.png` 1774 × 887)로 바꾸고 보기 창 안에서 옮김 — 아치(새 관찰 방향) 가운데 · 발볼 발끝 · 발 전체 가로 스크롤. Figma 컴포넌트 `fit/foot-stage`. `fit-shoe.png`(잘라 쓴 그림)는 지움 |
 | 21 (`RESULT-21-missing-screens.md`) | 관찰 방향 첫 항목 = `문제 지점: 부위`, 아치 기운 · 점 30 왼쪽(Arch 이동 130), 지면 전환 0.3초 겹침, 모바일 걸음 그래프 오른쪽 흐림. 예시값 알림 2개 지움 — Figma 시트 739:28393 |
