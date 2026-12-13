@@ -177,7 +177,7 @@
   var stageGround = document.getElementById("stageGround");
   function setGround(value) {                                // 새 지면 그림을 위에 겹쳐 .3s 동안 서서히 나타나게 (쿠션 · 발 움직임과 같은 속도감)
     if (!stageGround) return;
-    var src = "assets/img/fit-ground-" + value + ".svg";
+    var src = "assets/img/fit-ground-" + value + ".webp";
     if (stageGround.getAttribute("src") === src) return;
     var next = stageGround.cloneNode(false);
     next.removeAttribute("id"); next.classList.add("is-entering");

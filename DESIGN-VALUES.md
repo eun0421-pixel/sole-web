@@ -828,6 +828,8 @@
 |---|---|
 | Option Glass Text | 높이 28, 좌우 12, HUG 폭, 점-글자 6, radius/full |
 | Option Glass Icon·Thumbnail | radius 12, 점 + 라벨은 `label-row`(가로, 간격 4) |
+| Option Glass Thumbnail 선택 (2026-12-13, 22) | 채움 `background/page/default` `#F8FAFA` · 테두리 1.5 `border/control/selected` · 그림자 없음 · 점 6 주황 (웹 1px 테두리 + 안쪽 .5px 그림자) |
+| 지면 그림 (2026-12-13, 22) | 썸네일 `ground/*` 72 × 52 이미지 FILL · 지면 띠 `fit/ground-strip` 818.78 × 35.29 (6종 같음), 트랙 띠 주황 `#D6612B`(그림 요소 예외) |
 | Tag Glass Alert·Muted | 위아래 4 · 좌우 10, 점-글자 6, radius/full |
 | 착화감 Control Panel (334:10176) | 높이 685 유지, 여백 20, 항목 간격 **20**(`space/5`, 24에서), 필터 초기화 맨 아래 FILL, 내용 끝 647 |
 | 활동 유형 Option Icon | 79 × 56, 아이콘 20 + 간격 4 + 라벨 |
