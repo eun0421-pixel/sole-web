@@ -70,6 +70,17 @@
   var ROW_NAMES = ["쿠션감", "압박감", "피로감", "통증"];
   var SERIES_COLORS = ["var(--color-orange-800)", "var(--color-blue-700)", "var(--color-neutral-500)"];
 
+  /* 기본 쿠션감 (0 ~ 10, 높을수록 푹신) — 신발 × 지면 유형 (21-14, 제안값)
+     아스팔트 열 = Figma 신발별 비교 값(일상 5.8 · 러닝화 8.2 · 슬립온 4.21). 지면이 무를수록 더해지는 폭은
+     밑창이 얇고 단단할수록 큼(슬립온 > 일상 > 러닝화) — 두꺼운 러닝화 쿠션은 이미 충격을 많이 받아 줌 */
+  var GROUNDS = ["asphalt", "brick", "indoor", "track", "dirt", "grass"];
+  var CUSHION = {           // 아스팔트 · 보도블록 · 실내 · 트랙 · 흙길 · 잔디
+    daily:   { asphalt: 5.8,  brick: 6.0, indoor: 6.3, track: 6.9, dirt: 7.2, grass: 7.6 },
+    running: { asphalt: 8.2,  brick: 8.3, indoor: 8.5, track: 8.8, dirt: 9.0, grass: 9.2 },
+    slipon:  { asphalt: 4.21, brick: 4.4, indoor: 4.8, track: 5.5, dirt: 5.9, grass: 6.4 }
+  };
+  function cushionOf(shoe, ground) { return (CUSHION[shoe] || CUSHION.daily)[ground] || CUSHION.daily.asphalt; }
+  sole.cushionOf = cushionOf;
   var COMPARE = {
     shoe: { legend: ["일상 운동화", "러닝화", "슬립온"], rows: [         // Figma 값
       { hl: true,  range: [4.2, 8.2], dots: [[2, 4.21], [0, 5.8, 1], [1, 8.2]] },
@@ -110,8 +121,15 @@
     compareKey = key;
     var set = COMPARE[key], html = "", desc = [];
     var sel = conditionsAreDefault() ? -1 : SERIES_OF[key]();   // -1: Figma 기본 모습
+    var shoeNow = document.getElementById("fShoe").value, groundNow = pickedValue("ground") || "asphalt";
     set.rows.forEach(function (row, r) {
       var y = ROW_Y[r] + "px";
+      if (r === 0 && (key === "shoe" || key === "ground")) {   // 쿠션감 줄 = 기본 쿠션감 표 (신발별: 지금 지면 · 지면별: 지금 신발)
+        var names = key === "shoe" ? ["daily", "running", "slipon"] : ["asphalt", "track", "grass"];
+        row = { hl: true, dots: row.dots.map(function (d) {
+          var v = key === "shoe" ? cushionOf(names[d[0]], groundNow) : cushionOf(shoeNow, names[d[0]]);
+          return [d[0], v, d[2]]; }) };
+      }
       var vals = row.dots.map(function (d) { return d[1]; });
       var lo = row.range ? row.range[0] : Math.min.apply(null, vals);
       var hi = row.range ? row.range[1] : Math.max.apply(null, vals);
@@ -274,7 +292,15 @@
     /* ---------- 계수 (제안값 · RESULT-15 §4 · §5, RESULT-17) ---------- */
     var ACTIVITY = { walk: 1, run: 1.7, stand: 0.5 };          // 쿠션이 받는 힘
     var GROUND = { asphalt: 1, brick: 0.97, indoor: 0.92, track: 0.8, dirt: 0.74, grass: 0.66 };
-    var SHOE = { daily: { t: 1, s: 1 }, running: { t: 1, s: 1.2 }, slipon: { t: 1, s: 0.8 } };   // t(두께)는 21-12부터 밑창 사진이 담음 → 1, s = 눌리는 정도
+    var SHOE = { daily: { t: 1 }, running: { t: 1 }, slipon: { t: 1 } };   // t(두께)는 21-12부터 밑창 사진이 담음 → 1
+    // 21-14: 눌리는 정도 s = 그 신발 · 지면의 기본 쿠션감에서 (일상 · 아스팔트 5.8 = 1). 단단한 지면일수록 밑창이 충격을 다 받아 더 눌림
+    function softness() {
+      var shoe = val("fShoe", "daily"), g = picked("ground", "asphalt");
+      var c = sole.cushionOf(shoe, g), shoeC = sole.cushionOf(shoe, "asphalt");
+      return (1 + (shoeC - 5.8) * 0.16) * (1 - (c - shoeC) * 0.05);   // 신발 쿠션 × 지면이 받아 주는 만큼 덜
+    }
+    // 피로 · 압박: 쿠션감이 5.8보다 높으면 줄고 낮으면 늚 (부위별 민감도 다름)
+    function cushionCut(k) { var shoe = val("fShoe", "daily"), g = picked("ground", "asphalt"); return 1 - (sole.cushionOf(shoe, g) - 5.8) * k; }
     /* 신발별 밑창 사진 (21-12, Figma fit/shoe-sole 763:23620 · Foot 슬롯 인스턴스 x 71.2 · y −41.36 기준, 단면 트랙 좌표)
        21-13: 누끼(투명 배경) 사진, 밑창 바닥이 지면에 닿게 일상 4.27 · 슬립온 1.43 내림
        sole = [x, y, 폭, 높이], lift = 발이 예전보다 위로 올라간 거리 (지면 아래 끝은 그대로) */
@@ -396,9 +422,9 @@
     function tag(tone, text) { return '<li class="status-tag status-tag--' + tone + ' t-body-md">' + text + "</li>"; }
     function updateStage() {
       var land = picked("landing", "heel"), act = picked("activity", "walk");
-      var heel = Math.min(10, 6.8 * HEEL_LAND[land] * HEEL_ACT[act]);
-      var ball = Math.min(10, 5.2 * BALL_LAND[land] * BALL_ACT[act]);
-      var arch = Math.min(10, 3.0 * ARCH_LAND[land] * ARCH_ACT[act]);
+      var heel = Math.min(10, 6.8 * HEEL_LAND[land] * HEEL_ACT[act] * cushionCut(0.06));   // 21-14: 뒤꿈치가 쿠션에 가장 민감
+      var ball = Math.min(10, 5.2 * BALL_LAND[land] * BALL_ACT[act] * cushionCut(0.045));
+      var arch = Math.min(10, 3.0 * ARCH_LAND[land] * ARCH_ACT[act] * cushionCut(0.03));
       var all = (heel + ball + arch) / 3;
       var viewSel = val("fView", "problem");
       var key = viewSel === "problem" ? (heel >= ball && heel >= arch ? "heel" : ball >= arch ? "ball" : "arch") : viewSel;   // 문제 지점 = 가장 나쁜 곳
@@ -453,7 +479,8 @@
     }
     function updateCushion(c) {
       var sh = SHOE[val("fShoe", "daily")] || SHOE.daily;
-      var d = c - base, kk = 1 - (d > 0 ? 0.32 * sh.s : 0.22) * d, comp = 1 - kk;
+      var soft = softness();
+      var d = c - base, kk = 1 - (d > 0 ? 0.32 * soft : 0.22) * d - (soft - 1) * 0.25 * (c / base), comp = 1 - kk;   // 21-14: 같은 순간에도 푹신한 신발은 더 눌림
       var cop = centerOfPressure(current);
       var w = sliceU.map(function (u) { return 0.3 + 1.4 * Math.exp(-Math.pow((u - cop) / 0.17, 2)); });
       var mean = w.reduce(function (a, b) { return a + b; }, 0) / w.length;
