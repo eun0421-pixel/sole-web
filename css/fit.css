@@ -43,6 +43,10 @@
 .fit-stage__view {
   left: calc(67.2 * var(--u)); top: 0; bottom: 0; right: calc(-1 * var(--stage-ext, 0px));
   overflow: hidden;
+  /* 왼쪽 끝이 칼로 자른 듯 끊기지 않게 서서히 흐려짐 (21-8, Figma fit/foot-stage › view 의 fade) */
+  --stage-fade: calc(56 * var(--u));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--stage-fade));
+          mask-image: linear-gradient(to right, transparent, #000 var(--stage-fade));
 }
 .fit-stage__view.is-scroll {                                 /* 발 전체: 가로 스크롤 (Figma Focus=All · scroll-hint) */
   overflow-x: auto; overscroll-behavior-x: contain;
